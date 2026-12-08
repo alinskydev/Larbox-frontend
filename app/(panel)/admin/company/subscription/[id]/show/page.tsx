@@ -42,11 +42,13 @@ export default async function SubscriptionShowPage({ params }: PageProps): Promi
             </FormSection>
 
             <FormSection title="Лимиты записей">
-                {Object.entries(subscription.record_limits).map(([name, limit]) => (
-                    <ResourceField key={name} name={`record_limits.${name}`}>
-                        <NumberValue value={limit} />
-                    </ResourceField>
-                ))}
+                {Object.entries(subscription.record_limits)
+                    .sort()
+                    .map(([name, limit]) => (
+                        <ResourceField key={name} name={`record_limits.${name}`}>
+                            <NumberValue value={limit} />
+                        </ResourceField>
+                    ))}
             </FormSection>
         </>
     );
