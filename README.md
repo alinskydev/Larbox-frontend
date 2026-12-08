@@ -95,7 +95,7 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 | Arrays | `TagsInput` for strings, `RowsInput` for objects |
 | `localizedRules()` | `LocalizedInput` around any input |
 
-`DateInput` and `DateTimeInput` show `DD.MM.YYYY` and `DD.MM.YYYY HH:mm`, the same as `DateValue` and `DateTimeValue`, but take and send `YYYY-MM-DD` and `YYYY-MM-DD HH:mm`. `PhoneInput` shows `+998 90 123 45 67` and sends `998901234567`.
+`DateInput` and `DateTimeInput` show `DD.MM.YYYY` and `DD.MM.YYYY HH:mm`, but take and send `YYYY-MM-DD` and `YYYY-MM-DD HH:mm`. `DateValue` shows the same date, `DateTimeValue` adds seconds: `DD.MM.YYYY HH:mm:ss`. `PhoneInput` shows `+998 90 123 45 67` and sends `998901234567`.
 
 A range in `ResourceFilters` is two inputs: `<DateInput name="filter.created_at.0" label="..." />` and `<DateInput name="filter.created_at.1" label="..." />`.
 

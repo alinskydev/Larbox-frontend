@@ -31,7 +31,7 @@ export default async function CompanyShowPage({ params }: PageProps): Promise<Re
         <>
             <PageHeader title={company.name} backUrl={`/${url}`}>
                 <SuperadminOnly>
-                    <Button href={`/${url}/${id}/update-credential`}>{__('Доступ к Store')}</Button>
+                    <Button href={`/${url}/${id}/update-credential`}>{__('Доступы к интеграциям')}</Button>
                 </SuperadminOnly>
                 <Can permission={`${url}/reset-daily-limit`}>
                     <ResourceAction method="PATCH" url={`${url}/${id}/reset-daily-limit`}>

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
+import NewPasswordInput from '@/app/(panel)/admin/company/company/[id]/update-credential/NewPasswordInput';
 import Form from '@/components/form/Form';
 import FormSection from '@/components/form/FormSection';
 import SubmitButton from '@/components/form/SubmitButton';
-import PasswordInput from '@/components/inputs/PasswordInput';
 import TextInput from '@/components/inputs/TextInput';
 import PageHeader from '@/components/layout/PageHeader';
 import type { Company } from '@/models/company';
@@ -27,9 +27,12 @@ export default async function CompanyUpdateCredentialPage({ params }: PageProps)
                 redirectUrl={`/${url}/show`}
                 record={company}
             >
-                <FormSection title="Доступ к Store" hint="Пустой пароль оставит прежний.">
-                    <TextInput name="credential.store.username" required />
-                    <PasswordInput name="credential.store.new_password" />
+                <FormSection title="Доступ к Store">
+                    <TextInput name="credential.store.username" />
+                    <NewPasswordInput
+                        name="credential.store.new_password"
+                        hasPassword={company.credential?.store?.password}
+                    />
                 </FormSection>
 
                 <SubmitButton>{__('Сохранить')}</SubmitButton>

@@ -9,7 +9,7 @@ interface Props extends ValueProps<string> {
 export default function DateValue({ value, hasTime = false }: Props): ReactNode {
     if (!value) return null;
 
-    const text = value.slice(0, hasTime ? 16 : 10);
+    const text = value.slice(0, hasTime ? 19 : 10);
 
     return <span className="text-nowrap">{reverseDate(text, '-', '.')}</span>;
 }
