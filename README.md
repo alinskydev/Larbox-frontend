@@ -18,7 +18,7 @@ Production: `npm run build`, then `npm run start`.
 | `SubscriptionController`, `SubscriptionSearch` | `app/admin/company/subscription/page.tsx`: `url`, `relations`, `filters`, `columns`, `actions` |
 | `SubscriptionRequest` | `app/admin/company/subscription/[id]/page.tsx`: field names are the keys of `rules()` |
 | `ResourceController` | `components/resource/`: `ResourceIndex`, `ResourceForm` |
-| `Model` | `types/models.ts`: fields and relations that the API returns |
+| `modules/Company/Models` | `models/company.ts`: one file per module, fields and relations that the API returns |
 | `RoleMiddleware` | `can('admin/company/company/create')`, the URL is turned into the route name |
 | `__('...')`, `lang/*.json` | The same. Text props are translated inside the components, texts between tags by the page |
 | `lang/*/fields.php` | `__('name')`: labels of form fields, columns and filters are taken by the field name |
@@ -28,7 +28,7 @@ Production: `npm run build`, then `npm run start`.
 ## Add an entity
 
 1. Copy the `subscription` folder (`page.tsx` and `[id]/page.tsx`).
-2. Describe the model in `types/models.ts`.
+2. Describe the model in the file of its module in `models/`.
 3. Change `url`, columns and inputs.
 4. Add the section to `config/menu.ts`.
 

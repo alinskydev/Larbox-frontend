@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import Form from '@/components/form/Form';
 import PageHeader from '@/components/layout/PageHeader';
-import type { Model } from '@/types/models';
+import type { Model } from '@/models/base';
 import { sendRequest } from '@/utils/actions';
 import { get } from '@/utils/api';
 import { getTranslator } from '@/utils/locale';

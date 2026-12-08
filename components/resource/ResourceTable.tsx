@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Model } from '@/types/models';
+import type { Model } from '@/models/base';
 import { getTranslator } from '@/utils/locale';
 
 export interface TableProps<T> {

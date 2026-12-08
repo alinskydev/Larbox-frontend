@@ -1,6 +1,6 @@
 import Button from '@/components/layout/Button';
 import ResourceAction from '@/components/resource/ResourceAction';
-import type { Model } from '@/types/models';
+import type { Model } from '@/models/base';
 import { getTranslator } from '@/utils/locale';
 import { getPermissions } from '@/utils/user';
 

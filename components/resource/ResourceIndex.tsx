@@ -5,7 +5,7 @@ import ResourceFilters from '@/components/resource/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceRowActions from '@/components/resource/ResourceRowActions';
 import ResourceTable, { type TableProps } from '@/components/resource/ResourceTable';
-import type { Model } from '@/types/models';
+import type { Model } from '@/models/base';
 import type { PageProps } from '@/types/props';
 import type { Paginated } from '@/types/response';
 import { get } from '@/utils/api';

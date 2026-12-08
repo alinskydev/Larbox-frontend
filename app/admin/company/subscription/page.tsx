@@ -3,7 +3,7 @@ import ResourceIndex from '@/components/resource/ResourceIndex';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import LongTextValue from '@/components/values/LongTextValue';
 import TextValue from '@/components/values/TextValue';
-import type { Subscription } from '@/types/models';
+import type { Subscription } from '@/models/company';
 import type { PageProps } from '@/types/props';
 
 export default function SubscriptionIndexPage({ searchParams }: PageProps) {

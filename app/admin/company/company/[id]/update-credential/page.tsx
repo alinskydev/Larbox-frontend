@@ -3,7 +3,7 @@ import FormSection from '@/components/form/FormSection';
 import PasswordInput from '@/components/inputs/PasswordInput';
 import TextInput from '@/components/inputs/TextInput';
 import PageHeader from '@/components/layout/PageHeader';
-import type { Company } from '@/types/models';
+import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
 import { sendRequest } from '@/utils/actions';
 import { get } from '@/utils/api';

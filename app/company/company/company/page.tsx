@@ -4,7 +4,7 @@ import ResourceIndex from '@/components/resource/ResourceIndex';
 import EmailValue from '@/components/values/EmailValue';
 import ImageValue from '@/components/values/ImageValue';
 import TextValue from '@/components/values/TextValue';
-import type { Company } from '@/types/models';
+import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
 
 export default function CompanyIndexPage({ searchParams }: PageProps) {
