@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
+import ImageValue, { type ImageValueProps } from '@/components/values/ImageValue';
 import type { Image } from '@/types/image';
-import type { ValueProps } from '@/types/props';
 
-export default function ImagesValue({ value }: ValueProps<Image[]>): ReactNode {
+export default function ImagesValue({ value, ...props }: ImageValueProps<Image[]>): ReactNode {
     if (!value?.length) return null;
 
     return (
         <div className="flex gap-1.5">
             {value.map((image, index) => (
-                <img key={index} src={image.scaleDown_100.webp} alt="" className="size-9 object-contain" />
+                <ImageValue key={index} value={image} {...props} />
             ))}
         </div>
     );

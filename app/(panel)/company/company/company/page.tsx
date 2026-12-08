@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceIndex from '@/components/resource/ResourceIndex';
-import EmailValue from '@/components/values/EmailValue';
 import ImageValue from '@/components/values/ImageValue';
+import LinkValue from '@/components/values/LinkValue';
 import TextValue from '@/components/values/TextValue';
 import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
@@ -32,7 +32,9 @@ export default function CompanyIndexPage({ searchParams }: PageProps): ReactNode
                 'parent_id': (company) => <TextValue value={company.parent?.name} />,
                 'address': (company) => <TextValue value={company.address} />,
                 'subscription_id': (company) => <TextValue value={company.subscription?.name} />,
-                'director.username': (company) => <EmailValue value={company.director?.username} />,
+                'director.username': ({ director }) => (
+                    <LinkValue value={director?.username} href={`mailto:${director?.username}`} />
+                ),
             }}
         />
     );

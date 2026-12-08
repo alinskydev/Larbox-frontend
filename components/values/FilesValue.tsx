@@ -3,9 +3,9 @@ import FileValue from '@/components/values/FileValue';
 import type { ValueProps } from '@/types/props';
 
 export default function FilesValue({ value }: ValueProps<string[]>): ReactNode {
-    return value?.map((file) => (
+    return value?.map((file, index) => (
         <div key={file}>
-            <FileValue value={file} />
+            <FileValue value={file} number={index + 1} />
         </div>
     ));
 }

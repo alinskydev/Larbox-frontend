@@ -6,5 +6,5 @@ import { getTranslator } from '@/utils/locale';
 export default async function BooleanValue({ value }: ValueProps<boolean | number>): Promise<ReactNode> {
     const __ = await getTranslator();
 
-    return value ? <BadgeValue value={__('Да')} color="green" /> : <BadgeValue value={__('Нет')} />;
+    return value ? <BadgeValue value={__('Да')} color="green" /> : <BadgeValue value={__('Нет')} color="red" />;
 }

@@ -100,11 +100,11 @@ columns={{
 | Type | Components |
 | --- | --- |
 | Text | `TextValue`, `LongTextValue`, `LocalizedValue`, `HtmlValue` |
-| Number, date | `NumberValue`, `MoneyValue`, `DateValue`, `DateTimeValue` |
+| Number, date | `NumberValue` (`decimals`: digits after the point, 0 by default), `DateValue`, `DateTimeValue` |
 | Status | `BooleanValue`, `particles/BadgeValue` (a colored label, `color`) |
-| Link | `LinkValue`, `EmailValue`, `FileValue`, `FilesValue` |
-| Image | `ImageValue`, `ImagesValue` |
-| Array, object | `ListValue`, `RowsValue` (a table, `columns` as in `ResourceIndex`), `FieldsValue` (`fields` of a record with labels), `JsonValue` |
+| Link | `LinkValue` (an email too: ``href={`mailto:${email}`}``), `FileValue`, `FilesValue` |
+| Image | `ImageValue`, `ImagesValue`: `path` is the size to show, `scaleDown_100.webp` by default, `hasZoom` opens the original on click |
+| Array, object | `ListValue`, `RowsValue` (a table, `columns` as in `ResourceIndex`), `JsonValue` |
 | Changed right in the table | `HttpSelectValue`, `HttpSwitchValue`: the new value is sent as `PATCH {url}/{value}`, a switch sends `1` or `0` |
 
 `HtmlValue` shows HTML in an isolated frame, scripts in it are not executed. Do not print HTML of the API in any other way.

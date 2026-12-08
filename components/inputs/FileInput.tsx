@@ -70,7 +70,7 @@ export default function FileInput({
                 oldFiles.map(({ key, file }) => (
                     <div key={key} className={rowClass}>
                         {typeof file === 'string' ? (
-                            <FileValue value={file} />
+                            <FileValue value={file} number={isMultiple ? key + 1 : undefined} />
                         ) : (
                             <a href={file.original.raw} target="_blank">
                                 <img src={file.scaleDown_100.webp} alt="" className={imageClass} />
