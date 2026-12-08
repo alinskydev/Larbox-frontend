@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import SubscriptionInputs from '@/app/(panel)/admin/company/subscription/SubscriptionInputs';
+import SubscriptionInputs from '@/app/(panel)/admin/company/subscription/_components/SubscriptionInputs';
 import Can from '@/components/access/Can';
 import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';

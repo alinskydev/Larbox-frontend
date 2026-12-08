@@ -16,7 +16,7 @@ Production: `npm run build`, then `npm run start`.
 | --- | --- |
 | `http/Admin`, `http/Company`, `http/Common` | `app/(panel)/admin`, `app/(panel)/company`, `app/common`: area, module, entity, the URL is the same as in the API. `(panel)` is not a part of the URL, it is the common layout of signed in users |
 | `SubscriptionController`, `SubscriptionSearch` | `app/(panel)/admin/company/subscription/page.tsx`: the relations are `with[]` of `get()`, the filters are inputs of `ResourceFilters` |
-| `SubscriptionRequest` | `app/(panel)/admin/company/subscription/SubscriptionInputs.tsx`: field names are the keys of `rules()` |
+| `SubscriptionRequest` | `app/(panel)/admin/company/subscription/_components/SubscriptionInputs.tsx`: field names are the keys of `rules()` |
 | `ResourceController` | The pages of an entity, see below. Their common parts are in `components/resource/` |
 | `modules/Company/Models` | `models/company.ts`: one file per module, fields and relations that the API returns |
 | `RoleMiddleware` | `<Can permission="admin/company/company/create">`, in client components `can()` of `useUser()`. The URL is turned into the route name |
@@ -27,12 +27,14 @@ The pages of an entity:
 
 ```
 subscription/
-    page.tsx                 the list
-    create/page.tsx          the form of a new record
-    [id]/show/page.tsx       the record without a form
-    [id]/update/page.tsx     the form of the record
-    SubscriptionInputs.tsx   inputs of both forms
+    page.tsx                             the list
+    create/page.tsx                      the form of a new record
+    [id]/show/page.tsx                   the record without a form
+    [id]/update/page.tsx                 the form of the record
+    _components/SubscriptionInputs.tsx   inputs of both forms
 ```
+
+Everything in `app` that is not a page or a layout is in `_components` next to the pages that use it, Next.js does not make URLs of such folders.
 
 ## Add an entity
 

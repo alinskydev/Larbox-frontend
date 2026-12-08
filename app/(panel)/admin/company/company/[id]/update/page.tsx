@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import CompanyInputs from '@/app/(panel)/admin/company/company/CompanyInputs';
+import CompanyInputs from '@/app/(panel)/admin/company/company/_components/CompanyInputs';
 import Can from '@/components/access/Can';
 import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';

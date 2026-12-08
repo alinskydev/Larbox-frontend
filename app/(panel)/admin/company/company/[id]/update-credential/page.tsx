@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import NewPasswordInput from '@/app/(panel)/admin/company/company/[id]/update-credential/NewPasswordInput';
+import NewPasswordInput from '@/app/(panel)/admin/company/company/_components/NewPasswordInput';
 import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import FormSection from '@/components/form/FormSection';

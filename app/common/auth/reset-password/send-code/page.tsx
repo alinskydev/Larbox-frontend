@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import AuthForm from '@/app/common/auth/AuthForm';
+import AuthForm from '@/app/common/auth/_components/AuthForm';
 import PageHeader from '@/components/elements/PageHeader';
 import TextLink from '@/components/elements/TextLink';
 import SubmitButton from '@/components/form/SubmitButton';

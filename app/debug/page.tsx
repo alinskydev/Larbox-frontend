@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
-import DebugList from '@/app/debug/DebugList';
+import DebugList from '@/app/debug/_components/DebugList';
 import { type DebugEntry, entries } from '@/utils/debug';
 
 export default function DebugPage(): ReactNode {
