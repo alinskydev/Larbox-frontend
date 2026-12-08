@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import AuthForm from '@/app/common/auth/AuthForm';
+import PageHeader from '@/components/elements/PageHeader';
+import TextLink from '@/components/elements/TextLink';
 import SubmitButton from '@/components/form/SubmitButton';
 import PasswordInput from '@/components/inputs/PasswordInput';
 import TextInput from '@/components/inputs/TextInput';
-import PageTitle from '@/components/layout/PageTitle';
-import TextLink from '@/components/layout/TextLink';
 import { getTranslator } from '@/utils/locale';
 
 export default async function ResetPasswordCompletePage(): Promise<ReactNode> {
@@ -12,7 +12,7 @@ export default async function ResetPasswordCompletePage(): Promise<ReactNode> {
 
     return (
         <>
-            <PageTitle>{__('Новый пароль')}</PageTitle>
+            <PageHeader title={__('Новый пароль')} />
 
             <AuthForm url="common/auth/reset-password/complete" redirectUrl="/">
                 <TextInput name="username" inputMode="email" autoComplete="username" />

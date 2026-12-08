@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { useLocale } from '@/components/layout/LocaleProvider';
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher';
 import Logo from '@/components/layout/Logo';
-import { useUser } from '@/components/layout/UserProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
+import { useUser } from '@/components/providers/UserProvider';
 import { menu } from '@/config/menu';
 import { logout } from '@/utils/actions';
 

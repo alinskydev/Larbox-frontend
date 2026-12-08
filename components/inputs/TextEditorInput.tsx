@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type InputProps } from '@/components/inputs/particles/InputWrapper';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 
 const blocks: Record<string, string> = {
     'div': 'Обычный текст',

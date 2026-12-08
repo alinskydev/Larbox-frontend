@@ -4,7 +4,7 @@ import { type ReactNode, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import Combobox, { type ComboboxProps } from '@/components/inputs/particles/Combobox';
 import type { OptionsInputProps } from '@/components/inputs/SelectInput';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import type { Option } from '@/types/option';
 import { toArray } from '@/utils/data';
 

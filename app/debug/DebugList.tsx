@@ -1,8 +1,8 @@
 'use client';
 
 import { type ReactNode, useEffect, useState } from 'react';
-import Button from '@/components/layout/Button';
-import PageTitle from '@/components/layout/PageTitle';
+import Button from '@/components/elements/Button';
+import PageHeader from '@/components/elements/PageHeader';
 import BadgeValue, { type BadgeColor } from '@/components/values/particles/BadgeValue';
 import type { DebugEntry } from '@/utils/debug';
 
@@ -47,10 +47,9 @@ export default function DebugList({ loadEntries, clearEntries }: Props): ReactNo
 
     return (
         <main className="mx-auto max-w-7xl space-y-5 p-4 md:p-8">
-            <header className="flex items-center gap-3">
-                <PageTitle>Запросы к API</PageTitle>
+            <PageHeader title="Запросы к API">
                 <Button onClick={clear}>Очистить</Button>
-            </header>
+            </PageHeader>
 
             <div className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white shadow-xs">
                 {entries.map(({ id, time, method, path, params, status, duration, response }) => (

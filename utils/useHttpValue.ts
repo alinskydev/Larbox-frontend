@@ -1,7 +1,7 @@
 'use client';
 
 import { useOptimistic, useState } from 'react';
-import { useToast } from '@/components/layout/ToastProvider';
+import { useToast } from '@/components/providers/ToastProvider';
 import { sendRequest } from '@/utils/actions';
 import { useRequest } from '@/utils/useRequest';
 

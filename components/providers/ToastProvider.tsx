@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, type ReactNode, use, useRef, useState } from 'react';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 
 type ToastColor = 'success' | 'error';
 type ShowToast = (text: string, color?: ToastColor) => void;

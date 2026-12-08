@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import Button from '@/components/layout/Button';
-import Can from '@/components/layout/Can';
+import Can from '@/components/access/Can';
+import Button from '@/components/elements/Button';
 import type { Model } from '@/models/base';
 import { getTranslator } from '@/utils/locale';
 

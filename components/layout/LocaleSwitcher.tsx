@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import { languages } from '@/config/app';
 import { setLocale } from '@/utils/actions';
 

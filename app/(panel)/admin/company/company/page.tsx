@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
+import Can from '@/components/access/Can';
+import Button from '@/components/elements/Button';
+import PageHeader from '@/components/elements/PageHeader';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
-import Button from '@/components/layout/Button';
-import Can from '@/components/layout/Can';
-import PageHeader from '@/components/layout/PageHeader';
 import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
 import ResourceRestoreButton from '@/components/resource/buttons/ResourceRestoreButton';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';

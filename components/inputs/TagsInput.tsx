@@ -4,7 +4,7 @@ import { type KeyboardEvent, type ReactNode, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import Chip from '@/components/inputs/particles/Chip';
 import InputWrapper, { type InputProps } from '@/components/inputs/particles/InputWrapper';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import { toArray } from '@/utils/data';
 
 export default function TagsInput({ name, label, hint, className }: InputProps): ReactNode {

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
+import Button from '@/components/elements/Button';
+import PageHeader from '@/components/elements/PageHeader';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
-import Button from '@/components/layout/Button';
-import PageHeader from '@/components/layout/PageHeader';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
 import ResourceUpdateButton from '@/components/resource/buttons/ResourceUpdateButton';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';

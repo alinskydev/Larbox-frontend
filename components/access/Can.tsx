@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { useUser } from '@/components/layout/UserProvider';
+import { useUser } from '@/components/providers/UserProvider';
 
 interface Props {
     permission: string;

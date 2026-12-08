@@ -1,9 +1,9 @@
 'use client';
 
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useRef, useState } from 'react';
+import Button from '@/components/elements/Button';
 import FormScope, { useInput } from '@/components/form/FormScope';
-import Button from '@/components/layout/Button';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import { toArray } from '@/utils/data';
 
 interface Props {

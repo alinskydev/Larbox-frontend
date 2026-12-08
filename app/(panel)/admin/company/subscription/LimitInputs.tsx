@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import TextInput from '@/components/inputs/TextInput';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 
 export default function LimitInputs(): ReactNode {
     const { enums } = useLocale();

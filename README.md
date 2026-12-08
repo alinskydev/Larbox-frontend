@@ -144,7 +144,7 @@ After changing the user's own profile call `router.refresh()`, it reloads the la
 
 ## Styles
 
-Tailwind classes right in the components. Own styles are only the common look of inputs, focus and cursor in `assets/globals.css`, buttons are `components/layout/Button.tsx` (`color`: `primary`, `secondary`, `link`, `danger`, with `href` it is a link).
+Tailwind classes right in the components. Own styles are only the common look of inputs, focus and cursor in `assets/globals.css`, buttons are `components/elements/Button.tsx` (`color`: `primary`, `secondary`, `link`, `danger`, with `href` it is a link).
 
 The accent color is Tailwind `teal`, the logo and the favicon are `assets/icon.svg`. The Onest font is downloaded from Google during the build and served by Next.js.
 

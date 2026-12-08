@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import AuthForm from '@/app/common/auth/AuthForm';
+import PageHeader from '@/components/elements/PageHeader';
+import TextLink from '@/components/elements/TextLink';
 import SubmitButton from '@/components/form/SubmitButton';
 import TextInput from '@/components/inputs/TextInput';
-import PageTitle from '@/components/layout/PageTitle';
-import TextLink from '@/components/layout/TextLink';
 import { getTranslator } from '@/utils/locale';
 
 export default async function ResetPasswordSendCodePage(): Promise<ReactNode> {
@@ -11,7 +11,7 @@ export default async function ResetPasswordSendCodePage(): Promise<ReactNode> {
 
     return (
         <>
-            <PageTitle>{__('Восстановление пароля')}</PageTitle>
+            <PageHeader title={__('Восстановление пароля')} />
 
             <AuthForm
                 url="common/auth/reset-password/send-code"

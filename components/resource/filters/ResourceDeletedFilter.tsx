@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
+import Can from '@/components/access/Can';
 import SelectInput from '@/components/inputs/SelectInput';
-import Can from '@/components/layout/Can';
 
 export default function ResourceDeletedFilter({ url }: { url: string }): ReactNode {
     return (

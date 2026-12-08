@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Can from '@/components/layout/Can';
+import Can from '@/components/access/Can';
 import ResourceAction from '@/components/resource/buttons/ResourceAction';
 import type { Model } from '@/models/base';
 

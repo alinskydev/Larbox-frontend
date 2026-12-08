@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import PageTitle from '@/components/layout/PageTitle';
+import PageHeader from '@/components/elements/PageHeader';
 import { getTranslator } from '@/utils/locale';
 
 export default async function ForbiddenPage(): Promise<ReactNode> {
@@ -7,7 +7,7 @@ export default async function ForbiddenPage(): Promise<ReactNode> {
 
     return (
         <>
-            <PageTitle>{__('Нет доступа к разделу')}</PageTitle>
+            <PageHeader title={__('Нет доступа к разделу')} />
             <p className="text-gray-600">{__('Обратитесь к администратору, чтобы получить доступ')}</p>
         </>
     );

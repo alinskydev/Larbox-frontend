@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
+import Can from '@/components/access/Can';
+import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import FormSection from '@/components/form/FormSection';
 import SubmitButton from '@/components/form/SubmitButton';
 import ImageInput from '@/components/inputs/ImageInput';
 import RowsInput from '@/components/inputs/RowsInput';
 import TextInput from '@/components/inputs/TextInput';
-import Can from '@/components/layout/Can';
-import PageHeader from '@/components/layout/PageHeader';
 import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
 import { sendRequest } from '@/utils/actions';

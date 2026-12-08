@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Button from '@/components/layout/Button';
+import Button from '@/components/elements/Button';
 import type { Paginated } from '@/types/response';
 import { getTranslator } from '@/utils/locale';
 import { type Params, toQuery } from '@/utils/query';

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import NewPasswordInput from '@/app/(panel)/admin/company/company/[id]/update-credential/NewPasswordInput';
+import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import FormSection from '@/components/form/FormSection';
 import SubmitButton from '@/components/form/SubmitButton';
 import TextInput from '@/components/inputs/TextInput';
-import PageHeader from '@/components/layout/PageHeader';
 import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
 import { sendRequest } from '@/utils/actions';

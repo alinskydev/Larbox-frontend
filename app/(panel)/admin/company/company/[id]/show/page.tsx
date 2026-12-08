@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
+import Can from '@/components/access/Can';
+import SuperadminOnly from '@/components/access/SuperadminOnly';
+import Button from '@/components/elements/Button';
+import PageHeader from '@/components/elements/PageHeader';
 import FormSection from '@/components/form/FormSection';
-import Button from '@/components/layout/Button';
-import Can from '@/components/layout/Can';
-import PageHeader from '@/components/layout/PageHeader';
-import SuperadminOnly from '@/components/layout/SuperadminOnly';
 import ResourceAction from '@/components/resource/buttons/ResourceAction';
 import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';

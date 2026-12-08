@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { type ReactNode, useEffect } from 'react';
-import { useUser } from '@/components/layout/UserProvider';
+import { useUser } from '@/components/providers/UserProvider';
 import { menu } from '@/config/menu';
 
 export default function HomePage(): ReactNode {

@@ -1,9 +1,9 @@
 'use client';
 
 import { type ReactNode, useState } from 'react';
+import Button from '@/components/elements/Button';
 import PasswordInput from '@/components/inputs/PasswordInput';
-import Button from '@/components/layout/Button';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 
 interface Props {
     name: string;

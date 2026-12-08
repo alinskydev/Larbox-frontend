@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import type { ReactNode, SubmitEvent } from 'react';
 import FormScope from '@/components/form/FormScope';
 import HiddenInput from '@/components/inputs/HiddenInput';
-import { useToast } from '@/components/layout/ToastProvider';
+import { useToast } from '@/components/providers/ToastProvider';
 import type { ApiResponse } from '@/types/response';
 import { useRequest } from '@/utils/useRequest';
 

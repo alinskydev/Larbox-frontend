@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import FieldLabel from '@/components/layout/FieldLabel';
+import FieldLabel from '@/components/elements/FieldLabel';
 import type { Model } from '@/models/base';
 import { getTranslator } from '@/utils/locale';
 

@@ -3,7 +3,7 @@
 import { type ReactNode, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type NativeInputProps } from '@/components/inputs/particles/InputWrapper';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 
 export default function PasswordInput({
     name,

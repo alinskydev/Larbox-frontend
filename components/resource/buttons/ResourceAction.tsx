@@ -2,9 +2,9 @@
 
 import { useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
-import Button, { type ButtonColor } from '@/components/layout/Button';
-import { useLocale } from '@/components/layout/LocaleProvider';
-import { useToast } from '@/components/layout/ToastProvider';
+import Button, { type ButtonColor } from '@/components/elements/Button';
+import { useLocale } from '@/components/providers/LocaleProvider';
+import { useToast } from '@/components/providers/ToastProvider';
 import type { HttpMethod } from '@/types/request';
 import { sendRequest } from '@/utils/actions';
 import { useRequest } from '@/utils/useRequest';

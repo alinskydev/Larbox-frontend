@@ -1,6 +1,6 @@
 import { type ReactNode, Suspense } from 'react';
 import Sidebar from '@/components/layout/Sidebar';
-import UserProvider from '@/components/layout/UserProvider';
+import UserProvider from '@/components/providers/UserProvider';
 import type { CurrentUser } from '@/models/user';
 import { get } from '@/utils/api';
 import { getTranslator } from '@/utils/locale';

@@ -2,7 +2,7 @@
 
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 
 export interface InputProps {
     name: string;

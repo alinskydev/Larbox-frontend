@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useFormStatus } from 'react-dom';
-import Button from '@/components/layout/Button';
+import Button from '@/components/elements/Button';
 
 export default function SubmitButton({ children }: { children: ReactNode }): ReactNode {
     const { pending } = useFormStatus();

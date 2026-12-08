@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import SubscriptionInputs from '@/app/(panel)/admin/company/subscription/SubscriptionInputs';
+import Can from '@/components/access/Can';
+import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import SubmitButton from '@/components/form/SubmitButton';
-import Can from '@/components/layout/Can';
-import PageHeader from '@/components/layout/PageHeader';
 import type { Subscription } from '@/models/company';
 import type { PageProps } from '@/types/props';
 import { sendRequest } from '@/utils/actions';

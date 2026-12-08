@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import Form from '@/components/form/Form';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import { apiUrl } from '@/config/app';
 import type { ApiResponse } from '@/types/response';
 import { saveToken } from '@/utils/actions';

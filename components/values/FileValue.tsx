@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import LinkValue from '@/components/values/LinkValue';
 import type { ValueProps } from '@/types/props';
 

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
+import Can from '@/components/access/Can';
+import Button from '@/components/elements/Button';
+import PageHeader from '@/components/elements/PageHeader';
 import FormSection from '@/components/form/FormSection';
-import Button from '@/components/layout/Button';
-import Can from '@/components/layout/Can';
-import PageHeader from '@/components/layout/PageHeader';
 import ResourceField from '@/components/resource/ResourceField';
 import ImageValue from '@/components/values/ImageValue';
 import LinkValue from '@/components/values/LinkValue';

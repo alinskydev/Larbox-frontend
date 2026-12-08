@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useToast } from '@/components/layout/ToastProvider';
+import { useToast } from '@/components/providers/ToastProvider';
 import type { ApiError, ApiResponse } from '@/types/response';
 
 interface RequestState {

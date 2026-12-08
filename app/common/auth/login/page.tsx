@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import AuthForm from '@/app/common/auth/AuthForm';
+import PageHeader from '@/components/elements/PageHeader';
+import TextLink from '@/components/elements/TextLink';
 import SubmitButton from '@/components/form/SubmitButton';
 import PasswordInput from '@/components/inputs/PasswordInput';
 import TextInput from '@/components/inputs/TextInput';
-import PageTitle from '@/components/layout/PageTitle';
-import TextLink from '@/components/layout/TextLink';
 import { getTranslator } from '@/utils/locale';
 
 export default async function LoginPage(): Promise<ReactNode> {
@@ -12,7 +12,7 @@ export default async function LoginPage(): Promise<ReactNode> {
 
     return (
         <>
-            <PageTitle>{__('Вход')}</PageTitle>
+            <PageHeader title={__('Вход')} />
 
             <AuthForm url="common/auth/login" redirectUrl="/">
                 <TextInput name="username" inputMode="email" autoComplete="username" />

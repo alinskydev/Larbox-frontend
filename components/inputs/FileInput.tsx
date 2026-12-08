@@ -1,10 +1,10 @@
 'use client';
 
 import { type ChangeEvent, type ReactNode, useEffect, useState } from 'react';
+import Button from '@/components/elements/Button';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type InputProps } from '@/components/inputs/particles/InputWrapper';
-import Button from '@/components/layout/Button';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import FileValue from '@/components/values/FileValue';
 import type { Image } from '@/types/image';
 import { toArray } from '@/utils/data';

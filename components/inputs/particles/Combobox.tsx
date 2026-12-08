@@ -4,7 +4,7 @@ import { type KeyboardEvent, type ReactNode, type UIEvent, useRef, useState } fr
 import { useInput } from '@/components/form/FormScope';
 import Chip from '@/components/inputs/particles/Chip';
 import InputWrapper, { type InputProps } from '@/components/inputs/particles/InputWrapper';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import type { Option } from '@/types/option';
 
 export interface ComboboxProps extends InputProps {

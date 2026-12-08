@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode, useId } from 'react';
-import { useLocale } from '@/components/layout/LocaleProvider';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import type { Image } from '@/types/image';
 import type { ValueProps } from '@/types/props';
 import { dataGetText } from '@/utils/data';
