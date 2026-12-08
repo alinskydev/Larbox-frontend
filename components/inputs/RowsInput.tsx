@@ -24,25 +24,44 @@ export default function RowsInput({ name, children }: Props): ReactNode {
         setRows(rows.filter((row) => row.key !== key));
     }
 
+    function moveUp(index: number): void {
+        setRows(rows.toSpliced(index - 1, 2, ...rows.slice(index - 1, index + 1).reverse()));
+    }
+
     return (
-        <div className="col-span-full space-y-4">
+        <div id={input.name} className="col-span-full space-y-4">
             {rows.map(({ key, record }, index) => (
-                <div key={key} className="flex items-end gap-4">
-                    <div className="grid flex-1 gap-4 sm:grid-cols-2">
+                <div key={key} className="flex flex-wrap items-end gap-2">
+                    <div className="grid min-w-48 flex-1 gap-4 sm:grid-cols-2">
                         <FormScope record={record} prefix={`${input.name}.${index}.`}>
                             {children}
                         </FormScope>
                     </div>
 
-                    <Button type="button" onClick={() => remove(key)}>
-                        {__('Убрать')}
-                    </Button>
+                    <div className="flex gap-2">
+                        <Button type="button" title={__('Выше')} disabled={index === 0} onClick={() => moveUp(index)}>
+                            ↑
+                        </Button>
+                        <Button
+                            type="button"
+                            title={__('Ниже')}
+                            disabled={index === rows.length - 1}
+                            onClick={() => moveUp(index + 1)}
+                        >
+                            ↓
+                        </Button>
+                        <Button type="button" onClick={() => remove(key)}>
+                            {__('Убрать')}
+                        </Button>
+                    </div>
                 </div>
             ))}
 
             <Button type="button" onClick={add}>
                 {__('Добавить')}
             </Button>
+
+            {input.error && <p className="text-red-700">{input.error}</p>}
         </div>
     );
 }

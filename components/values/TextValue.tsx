@@ -2,5 +2,7 @@ import type { ReactNode } from 'react';
 import type { ValueProps } from '@/types/props';
 
 export default function TextValue({ value }: ValueProps<string | number>): ReactNode {
-    return value;
+    if (!value && value !== 0) return null;
+
+    return <span className="whitespace-pre-wrap">{value}</span>;
 }

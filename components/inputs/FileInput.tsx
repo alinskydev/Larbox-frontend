@@ -1,12 +1,11 @@
 'use client';
 
-import { type ReactNode, useState } from 'react';
+import { type ChangeEvent, type ReactNode, useEffect, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import Button from '@/components/layout/Button';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import FileValue from '@/components/values/FileValue';
-import ImageValue from '@/components/values/ImageValue';
 import type { Image } from '@/types/image';
 import { toArray } from '@/utils/data';
 
@@ -16,22 +15,45 @@ export interface FileInputProps extends InputProps {
 
 interface Props extends FileInputProps {
     isMultiple?: boolean;
+    isImage?: boolean;
 }
 
-export default function FileInput({ name, label, accept, isMultiple = false }: Props): ReactNode {
+const rowClass = 'flex w-full items-center gap-3';
+const imageClass = 'size-20 rounded-lg border border-gray-200 bg-white object-contain';
+
+export default function FileInput({
+    name,
+    label,
+    hint,
+    accept,
+    isMultiple = false,
+    isImage = false,
+}: Props): ReactNode {
     const { __ } = useLocale();
     const input = useInput<Image | string | (Image | string)[]>(name);
     const [oldFiles, setOldFiles] = useState(toArray(input.value).map((file, key) => ({ key, file })));
+    const [newFiles, setNewFiles] = useState<{ name: string; url: string }[]>([]);
 
     const inputName = isMultiple ? `${input.name}[]` : input.name;
     const oldKeys = oldFiles.map(({ key }) => key);
+    const isReplaced = !isMultiple && newFiles.length > 0;
+
+    useEffect(() => {
+        return () => newFiles.forEach(({ url }) => URL.revokeObjectURL(url));
+    }, [newFiles]);
+
+    function change({ target }: ChangeEvent<HTMLInputElement>): void {
+        const files = Array.from(target.files ?? []);
+
+        setNewFiles(files.map((file) => ({ name: file.name, url: URL.createObjectURL(file) })));
+    }
 
     function remove(key: number): void {
         setOldFiles(oldFiles.filter((oldFile) => oldFile.key !== key));
     }
 
     return (
-        <InputWrapper name={name} label={label}>
+        <InputWrapper name={name} label={label} hint={hint}>
             <input
                 id={input.name}
                 name={inputName}
@@ -39,15 +61,30 @@ export default function FileInput({ name, label, accept, isMultiple = false }: P
                 accept={accept}
                 multiple={isMultiple}
                 className="file:mr-3 file:font-medium file:text-teal-700"
+                onChange={change}
             />
             <input type="hidden" name={`${input.name}_old_keys`} value={JSON.stringify(oldKeys)} />
 
-            {oldFiles.map(({ key, file }) => (
-                <div key={key} className="flex w-full items-center gap-3">
-                    {typeof file === 'string' ? <FileValue value={file} /> : <ImageValue value={file} />}
-                    <Button type="button" onClick={() => remove(key)}>
-                        {__('Убрать')}
-                    </Button>
+            {!isReplaced &&
+                oldFiles.map(({ key, file }) => (
+                    <div key={key} className={rowClass}>
+                        {typeof file === 'string' ? (
+                            <FileValue value={file} />
+                        ) : (
+                            <a href={file.original.raw} target="_blank">
+                                <img src={file.scaleDown_100.webp} alt="" className={imageClass} />
+                            </a>
+                        )}
+                        <Button type="button" onClick={() => remove(key)}>
+                            {__('Убрать')}
+                        </Button>
+                    </div>
+                ))}
+
+            {newFiles.map((file) => (
+                <div key={file.url} className={rowClass}>
+                    {isImage && <img src={file.url} alt="" className={imageClass} />}
+                    <span className="wrap-anywhere text-gray-600">{file.name}</span>
                 </div>
             ))}
         </InputWrapper>

@@ -6,15 +6,15 @@ import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper'
 
 type Props = InputProps & TextareaHTMLAttributes<HTMLTextAreaElement>;
 
-export default function TextareaInput({ name, label, defaultValue, ...attributes }: Props): ReactNode {
+export default function TextareaInput({ name, label, hint, defaultValue, ...attributes }: Props): ReactNode {
     const input = useInput<string>(name);
 
     return (
-        <InputWrapper name={name} label={label}>
+        <InputWrapper name={name} label={label} hint={hint}>
             <textarea
                 id={input.name}
                 name={input.name}
-                rows={3}
+                rows={5}
                 defaultValue={input.value ?? defaultValue}
                 {...attributes}
             />

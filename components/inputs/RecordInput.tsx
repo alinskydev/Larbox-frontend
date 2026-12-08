@@ -1,48 +1,40 @@
 'use client';
 
-import { type ChangeEvent, type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import Chip from '@/components/inputs/Chip';
-import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
-import { useLocale } from '@/components/layout/LocaleProvider';
-import { type RecordOption, searchRecords } from '@/utils/actions';
+import Combobox, { type ComboboxProps } from '@/components/inputs/Combobox';
+import type { Option } from '@/types/option';
+import { searchRecords } from '@/utils/actions';
 import { dataGetText, toArray } from '@/utils/data';
 import type { Params } from '@/utils/query';
 
 type Value = { id: number } | string | number;
 
-interface Props extends InputProps {
+interface Props extends ComboboxProps {
     url: string;
     urlField: string;
     relation?: string;
     relationField?: string;
     params?: Params;
-    isMultiple?: boolean;
-    isDisabled?: boolean;
 }
 
 export default function RecordInput({
-    name,
-    label,
     url,
     urlField,
-    relation = name,
+    relation,
     relationField = urlField,
     params = {},
-    isMultiple = false,
-    isDisabled = false,
+    ...props
 }: Props): ReactNode {
-    const { __ } = useLocale();
+    const { name, isMultiple } = props;
     const input = useInput<Value | Value[]>(name);
-    const relationInput = useInput<Value | Value[]>(relation);
+    const relationInput = useInput<Value | Value[]>(relation ?? name);
 
-    const inputName = isMultiple ? `${input.name}[]` : input.name;
-    const records: RecordOption[] = toArray(relationInput.value)
+    const records: Option[] = toArray(relationInput.value)
         .filter((item) => typeof item === 'object')
         .map((item) => ({ id: item.id, name: dataGetText(item, relationField) }));
 
     const [selected, setSelected] = useState(records);
-    const [options, setOptions] = useState<RecordOption[]>([]);
 
     useEffect(() => {
         const ids = toArray(input.value).map(String);
@@ -53,57 +45,13 @@ export default function RecordInput({
         }
     }, []);
 
-    async function search(text: string): Promise<void> {
-        const found = await searchRecords(url, urlField, params, text);
-        setOptions(found.filter(({ id }) => !selected.some((item) => item.id === id)));
-    }
-
-    function change({ target }: ChangeEvent<HTMLInputElement>): void {
-        const option = options.find(({ id, name }) => target.value === `${name} #${id}`);
-
-        if (!option) {
-            search(target.value);
-            return;
-        }
-
-        setSelected(isMultiple ? [...selected, option] : [option]);
-        setOptions([]);
-        target.value = '';
-    }
-
-    function remove(id: number): void {
-        setSelected(selected.filter((item) => item.id !== id));
-    }
-
     return (
-        <InputWrapper name={name} label={label}>
-            <input
-                id={input.name}
-                list={`${input.name}_options`}
-                placeholder={__('Начните вводить название')}
-                disabled={isDisabled}
-                onFocus={() => search('')}
-                onChange={change}
-            />
-
-            <datalist id={`${input.name}_options`}>
-                {options.map(({ id, name }) => (
-                    <option key={id} value={`${name} #${id}`} />
-                ))}
-            </datalist>
-
-            <div className="flex w-full flex-wrap gap-1.5 empty:hidden">
-                {selected.map(({ id, name }) => (
-                    <Chip
-                        key={id}
-                        name={inputName}
-                        value={id}
-                        text={name}
-                        isDisabled={isDisabled}
-                        onRemove={() => remove(id)}
-                    />
-                ))}
-            </div>
-        </InputWrapper>
+        <Combobox
+            selected={selected}
+            delay={300}
+            load={(search, page) => searchRecords(url, urlField, params, search, page)}
+            onChange={setSelected}
+            {...props}
+        />
     );
 }

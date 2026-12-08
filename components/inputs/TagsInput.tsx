@@ -7,7 +7,7 @@ import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper'
 import { useLocale } from '@/components/layout/LocaleProvider';
 import { toArray } from '@/utils/data';
 
-export default function TagsInput({ name, label }: InputProps): ReactNode {
+export default function TagsInput({ name, label, hint }: InputProps): ReactNode {
     const { __ } = useLocale();
     const input = useInput<string | string[]>(name);
     const [tags, setTags] = useState(toArray(input.value));
@@ -27,7 +27,7 @@ export default function TagsInput({ name, label }: InputProps): ReactNode {
     }
 
     return (
-        <InputWrapper name={name} label={label}>
+        <InputWrapper name={name} label={label} hint={hint}>
             <input
                 id={input.name}
                 placeholder={__('Введите текст и нажмите Enter')}

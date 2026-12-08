@@ -2,15 +2,19 @@
 
 import type { ReactNode, SelectHTMLAttributes } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import InputWrapper from '@/components/inputs/InputWrapper';
-import type { OptionsInputProps } from '@/components/inputs/OptionsInput';
+import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
+
+export interface OptionsInputProps extends InputProps {
+    options: Record<string, string>;
+}
 
 type Props = OptionsInputProps & SelectHTMLAttributes<HTMLSelectElement> & { emptyText?: string };
 
 export default function SelectInput({
     name,
     label,
+    hint,
     options,
     emptyText = 'Не выбрано',
     defaultValue = '',
@@ -20,7 +24,7 @@ export default function SelectInput({
     const input = useInput<string | number>(name);
 
     return (
-        <InputWrapper name={name} label={label}>
+        <InputWrapper name={name} label={label} hint={hint}>
             <select id={input.name} name={input.name} defaultValue={input.value ?? defaultValue} {...attributes}>
                 <option value="">{__(emptyText)}</option>
                 {Object.entries(options).map(([value, text]) => (

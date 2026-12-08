@@ -1,0 +1,35 @@
+'use client';
+
+import { useOptimistic, useState } from 'react';
+import { useToast } from '@/components/layout/ToastProvider';
+import { sendRequest } from '@/utils/actions';
+import { useRequest } from '@/utils/useRequest';
+
+interface HttpValueState {
+    value: string;
+    isPending: boolean;
+    change: (value: string) => void;
+}
+
+export function useHttpValue(url: string, initialValue: string): HttpValueState {
+    const toast = useToast();
+    const { isPending, send } = useRequest();
+    const [savedValue, setSavedValue] = useState(initialValue);
+    const [value, setValue] = useOptimistic(savedValue);
+
+    function change(newValue: string): void {
+        function request(): ReturnType<typeof sendRequest> {
+            setValue(newValue);
+            return sendRequest('PATCH', `${url}/${newValue}`);
+        }
+
+        function succeed(): void {
+            setSavedValue(newValue);
+            toast('Изменения сохранены');
+        }
+
+        send(request, succeed);
+    }
+
+    return { value, isPending, change };
+}

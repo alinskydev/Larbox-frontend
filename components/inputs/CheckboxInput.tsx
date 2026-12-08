@@ -7,6 +7,7 @@ import InputWrapper, { type NativeInputProps } from '@/components/inputs/InputWr
 export default function CheckboxInput({
     name,
     label,
+    hint,
     defaultChecked = false,
     className = 'my-0.5 size-4',
     ...attributes
@@ -14,7 +15,7 @@ export default function CheckboxInput({
     const input = useInput<boolean | number>(name);
 
     return (
-        <InputWrapper name={name} label={label}>
+        <InputWrapper name={name} label={label} hint={hint}>
             <input type="hidden" name={input.name} value="0" disabled={attributes.disabled} />
             <input
                 id={input.name}

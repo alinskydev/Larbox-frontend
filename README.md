@@ -42,9 +42,13 @@ Production: `npm run build`, then `npm run start`.
 
 ## Inputs
 
-`components/inputs/`: one component per input type, the same ones are used in forms and in `filters`. The label, value and error are found by `name`, `label` replaces the label. Simple inputs also take native attributes: `required`, `disabled`, `defaultValue`.
+`components/inputs/`: one component per input type, the same ones are used in forms and in `filters`. The label, value and error are found by `name`, `label` replaces the label, `hint` adds a text under the input. Simple inputs also take native attributes: `required`, `disabled`, `defaultValue`.
 
-`RecordInput` takes `urlField`, the field of `url` to search by and to show, and `relation` with `relationField`, the loaded relation and its field with the text of the current value.
+`RecordInput` takes `urlField`, the field of `url` to search by and to show, and `relation` with `relationField`, the loaded relation and its field with the text of the current value. The list is loaded by pages while it is scrolled.
+
+`TextEditorInput` edits HTML, `LocalizedInput` does the same with `isHtml`. Images are inserted by URL, the API has no upload for them.
+
+Rows of `RowsInput` that are records of the API need `<HiddenInput name="id" />` among the inputs.
 
 `data-skip-empty` on an input: an empty value is not sent at all. `PasswordInput` has it, so an empty password keeps the old one.
 
@@ -52,14 +56,15 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 
 | Type | Components |
 | --- | --- |
-| Text | `TextInput`, `TextareaInput`, `LocalizedInput`, `EmailInput`, `PhoneInput`, `UrlInput`, `PasswordInput`, `HiddenInput` |
-| Number, date | `NumberInput`, `DateInput`, `DateTimeInput` |
-| Range, for filters | `NumberRangeInput`, `DateRangeInput` |
+| Text | `TextInput`, `TextareaInput`, `TextEditorInput`, `LocalizedInput`, `EmailInput`, `PhoneInput`, `PasswordInput`, `HiddenInput` |
+| Number, date | `NumberInput`, `DateInput`, `DateTimeInput`, `TimeInput` |
 | Yes / no, not for filters | `CheckboxInput`, `SwitchInput` |
-| Choice from `options` | `SelectInput`, `RadioInput`, `CheckboxListInput` |
+| Choice from `options` | `SelectInput`, `SearchSelectInput` (with search and `isMultiple`) |
 | Records of the API | `RecordInput` (`isMultiple` only with `common/record/*`) |
 | Files | `FileInput`, `FilesInput`, `ImageInput`, `ImagesInput` |
 | Arrays | `TagsInput` for strings, `RowsInput` for objects |
+
+A range in `filters` is two inputs: `<DateInput name="created_at.0" label="..." />` and `<DateInput name="created_at.1" label="..." />`.
 
 All files of one form must fit into `bodySizeLimit` of `next.config.ts`.
 
@@ -82,12 +87,15 @@ columns={{
 
 | Type | Components |
 | --- | --- |
-| Text | `TextValue`, `LongTextValue`, `LocalizedValue` |
+| Text | `TextValue`, `LongTextValue`, `LocalizedValue`, `HtmlValue` |
 | Number, date | `NumberValue`, `MoneyValue`, `DateValue`, `DateTimeValue` |
-| Status | `BadgeValue`, `BooleanValue`, `EnumValue` (`enumName="Trade.SaleStatus"`) |
-| Link | `LinkValue`, `EmailValue`, `PhoneValue`, `FileValue` |
+| Status | `BadgeValue`, `BooleanValue` |
+| Link | `LinkValue`, `EmailValue`, `FileValue`, `FilesValue` |
 | Image | `ImageValue`, `ImagesValue` |
-| Array, object | `ListValue`, `JsonValue` |
+| Array, object | `ListValue`, `RowsValue` (a table, `columns` as in `ResourceIndex`), `FieldsValue` (`fields` of a record with labels), `JsonValue` |
+| Changed right in the table | `HttpSelectValue`, `HttpSwitchValue`: the new value is sent as `PATCH {url}/{value}`, a switch sends `1` or `0` |
+
+`HtmlValue` shows HTML in an isolated frame, scripts in it are not executed. Do not print HTML of the API in any other way.
 
 ## Field labels
 
