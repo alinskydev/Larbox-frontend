@@ -15,7 +15,13 @@ export interface Company extends Model {
 
     parent?: Company | null;
     subscription?: Subscription;
+    credential?: Credential;
     director?: User;
+}
+
+export interface Credential {
+    telegram_chats: { name: string; chat_id: number }[];
+    store?: { username: string | null; password: boolean };
 }
 
 export interface Subscription extends Model {

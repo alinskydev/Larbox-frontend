@@ -3,6 +3,7 @@ import Form from '@/components/form/Form';
 import FormSection from '@/components/form/FormSection';
 import SubmitButton from '@/components/form/SubmitButton';
 import ImageInput from '@/components/inputs/ImageInput';
+import RowsInput from '@/components/inputs/RowsInput';
 import TextInput from '@/components/inputs/TextInput';
 import Can from '@/components/layout/Can';
 import PageHeader from '@/components/layout/PageHeader';
@@ -17,7 +18,7 @@ const url = 'company/company/company';
 export default async function CompanyUpdatePage({ params }: PageProps): Promise<ReactNode> {
     const { id } = await params;
     const __ = await getTranslator();
-    const company = await get<Company>(`${url}/${id}`);
+    const company = await get<Company>(`${url}/${id}`, { 'with[]': ['credential'] });
 
     return (
         <Can permission={`${url}/update`} redirectUrl="/common/forbidden">
@@ -33,6 +34,13 @@ export default async function CompanyUpdatePage({ params }: PageProps): Promise<
                     <TextInput name="name" />
                     <TextInput name="address" />
                     <ImageInput name="logo" />
+                </FormSection>
+
+                <FormSection title="Чаты Telegram">
+                    <RowsInput name="credential.telegram_chats">
+                        <TextInput name="name" />
+                        <TextInput name="chat_id" type="number" />
+                    </RowsInput>
                 </FormSection>
 
                 <SubmitButton>{__('Сохранить')}</SubmitButton>

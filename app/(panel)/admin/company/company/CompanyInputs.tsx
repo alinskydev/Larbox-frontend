@@ -47,7 +47,7 @@ export default function CompanyInputs({ isParentDisabled = false }: { isParentDi
                 />
             </FormSection>
 
-            <FormSection title="Чаты Telegram" hint="Текущие чаты не показываются. Новый список заменит их целиком.">
+            <FormSection title="Чаты Telegram">
                 <RowsInput name="credential.telegram_chats">
                     <TextInput name="name" />
                     <TextInput name="chat_id" type="number" />

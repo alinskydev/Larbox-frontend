@@ -15,21 +15,19 @@ export default async function CompanyUpdateCredentialPage({ params }: PageProps)
     const { id } = await params;
     const __ = await getTranslator();
     const url = `admin/company/company/${id}`;
-    const company = await get<Company>(url);
+    const company = await get<Company>(url, { 'with[]': ['credential'] });
 
     return (
         <>
             <PageHeader title={company.name} backUrl={`/${url}/show`} />
 
             <Form
+                key={company.updated_at}
                 action={sendRequest.bind(null, 'PATCH', `${url}/update-credential`)}
                 redirectUrl={`/${url}/show`}
                 record={company}
             >
-                <FormSection
-                    title="Доступ к Store"
-                    hint="Текущие данные не показываются. Пустой пароль оставит прежний."
-                >
+                <FormSection title="Доступ к Store" hint="Пустой пароль оставит прежний.">
                     <TextInput name="credential.store.username" required />
                     <PasswordInput name="credential.store.new_password" />
                 </FormSection>

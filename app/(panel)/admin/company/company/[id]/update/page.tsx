@@ -15,7 +15,9 @@ const url = 'admin/company/company';
 export default async function CompanyUpdatePage({ params }: PageProps): Promise<ReactNode> {
     const { id } = await params;
     const __ = await getTranslator();
-    const company = await get<Company>(`${url}/${id}`, { 'with[]': ['parent', 'subscription', 'director.roles'] });
+    const company = await get<Company>(`${url}/${id}`, {
+        'with[]': ['parent', 'subscription', 'credential', 'director.roles'],
+    });
 
     return (
         <Can permission={`${url}/update`} redirectUrl="/common/forbidden">

@@ -10,6 +10,7 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import ImageValue from '@/components/values/ImageValue';
 import LinkValue from '@/components/values/LinkValue';
 import ListValue from '@/components/values/ListValue';
+import RowsValue from '@/components/values/RowsValue';
 import TextValue from '@/components/values/TextValue';
 import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
@@ -21,7 +22,9 @@ const url = 'admin/company/company';
 export default async function CompanyShowPage({ params }: PageProps): Promise<ReactNode> {
     const { id } = await params;
     const __ = await getTranslator();
-    const company = await get<Company>(`${url}/${id}`, { 'with[]': ['parent', 'subscription', 'director.roles'] });
+    const company = await get<Company>(`${url}/${id}`, {
+        'with[]': ['parent', 'subscription', 'credential', 'director.roles'],
+    });
     const { director } = company;
 
     return (
@@ -73,6 +76,16 @@ export default async function CompanyShowPage({ params }: PageProps): Promise<Re
                 <ResourceField name="director.roles">
                     <ListValue value={director?.roles?.map((role) => role.name)} />
                 </ResourceField>
+            </FormSection>
+
+            <FormSection title="Чаты Telegram" className="*:col-span-full empty:before:content-['—']">
+                <RowsValue
+                    value={company.credential?.telegram_chats}
+                    columns={{
+                        'credential.telegram_chats.*.name': (chat) => <TextValue value={chat.name} />,
+                        'credential.telegram_chats.*.chat_id': (chat) => <TextValue value={chat.chat_id} />,
+                    }}
+                />
             </FormSection>
         </>
     );
