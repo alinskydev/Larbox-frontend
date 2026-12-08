@@ -5,7 +5,7 @@ import { useInput } from '@/components/form/FormScope';
 import Chip from '@/components/inputs/Chip';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
-import { type RecordOption, searchRecords } from '@/utils/actions/records';
+import { type RecordOption, searchRecords } from '@/utils/actions';
 import { dataGetText, toArray } from '@/utils/data';
 import type { Params } from '@/utils/query';
 

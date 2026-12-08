@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import Form from '@/components/form/Form';
 import PageHeader from '@/components/layout/PageHeader';
 import type { Model } from '@/models/base';
-import { sendRequest } from '@/utils/actions/request';
+import { sendRequest } from '@/utils/actions';
 import { get } from '@/utils/api';
 import { dataGetText } from '@/utils/data';
 import { getTranslator } from '@/utils/locale';

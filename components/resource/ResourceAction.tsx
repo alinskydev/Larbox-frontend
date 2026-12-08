@@ -6,7 +6,7 @@ import Button, { type ButtonColor } from '@/components/layout/Button';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import { useToast } from '@/components/layout/ToastProvider';
 import type { HttpMethod } from '@/types/request';
-import { sendRequest } from '@/utils/actions/request';
+import { sendRequest } from '@/utils/actions';
 import { useRequest } from '@/utils/useRequest';
 
 interface Props {

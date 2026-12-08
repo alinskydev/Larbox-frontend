@@ -18,15 +18,10 @@ export function toApiQuery(params: Params): string {
     const apiParams: Params = {};
 
     for (const [name, value] of Object.entries(params)) {
-        apiParams[toApiName(name)] = value;
+        const apiName = name.replace(/\.(\d+)$/, '[$1]').replace(/^filter\.([^[]+)/, 'filter[$1]');
+
+        apiParams[apiName] = value;
     }
 
     return toQuery(apiParams);
-}
-
-function toApiName(name: string): string {
-    const lastIndex = /\.(\d+)$/;
-    const filterName = /^filter\.([^[]+)/;
-
-    return name.replace(lastIndex, '[$1]').replace(filterName, 'filter[$1]');
 }

@@ -3,9 +3,10 @@ import type { ApiError, ApiResponse } from '@/types/response';
 export async function parseResponse<T>(response: Response): Promise<ApiResponse<T>> {
     const { ok, status } = response;
     const text = await response.text();
+    const unescapedText = text.replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 
     try {
-        const data: unknown = JSON.parse(unescapeTags(text));
+        const data: unknown = JSON.parse(unescapedText);
 
         if (ok) return { ok, status, data: data as T };
 
@@ -13,8 +14,4 @@ export async function parseResponse<T>(response: Response): Promise<ApiResponse<
     } catch {
         return { ok: false, status, data: { message: 'Сервер вернул некорректный ответ' } };
     }
-}
-
-function unescapeTags(text: string): string {
-    return text.replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 }

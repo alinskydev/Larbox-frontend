@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import { get } from '@/utils/api';
 
-export interface System {
+interface System {
     enums: Record<string, Record<string, Record<string, string>>>;
     translations: {
         fields: Record<string, string>;
