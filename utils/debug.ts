@@ -11,37 +11,54 @@ export interface DebugEntry {
     response: string;
 }
 
+interface SentRequest {
+    method: HttpMethod;
+    url: string;
+    body?: FormData;
+    duration: number;
+    response: Response;
+}
+
 declare global {
     var debugEntries: DebugEntry[] | undefined;
 }
 
-const limit = 500;
+const maxEntries = 500;
 
 export const entries: DebugEntry[] = (globalThis.debugEntries ??= []);
 
-export async function recordRequest(
-    method: HttpMethod,
-    url: string,
-    response: Response,
-    duration: number,
-    body: FormData = new FormData(),
-): Promise<void> {
+export async function recordRequest({
+    method,
+    url,
+    body = new FormData(),
+    duration,
+    response,
+}: SentRequest): Promise<void> {
     const [path = '', query] = url.split('?');
-    const params = [...new URLSearchParams(query), ...body];
-    const text = await response.text();
+    const responseText = await response.text();
 
     entries.unshift({
         id: crypto.randomUUID(),
         time: new Date().toLocaleTimeString('ru'),
         method: String(body.get('_method') ?? method),
         path,
-        params: params.map(([name, value]) => `${name}: ${value instanceof File ? value.name : value}`).join('\n'),
+        params: formatParams([...new URLSearchParams(query), ...body]),
         status: response.status,
         duration,
-        response: formatJson(text),
+        response: formatJson(responseText),
     });
 
-    entries.splice(limit);
+    entries.splice(maxEntries);
+}
+
+function formatParams(params: [string, FormDataEntryValue][]): string {
+    const lines = params.map(([name, value]) => {
+        const text = value instanceof File ? value.name : value;
+
+        return `${name}: ${text}`;
+    });
+
+    return lines.join('\n');
 }
 
 function formatJson(text: string): string {

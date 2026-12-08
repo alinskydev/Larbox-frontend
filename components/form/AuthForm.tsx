@@ -7,7 +7,7 @@ import { useLocale } from '@/components/layout/LocaleProvider';
 import PageTitle from '@/components/layout/PageTitle';
 import { apiUrl } from '@/config/app';
 import type { ApiResponse } from '@/types/response';
-import { saveToken } from '@/utils/actions';
+import { saveToken } from '@/utils/actions/auth';
 import { parseResponse } from '@/utils/response';
 
 interface Props {

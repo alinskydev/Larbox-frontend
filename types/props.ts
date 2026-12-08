@@ -1,4 +1,4 @@
-import type { Params } from '@/utils/data';
+import type { Params } from '@/utils/query';
 
 export interface PageProps {
     params: Promise<{ id: string }>;

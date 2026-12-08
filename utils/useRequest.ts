@@ -4,10 +4,12 @@ import { useState, useTransition } from 'react';
 import { useToast } from '@/components/layout/ToastProvider';
 import type { ApiError, ApiResponse } from '@/types/response';
 
+type SendRequest = () => Promise<ApiResponse>;
+
 interface RequestState {
     errors: ApiError['errors'];
     isPending: boolean;
-    send: (request: () => Promise<ApiResponse>, onSuccess: () => void) => void;
+    send: (sendRequest: SendRequest, onSuccess: () => void) => void;
 }
 
 export function useRequest(): RequestState {
@@ -15,35 +17,41 @@ export function useRequest(): RequestState {
     const [errors, setErrors] = useState<ApiError['errors']>({});
     const [isPending, startTransition] = useTransition();
 
-    function send(request: () => Promise<ApiResponse>, onSuccess: () => void): void {
+    function send(sendRequest: SendRequest, onSuccess: () => void): void {
         startTransition(async () => {
-            try {
-                const { ok, data } = await request();
+            const response = await sendRequest().catch(() => null);
 
-                if (ok) {
-                    setErrors({});
-                    onSuccess();
-                } else {
-                    showError(data);
-                }
-            } catch {
+            if (!response) {
                 toast('Нет связи с сервером', 'error');
+                return;
             }
+
+            if (!response.ok) {
+                showError(response.data);
+                return;
+            }
+
+            setErrors({});
+            onSuccess();
         });
     }
 
-    function showError(error: ApiError): void {
-        setErrors(error.errors);
+    function showError({ message, errors }: ApiError): void {
+        setErrors(errors);
 
-        if (!error.errors) {
-            toast(error.message, 'error');
+        if (!errors) {
+            toast(message, 'error');
             return;
         }
 
-        for (const [field, messages] of Object.entries(error.errors)) {
-            if (!document.getElementById(field)) toast(messages[0], 'error');
+        for (const [field, messages] of Object.entries(errors)) {
+            if (!hasInput(field)) toast(messages[0], 'error');
         }
     }
 
     return { errors, isPending, send };
+}
+
+function hasInput(field: string): boolean {
+    return document.getElementById(field) !== null;
 }

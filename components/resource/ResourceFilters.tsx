@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import FormScope from '@/components/form/FormScope';
 import SelectInput from '@/components/inputs/SelectInput';
 import Button from '@/components/layout/Button';
-import { type Params, toQuery } from '@/utils/data';
+import { type Params, toQuery } from '@/utils/query';
 import { getTranslator } from '@/utils/locale';
 import { getPermissions } from '@/utils/user';
 

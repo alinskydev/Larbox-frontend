@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher';
 import Logo from '@/components/layout/Logo';
-import { logout } from '@/utils/actions';
+import { logout } from '@/utils/actions/auth';
 
 interface Props {
     menu: [url: string, label: string][];

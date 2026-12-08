@@ -4,11 +4,10 @@ import en from '@/lang/en.json';
 import uz from '@/lang/uz.json';
 import { getSystem } from '@/utils/system';
 
-const dictionaries: Record<Locale, Record<string, string>> = { ru: {}, en, uz };
+type Translations = Record<string, string>;
+type Translator = (text: string) => string;
 
-function isLocale(locale: string): locale is Locale {
-    return Object.hasOwn(languages, locale);
-}
+const dictionaries: Record<Locale, Translations> = { ru: {}, en, uz };
 
 export async function getLocale(): Promise<Locale> {
     const cookieStore = await cookies();
@@ -17,20 +16,30 @@ export async function getLocale(): Promise<Locale> {
     return isLocale(locale) ? locale : defaultLocale;
 }
 
-export async function getTranslations(): Promise<Record<string, string>> {
-    const cookieStore = await cookies();
-    const locale = await getLocale();
-    const texts = dictionaries[locale];
-
-    if (!cookieStore.has('token')) return texts;
-
-    const system = await getSystem().catch(() => null);
-
-    return { ...texts, ...system?.translations.fields };
-}
-
-export async function getTranslator(): Promise<(text: string) => string> {
+export async function getTranslator(): Promise<Translator> {
     const translations = await getTranslations();
 
     return (text) => translations[text] ?? text;
+}
+
+export async function getTranslations(): Promise<Translations> {
+    const locale = await getLocale();
+    const fieldLabels = await getFieldLabels();
+
+    return { ...dictionaries[locale], ...fieldLabels };
+}
+
+async function getFieldLabels(): Promise<Translations> {
+    const cookieStore = await cookies();
+    const isGuest = !cookieStore.has('token');
+
+    if (isGuest) return {};
+
+    const system = await getSystem().catch(() => null);
+
+    return system?.translations.fields ?? {};
+}
+
+function isLocale(locale: string): locale is Locale {
+    return Object.hasOwn(languages, locale);
 }

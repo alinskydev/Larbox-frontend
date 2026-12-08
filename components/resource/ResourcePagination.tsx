@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Button from '@/components/layout/Button';
 import type { Paginated } from '@/types/response';
-import { type Params, toQuery } from '@/utils/data';
+import { type Params, toQuery } from '@/utils/query';
 import { getTranslator } from '@/utils/locale';
 
 interface Props {

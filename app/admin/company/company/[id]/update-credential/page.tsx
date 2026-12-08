@@ -6,7 +6,7 @@ import TextInput from '@/components/inputs/TextInput';
 import PageHeader from '@/components/layout/PageHeader';
 import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
-import { sendRequest } from '@/utils/actions';
+import { sendRequest } from '@/utils/actions/request';
 import { get } from '@/utils/api';
 
 export default async function CompanyUpdateCredentialPage({ params }: PageProps): Promise<ReactNode> {

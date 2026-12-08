@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import { languages } from '@/config/app';
-import { setLocale } from '@/utils/actions';
+import { setLocale } from '@/utils/actions/locale';
 
 export default function LocaleSwitcher(): ReactNode {
     const { locale, __ } = useLocale();
