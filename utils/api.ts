@@ -30,7 +30,7 @@ export async function request<T>(
     if (!response) return { ok: false, status: 0, data: { message: 'Нет связи с сервером' } };
 
     if (process.env.NODE_ENV === 'development') {
-        await recordRequest(method, url, response, Date.now() - startedAt, body);
+        await recordRequest(method, url, headers, response, Date.now() - startedAt, body);
     }
 
     return parseResponse(response, locale, __);

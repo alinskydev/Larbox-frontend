@@ -152,7 +152,7 @@ The accent color is Tailwind `teal`, the logo and the favicon are `assets/icon.s
 
 ## Requests to the API
 
-Most requests are sent by the Next.js server, so the browser does not show them. With `npm run dev` open `/debug`: the last 500 requests with their parameters and responses, the list is updated when the tab gets focus. Requests of the auth pages are sent by the browser, see its Network tab.
+Most requests are sent by the Next.js server, so the browser does not show them. With `npm run dev` open `/debug`: the last 500 requests with their headers, parameters and responses, the list is updated when the tab gets focus. Requests of the auth pages are sent by the browser, see its Network tab.
 
 `sendRequest()` sends `Idempotency-Key` for `IdempotencyMiddleware`. The key is made of `submissionId` and the data: the same form sent again after a lost response does not create a second record, a changed form is a new request. `useRequest()` gives `submissionId` and replaces it after a success.
 

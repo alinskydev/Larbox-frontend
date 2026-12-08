@@ -5,9 +5,11 @@ export interface DebugEntry {
     time: string;
     method: string;
     path: string;
+    requestHeaders: string;
     params: string;
     status: number;
     duration: number;
+    responseHeaders: string;
     response: string;
 }
 
@@ -22,13 +24,12 @@ export const entries: DebugEntry[] = (globalThis.debugEntries ??= []);
 export async function recordRequest(
     method: HttpMethod,
     url: string,
+    headers: Record<string, string>,
     response: Response,
     duration: number,
     body: FormData = new FormData(),
 ): Promise<void> {
     const [path = '', query] = url.split('?');
-    const params = [...new URLSearchParams(query), ...body];
-    const lines = params.map(([name, value]) => `${name}: ${value instanceof File ? value.name : value}`);
     const text = await response.clone().text();
 
     entries.unshift({
@@ -36,13 +37,19 @@ export async function recordRequest(
         time: new Date().toLocaleTimeString('ru'),
         method: String(body.get('_method') ?? method),
         path,
-        params: lines.join('\n'),
+        requestHeaders: formatPairs(Object.entries(headers)),
+        params: formatPairs([...new URLSearchParams(query), ...body]),
         status: response.status,
         duration,
+        responseHeaders: formatPairs([...response.headers]),
         response: formatJson(text),
     });
 
     entries.splice(maxEntries);
+}
+
+function formatPairs(pairs: [string, FormDataEntryValue][]): string {
+    return pairs.map(([name, value]) => `${name}: ${value instanceof File ? value.name : value}`).join('\n');
 }
 
 function formatJson(text: string): string {

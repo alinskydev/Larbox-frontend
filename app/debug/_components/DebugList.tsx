@@ -22,7 +22,6 @@ const methodColors: Record<string, BadgeColor> = {
 };
 
 const rowClass = 'grid grid-cols-[4rem_3rem_4.5rem_1fr_auto] items-center justify-items-start gap-3 px-4 py-3';
-const codeClass = 'max-h-96 overflow-auto rounded-lg bg-gray-100 p-3 text-xs';
 
 export default function DebugList({ loadEntries, clearEntries }: Props): ReactNode {
     const [entries, setEntries] = useState<DebugEntry[]>([]);
@@ -52,19 +51,21 @@ export default function DebugList({ loadEntries, clearEntries }: Props): ReactNo
             </PageHeader>
 
             <div className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white shadow-xs">
-                {entries.map(({ id, time, method, path, params, status, duration, response }) => (
-                    <details key={id}>
+                {entries.map((entry) => (
+                    <details key={entry.id}>
                         <summary className={`${rowClass} cursor-pointer hover:bg-gray-50`}>
-                            <span className="text-gray-600">{time}</span>
-                            <BadgeValue value={status} color={status < 400 ? 'green' : 'red'} />
-                            <BadgeValue value={method} color={methodColors[method]} />
-                            <span className="wrap-anywhere">{path}</span>
-                            <span className="text-gray-600">{duration} мс</span>
+                            <span className="text-gray-600">{entry.time}</span>
+                            <BadgeValue value={entry.status} color={entry.status < 400 ? 'green' : 'red'} />
+                            <BadgeValue value={entry.method} color={methodColors[entry.method]} />
+                            <span className="wrap-anywhere">{entry.path}</span>
+                            <span className="text-gray-600">{entry.duration} мс</span>
                         </summary>
 
                         <div className="grid gap-3 px-4 pb-4">
-                            {params && <pre className={codeClass}>{params}</pre>}
-                            <pre className={codeClass}>{response}</pre>
+                            <DebugBlock title="Заголовки запроса" text={entry.requestHeaders} />
+                            <DebugBlock title="Параметры" text={entry.params} />
+                            <DebugBlock title="Заголовки ответа" text={entry.responseHeaders} />
+                            <DebugBlock title="Ответ" text={entry.response} />
                         </div>
                     </details>
                 ))}
@@ -74,5 +75,16 @@ export default function DebugList({ loadEntries, clearEntries }: Props): ReactNo
 
             {entries.length === count && <Button onClick={() => setCount(count + pageSize)}>Показать ещё</Button>}
         </main>
+    );
+}
+
+function DebugBlock({ title, text }: { title: string; text: string }): ReactNode {
+    if (!text) return null;
+
+    return (
+        <div className="min-w-0 space-y-1">
+            <p className="text-gray-600">{title}</p>
+            <pre className="max-h-96 overflow-auto rounded-lg bg-gray-100 p-3 text-xs">{text}</pre>
+        </div>
     );
 }
