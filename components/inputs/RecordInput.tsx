@@ -6,24 +6,39 @@ import Chip from '@/components/inputs/Chip';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import { type RecordOption, searchRecords } from '@/utils/actions';
-import { type Params, toArray } from '@/utils/data';
+import { dataGet, type Params, toArray } from '@/utils/data';
 
 interface Props extends InputProps {
     url: string;
+    urlField: string;
+    relation?: string;
+    relationField?: string;
     params?: Params;
     isMultiple?: boolean;
     isDisabled?: boolean;
 }
 
-type Value = RecordOption | string | number;
+type Value = { id: number } | string | number;
 
-export default function RecordInput({ name, label, url, params = {}, isMultiple = false, isDisabled = false }: Props) {
+export default function RecordInput({
+    name,
+    label,
+    url,
+    urlField,
+    relation = name,
+    relationField = urlField,
+    params = {},
+    isMultiple = false,
+    isDisabled = false,
+}: Props) {
     const { __ } = useLocale();
     const input = useInput<Value | Value[]>(name);
-    const relation = useInput<Value | Value[]>(name.replace(/_id$/, ''));
+    const relationInput = useInput<Value | Value[]>(relation);
 
     const inputName = isMultiple ? `${input.name}[]` : input.name;
-    const records = toArray(relation.value).filter((item) => typeof item === 'object');
+    const records: RecordOption[] = toArray(relationInput.value)
+        .filter((item) => typeof item === 'object')
+        .map((item) => ({ id: item.id, name: dataGet(item, relationField) as string }));
 
     const [selected, setSelected] = useState(records);
     const [options, setOptions] = useState<RecordOption[]>([]);
@@ -33,12 +48,12 @@ export default function RecordInput({ name, label, url, params = {}, isMultiple 
         const idParam = isMultiple ? 'filter.id[]' : 'filter.id';
 
         if (records.length === 0 && ids.length > 0) {
-            searchRecords(url, { [idParam]: ids }).then(setSelected);
+            searchRecords(url, urlField, { [idParam]: ids }).then(setSelected);
         }
     }, []);
 
     async function search(text: string): Promise<void> {
-        const found = await searchRecords(url, params, text);
+        const found = await searchRecords(url, urlField, params, text);
         setOptions(found.filter(({ id }) => !selected.some((item) => item.id === id)));
     }
 

@@ -17,7 +17,7 @@ export default function Sidebar({ menu, username }: Props) {
     const pathname = usePathname();
 
     function isActive(url: string): boolean {
-        return pathname.startsWith(`/${url}`);
+        return `${pathname}/`.startsWith(`/${url}/`);
     }
 
     return (

@@ -1,5 +1,6 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import Button, { type ButtonColor } from '@/components/layout/Button';
 import { useLocale } from '@/components/layout/LocaleProvider';
@@ -19,14 +20,17 @@ export default function ResourceAction({ method, url, color, confirmText, childr
     const { __ } = useLocale();
     const toast = useToast();
     const { isPending, send } = useRequest();
+    const router = useRouter();
+
+    function succeed(): void {
+        toast('Изменения сохранены');
+        router.refresh();
+    }
 
     function process(): void {
         if (confirmText && !confirm(__(confirmText))) return;
 
-        send(
-            () => sendRequest(method, url),
-            () => toast('Изменения сохранены'),
-        );
+        send(() => sendRequest(method, url), succeed);
     }
 
     return (

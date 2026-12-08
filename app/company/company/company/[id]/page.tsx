@@ -8,7 +8,7 @@ export default async function CompanyFormPage({ params }: PageProps) {
     const { id } = await params;
 
     return (
-        <ResourceForm id={id} url="company/company/company">
+        <ResourceForm id={id} url="company/company/company" titleField="name">
             <FormSection title="Основное">
                 <TextInput name="name" />
                 <TextInput name="address" />

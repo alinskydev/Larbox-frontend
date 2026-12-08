@@ -5,19 +5,29 @@ import PageHeader from '@/components/layout/PageHeader';
 import type { Model } from '@/models/base';
 import { sendRequest } from '@/utils/actions';
 import { get } from '@/utils/api';
+import { dataGet } from '@/utils/data';
 import { getTranslator } from '@/utils/locale';
 import { getPermissions } from '@/utils/user';
 
 interface Props {
     id: string;
     url: string;
+    titleField: string;
     createTitle?: string;
     relations?: string[];
     actions?: ReactNode;
     children: ReactNode;
 }
 
-export default async function ResourceForm({ id, url, createTitle = '', relations = [], actions, children }: Props) {
+export default async function ResourceForm({
+    id,
+    url,
+    titleField,
+    createTitle = '',
+    relations = [],
+    actions,
+    children,
+}: Props) {
     const __ = await getTranslator();
     const can = await getPermissions();
 
@@ -38,11 +48,11 @@ export default async function ResourceForm({ id, url, createTitle = '', relation
     }
 
     const recordUrl = `${url}/${id}`;
-    const record = await get<Model & { name: string }>(recordUrl, { 'with[]': relations });
+    const record = await get<Model>(recordUrl, { 'with[]': relations });
 
     return (
         <>
-            <PageHeader title={record.name} backUrl={indexUrl}>
+            <PageHeader title={String(dataGet(record, titleField))} backUrl={indexUrl}>
                 {actions}
             </PageHeader>
 

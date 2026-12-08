@@ -36,13 +36,18 @@ export default function Form({
 
     function succeed(): void {
         if (successText) toast(successText);
-        router.push(redirectUrl);
+        router.replace(redirectUrl);
     }
 
     function submit(event: SubmitEvent<HTMLFormElement>): void {
         event.preventDefault();
 
         const data = new FormData(event.currentTarget);
+
+        for (const input of event.currentTarget.querySelectorAll<HTMLInputElement>('[data-skip-empty]')) {
+            if (input.value === '') data.delete(input.name);
+        }
+
         send(() => action(data), succeed);
     }
 

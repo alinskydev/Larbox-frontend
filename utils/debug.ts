@@ -30,19 +30,13 @@ export async function recordRequest(
         time: new Date().toLocaleTimeString('ru'),
         method: String(body.get('_method') ?? method),
         path,
-        params: params.map(([name, value]) => `${name}: ${formatParam(name, value)}`).join('\n'),
+        params: params.map(([name, value]) => `${name}: ${value instanceof File ? value.name : value}`).join('\n'),
         status: response.status,
         duration,
         response: formatJson(text),
     });
 
     entries.splice(limit);
-}
-
-function formatParam(name: string, value: string | File): string {
-    if (name.includes('password')) return '********';
-
-    return value instanceof File ? value.name : value;
 }
 
 function formatJson(text: string): string {

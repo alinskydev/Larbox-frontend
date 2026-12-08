@@ -5,7 +5,7 @@ import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import type { ApiResponse, Paginated } from '@/types/response';
 import { request } from '@/utils/api';
-import { type Params, toApiQuery } from '@/utils/data';
+import { dataGet, type Params, toApiQuery } from '@/utils/data';
 
 export interface RecordOption {
     id: number;
@@ -18,28 +18,30 @@ export async function sendRequest(method: string, url: string, data = new FormDa
 
     for (const [name, value] of data) {
         const isEmptyFile = value instanceof File && value.size === 0;
-        const isEmptyPassword = name.endsWith('password') && value === '';
-
-        if (isEmptyFile || isEmptyPassword) continue;
+        if (isEmptyFile) continue;
 
         body.append(name.replace(/\.(\w+)/g, '[$1]'), value);
     }
 
     const response = await request('POST', url, body);
 
-    if (response.ok || response.status === 401) revalidatePath('/', 'layout');
+    if (response.status === 401) revalidatePath('/', 'layout');
 
     return response;
 }
 
-export async function searchRecords(url: string, params: Params, search = ''): Promise<RecordOption[]> {
-    const nameField = url.startsWith('common/record') ? 'value' : 'name';
-    const query = toApiQuery({ ...params, [`filter.${nameField}`]: search });
-    const { ok, data } = await request<Paginated<RecordOption & { value: string }>>('GET', `${url}?${query}`);
+export async function searchRecords(
+    url: string,
+    field: string,
+    params: Params,
+    search = '',
+): Promise<RecordOption[]> {
+    const query = toApiQuery({ ...params, [`filter.${field}`]: search });
+    const { ok, data } = await request<Paginated<{ id: number }>>('GET', `${url}?${query}`);
 
     if (!ok) return [];
 
-    return data.data.map((record) => ({ id: record.id, name: record[nameField] }));
+    return data.data.map((record) => ({ id: record.id, name: dataGet(record, field) as string }));
 }
 
 export async function saveToken(token: string): Promise<void> {

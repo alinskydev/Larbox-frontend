@@ -29,6 +29,7 @@ export default async function CompanyFormPage({ params }: PageProps) {
         <ResourceForm
             id={id}
             url={url}
+            titleField="name"
             createTitle="Новая компания"
             relations={['parent', 'subscription', 'director.roles']}
             actions={
@@ -45,10 +46,18 @@ export default async function CompanyFormPage({ params }: PageProps) {
             <FormSection title="Основное">
                 <TextInput name="name" />
                 <TextInput name="address" />
-                <RecordInput name="subscription_id" url="admin/company/subscription" />
+                <RecordInput
+                    name="subscription_id"
+                    url="admin/company/subscription"
+                    urlField="name"
+                    relation="subscription"
+                />
                 <RecordInput
                     name="parent_id"
                     url="common/record/company"
+                    urlField="value"
+                    relation="parent"
+                    relationField="name"
                     params={{ 'filter.is_root': '1' }}
                     isDisabled={id !== 'create'}
                 />
@@ -63,6 +72,8 @@ export default async function CompanyFormPage({ params }: PageProps) {
                 <RecordInput
                     name="director.roles"
                     url="common/record/user_role"
+                    urlField="value"
+                    relationField="name"
                     params={{ 'filter.type': 'company_director' }}
                     isMultiple
                 />

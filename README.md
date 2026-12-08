@@ -44,6 +44,10 @@ Production: `npm run build`, then `npm run start`.
 
 `components/inputs/`: one component per input type, the same ones are used in forms and in `filters`. The label, value and error are found by `name`, `label` replaces the label. Simple inputs also take native attributes: `required`, `disabled`, `defaultValue`.
 
+`RecordInput` takes `urlField`, the field of `url` to search by and to show, and `relation` with `relationField`, the loaded relation and its field with the text of the current value.
+
+`data-skip-empty` on an input: an empty value is not sent at all. `PasswordInput` has it, so an empty password keeps the old one.
+
 An input of your own is any markup inside `InputWrapper`, its name and value come from `useInput(name)`.
 
 | Type | Components |
@@ -99,7 +103,7 @@ The accent color is Tailwind `teal`, the logo and the favicon are `assets/icon.s
 
 ## Requests to the API
 
-Most requests are sent by the Next.js server, so the browser does not show them. With `npm run dev` open `/_debug`: the last 500 requests with their parameters and responses, the list is updated when the tab gets focus. Requests of the auth pages are sent by the browser, see its Network tab.
+Most requests are sent by the Next.js server, so the browser does not show them. With `npm run dev` open `/debug`: the last 500 requests with their parameters and responses, the list is updated when the tab gets focus. Requests of the auth pages are sent by the browser, see its Network tab.
 
 ## Errors
 

@@ -12,7 +12,12 @@ export default async function SubscriptionFormPage({ params }: PageProps) {
     const limits = Object.keys(enums.Company?.SubscriptionRecordLimit ?? {});
 
     return (
-        <ResourceForm id={id} url="admin/company/subscription" createTitle="Новый уровень подписки">
+        <ResourceForm
+            id={id}
+            url="admin/company/subscription"
+            titleField="name"
+            createTitle="Новый уровень подписки"
+        >
             <FormSection title="Основное">
                 <TextInput name="name" />
                 <TextareaInput name="description" />
