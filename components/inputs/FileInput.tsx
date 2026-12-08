@@ -25,6 +25,7 @@ export default function FileInput({
     name,
     label,
     hint,
+    className,
     accept,
     isMultiple = false,
     isImage = false,
@@ -53,7 +54,7 @@ export default function FileInput({
     }
 
     return (
-        <InputWrapper name={name} label={label} hint={hint}>
+        <InputWrapper name={name} label={label} hint={hint} className={className}>
             <input
                 id={input.name}
                 name={inputName}

@@ -25,6 +25,7 @@ export default function Combobox({
     name,
     label,
     hint,
+    className,
     selected,
     isMultiple = false,
     isDisabled = false,
@@ -135,7 +136,7 @@ export default function Combobox({
     }
 
     return (
-        <InputWrapper name={name} label={label} hint={hint}>
+        <InputWrapper name={name} label={label} hint={hint} className={className}>
             <div className="relative w-full">
                 <input
                     id={input.name}

@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import AuthForm from '@/components/form/AuthForm';
-import EmailInput from '@/components/inputs/EmailInput';
 import PasswordInput from '@/components/inputs/PasswordInput';
 import TextInput from '@/components/inputs/TextInput';
 
@@ -16,7 +15,7 @@ export default function ResetPasswordCompletePage(): ReactNode {
                 '/common/auth/login': 'Вернуться ко входу',
             }}
         >
-            <EmailInput name="username" autoComplete="username" />
+            <TextInput name="username" inputMode="email" autoComplete="username" />
             <TextInput name="code" />
             <PasswordInput name="password" />
             <PasswordInput name="password_confirmation" />

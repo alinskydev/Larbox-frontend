@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import AuthForm from '@/components/form/AuthForm';
-import EmailInput from '@/components/inputs/EmailInput';
+import TextInput from '@/components/inputs/TextInput';
 
 export default function ResetPasswordSendCodePage(): ReactNode {
     return (
@@ -15,7 +15,7 @@ export default function ResetPasswordSendCodePage(): ReactNode {
                 '/common/auth/login': 'Вернуться ко входу',
             }}
         >
-            <EmailInput name="username" autoComplete="username" />
+            <TextInput name="username" inputMode="email" autoComplete="username" />
         </AuthForm>
     );
 }

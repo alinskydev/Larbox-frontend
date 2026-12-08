@@ -15,6 +15,7 @@ export default function DateInput({
     name,
     label,
     hint,
+    className,
     defaultValue = '',
     hasTime = false,
     ...attributes
@@ -43,7 +44,7 @@ export default function DateInput({
     }
 
     return (
-        <InputWrapper name={name} label={label} hint={hint}>
+        <InputWrapper name={name} label={label} hint={hint} className={className}>
             <div className="relative w-full">
                 <input
                     ref={picker}

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import AuthForm from '@/components/form/AuthForm';
-import EmailInput from '@/components/inputs/EmailInput';
 import PasswordInput from '@/components/inputs/PasswordInput';
+import TextInput from '@/components/inputs/TextInput';
 
 export default function LoginPage(): ReactNode {
     return (
@@ -14,7 +14,7 @@ export default function LoginPage(): ReactNode {
                 '/common/auth/reset-password/send-code': 'Забыли пароль?',
             }}
         >
-            <EmailInput name="username" autoComplete="username" />
+            <TextInput name="username" inputMode="email" autoComplete="username" />
             <PasswordInput name="password" autoComplete="current-password" />
         </AuthForm>
     );

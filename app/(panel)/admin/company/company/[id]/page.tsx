@@ -1,9 +1,7 @@
 import type { ReactNode } from 'react';
 import FormSection from '@/components/form/FormSection';
 import CheckboxInput from '@/components/inputs/CheckboxInput';
-import EmailInput from '@/components/inputs/EmailInput';
 import ImageInput from '@/components/inputs/ImageInput';
-import NumberInput from '@/components/inputs/NumberInput';
 import PasswordInput from '@/components/inputs/PasswordInput';
 import PhoneInput from '@/components/inputs/PhoneInput';
 import RecordInput from '@/components/inputs/RecordInput';
@@ -66,7 +64,7 @@ export default async function CompanyFormPage({ params }: PageProps): Promise<Re
             </FormSection>
 
             <FormSection title="Директор">
-                <EmailInput name="director.username" />
+                <TextInput name="director.username" inputMode="email" />
                 <PhoneInput name="director.phone" />
                 <PasswordInput name="director.password" />
                 <PasswordInput name="director.password_confirmation" />
@@ -83,7 +81,7 @@ export default async function CompanyFormPage({ params }: PageProps): Promise<Re
             <FormSection title="Чаты Telegram" hint="Текущие чаты не показываются. Новый список заменит их целиком.">
                 <RowsInput name="credential.telegram_chats">
                     <TextInput name="name" />
-                    <NumberInput name="chat_id" />
+                    <TextInput name="chat_id" type="number" />
                 </RowsInput>
             </FormSection>
 

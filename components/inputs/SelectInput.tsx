@@ -15,6 +15,7 @@ export default function SelectInput({
     name,
     label,
     hint,
+    className,
     options,
     emptyText = 'Не выбрано',
     defaultValue = '',
@@ -24,7 +25,7 @@ export default function SelectInput({
     const input = useInput<string | number>(name);
 
     return (
-        <InputWrapper name={name} label={label} hint={hint}>
+        <InputWrapper name={name} label={label} hint={hint} className={className}>
             <select id={input.name} name={input.name} defaultValue={input.value ?? defaultValue} {...attributes}>
                 <option value="">{__(emptyText)}</option>
                 {Object.entries(options).map(([value, text]) => (

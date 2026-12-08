@@ -45,7 +45,7 @@ const frameHtml = `
     <style>body { margin: 12px; font: 14px sans-serif; } img { max-width: 100%; }</style>
 `;
 
-export default function TextEditorInput({ name, label, hint }: InputProps): ReactNode {
+export default function TextEditorInput({ name, label, hint, className = '' }: InputProps): ReactNode {
     const { __ } = useLocale();
     const input = useInput<string>(name);
     const [isSource, setIsSource] = useState(false);
@@ -91,7 +91,7 @@ export default function TextEditorInput({ name, label, hint }: InputProps): Reac
     }
 
     return (
-        <InputWrapper name={name} label={label} hint={hint} isWide>
+        <InputWrapper name={name} label={label} hint={hint} className={`col-span-full ${className}`}>
             <div className="w-full overflow-hidden rounded-lg border border-gray-300 bg-white shadow-xs">
                 <div className="flex flex-wrap items-center gap-0.5 border-b border-gray-200 bg-gray-50 p-1">
                     {!isSource && (

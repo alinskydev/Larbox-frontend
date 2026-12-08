@@ -42,14 +42,14 @@ Production: `npm run build`, then `npm run start`.
 
 ## Inputs
 
-`components/inputs/`: one component per input type, the same ones are used in forms and in `filters`. The label, value and error are found by `name`, `label` replaces the label, `hint` adds a text under the input. Simple inputs also take native attributes: `required`, `disabled`, `defaultValue`.
+`components/inputs/`: one component per input type, the same ones are used in forms and in `filters`. The label, value and error are found by `name`, `label` replaces the label, `hint` adds a text under the input, `className` adds classes to its wrapper. Simple inputs also take native attributes: `required`, `disabled`, `defaultValue`, `type="number"`.
 
 `RecordInput` takes `urlField`, the field of `url` to search by and to show, and `relation` with `relationField`, the loaded relation and its field with the text of the current value. The list is loaded by pages while it is scrolled.
 
-`LocalizedInput` repeats the inputs inside it for every language, `name` becomes `name.ru`, `name.en`, `name.uz`:
+`LocalizedInput` repeats the inputs inside it for every language, `name` becomes `name.ru`, `name.en`, `name.uz`. They are placed one under another, `className` puts them in a row:
 
 ```tsx
-<LocalizedInput>
+<LocalizedInput className="sm:grid-cols-3">
     <TextInput name="name" required />
 </LocalizedInput>
 ```
@@ -64,8 +64,9 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 
 | Type | Components |
 | --- | --- |
-| Text | `TextInput`, `TextareaInput`, `TextEditorInput`, `EmailInput`, `PhoneInput`, `PasswordInput`, `HiddenInput` |
-| Number, date | `NumberInput`, `DateInput`, `DateTimeInput`, `TimeInput` |
+| Text | `TextInput`, `TextareaInput`, `TextEditorInput`, `PhoneInput`, `PasswordInput`, `HiddenInput` |
+| Number | `TextInput` with `type="number"` |
+| Date, time | `DateInput`, `DateTimeInput`, `TimeInput` |
 | Yes / no, not for filters | `CheckboxInput`, `SwitchInput` |
 | Choice from `options` | `SelectInput`, `SearchSelectInput` (with search and `isMultiple`) |
 | Records of the API | `RecordInput` (`isMultiple` only with `common/record/*`) |
@@ -73,7 +74,7 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 | Arrays | `TagsInput` for strings, `RowsInput` for objects |
 | `localizedRules()` | `LocalizedInput` around any input |
 
-`DateInput` and `DateTimeInput` show `DD.MM.YYYY` and `DD.MM.YYYY HH:mm`, the same as `DateValue` and `DateTimeValue`, but take and send `YYYY-MM-DD` and `YYYY-MM-DD HH:mm`.
+`DateInput` and `DateTimeInput` show `DD.MM.YYYY` and `DD.MM.YYYY HH:mm`, the same as `DateValue` and `DateTimeValue`, but take and send `YYYY-MM-DD` and `YYYY-MM-DD HH:mm`. `PhoneInput` shows `+998 90 123 45 67` and sends `998901234567`.
 
 A range in `filters` is two inputs: `<DateInput name="created_at.0" label="..." />` and `<DateInput name="created_at.1" label="..." />`.
 
