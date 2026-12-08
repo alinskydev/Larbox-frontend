@@ -154,6 +154,10 @@ The accent color is Tailwind `teal`, the logo and the favicon are `assets/icon.s
 
 Most requests are sent by the Next.js server, so the browser does not show them. With `npm run dev` open `/debug`: the last 500 requests with their parameters and responses, the list is updated when the tab gets focus. Requests of the auth pages are sent by the browser, see its Network tab.
 
+`sendRequest()` sends `Idempotency-Key` for `IdempotencyMiddleware`. The key is made of `submissionId` and the data: the same form sent again after a lost response does not create a second record, a changed form is a new request. `useRequest()` gives `submissionId` and replaces it after a success.
+
+`ConcurrentWritesPreventionMiddleware` rejects a second write to the same URL while the first one is running. `SubmitButton` and `ResourceAction` are blocked during a request, use `isPending` of `useRequest()` for your own buttons. If the write is rejected anyway, the message of the backend is shown in a toast.
+
 ## Errors
 
 The backend validates everything. An error is shown under the field with the same name, all others in a toast. `RecordInput` shows an error of the search in its list. If `common/system` is not loaded, there are no field labels and enums, so a red line is shown above the page.

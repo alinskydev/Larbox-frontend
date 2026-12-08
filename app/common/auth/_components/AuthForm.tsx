@@ -28,7 +28,7 @@ export default function AuthForm({ url, redirectUrl, successText = '', children 
             body,
         });
 
-        const result = await parseResponse<{ token?: string }>(response, __);
+        const result = await parseResponse<{ token?: string }>(response, locale, __);
 
         if (result.ok && result.data.token) await saveToken(result.data.token);
 

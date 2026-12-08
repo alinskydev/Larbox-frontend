@@ -11,7 +11,7 @@ import type { ApiResponse } from '@/types/response';
 import { useRequest } from '@/utils/useRequest';
 
 interface Props {
-    action: (data: FormData) => Promise<ApiResponse>;
+    action: (data: FormData, submissionId: string) => Promise<ApiResponse>;
     redirectUrl: string;
     record?: object;
     successText?: string;
@@ -52,7 +52,7 @@ export default function Form({
             return;
         }
 
-        send(() => action(data), succeed);
+        send((submissionId) => action(data, submissionId), succeed);
     }
 
     return (

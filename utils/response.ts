@@ -1,8 +1,12 @@
 import type { ApiError, ApiResponse } from '@/types/response';
 
-export async function parseResponse<T>(response: Response, __: (text: string) => string): Promise<ApiResponse<T>> {
+export async function parseResponse<T>(
+    response: Response,
+    locale: string,
+    __: (text: string) => string,
+): Promise<ApiResponse<T>> {
     const { ok, status, headers } = response;
-    const secondsLeft = headers.get('Retry-After');
+    const secondsLeft = Number(headers.get('Retry-After'));
     const text = await response.text();
     const unescapedText = text.replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 
@@ -12,10 +16,15 @@ export async function parseResponse<T>(response: Response, __: (text: string) =>
         if (ok) return { ok, status, data: data as T };
 
         const error = data as ApiError;
-        const message = error.message || __('На сервере что-то не так, попробуйте позже');
-        const timer = secondsLeft ? ` ${__('Осталось секунд')}: ${secondsLeft}` : '';
 
-        return { ok, status, data: { ...error, message: message + timer } };
+        if (secondsLeft) {
+            const time = new Intl.RelativeTimeFormat(locale).format(secondsLeft, 'second');
+            error.message = __('Повторите попытку :time').replace(':time', time);
+        }
+
+        error.message ||= 'На сервере что-то не так, попробуйте позже';
+
+        return { ok, status, data: error };
     } catch {
         return { ok: false, status, data: { message: 'Сервер вернул некорректный ответ' } };
     }

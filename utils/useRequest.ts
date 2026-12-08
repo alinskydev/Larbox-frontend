@@ -1,23 +1,26 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { useToast } from '@/components/providers/ToastProvider';
 import type { ApiError, ApiResponse } from '@/types/response';
 
 interface RequestState {
     errors: ApiError['errors'];
     isPending: boolean;
-    send: (request: () => Promise<ApiResponse>, onSuccess: () => void) => void;
+    send: (request: (submissionId: string) => Promise<ApiResponse>, onSuccess: () => void) => void;
 }
 
 export function useRequest(): RequestState {
     const toast = useToast();
     const [errors, setErrors] = useState<ApiError['errors']>({});
     const [isPending, startTransition] = useTransition();
+    const submissionId = useRef('');
 
-    function send(request: () => Promise<ApiResponse>, onSuccess: () => void): void {
+    function send(request: (submissionId: string) => Promise<ApiResponse>, onSuccess: () => void): void {
+        submissionId.current ||= crypto.getRandomValues(new Uint32Array(4)).join('-');
+
         startTransition(async () => {
-            const response = await request().catch(() => null);
+            const response = await request(submissionId.current).catch(() => null);
 
             if (!response) {
                 toast('Нет связи с сервером', 'error');
@@ -29,6 +32,7 @@ export function useRequest(): RequestState {
                 return;
             }
 
+            submissionId.current = '';
             setErrors({});
             onSuccess();
         });

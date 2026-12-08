@@ -1,5 +1,6 @@
 'use server';
 
+import { createHash } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
@@ -15,8 +16,10 @@ const day = 60 * 60 * 24;
 export async function sendRequest(
     method: HttpMethod,
     url: string,
-    data: FormData = new FormData(),
+    data: FormData,
+    submissionId: string,
 ): Promise<ApiResponse> {
+    const idempotencyHash = createHash('md5').update(submissionId);
     const body = new FormData();
     body.append('_method', method);
 
@@ -24,10 +27,15 @@ export async function sendRequest(
         const apiName = name.replace(/\.(\w+)/g, '[$1]');
         const isEmptyFile = value instanceof File && value.size === 0;
 
-        if (!isEmptyFile) body.append(apiName, value);
+        if (isEmptyFile) continue;
+
+        const content = value instanceof File ? Buffer.from(await value.arrayBuffer()) : value;
+
+        idempotencyHash.update(`&${apiName}=`).update(content);
+        body.append(apiName, value);
     }
 
-    const response = await request<unknown>('POST', url, body);
+    const response = await request<unknown>('POST', url, body, idempotencyHash.digest('hex'));
 
     if (response.status === 401) revalidatePath('/', 'layout');
 

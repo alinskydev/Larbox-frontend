@@ -32,7 +32,7 @@ export default function ResourceAction({ method, url, color, title, confirmText,
     function process(): void {
         if (confirmText && !confirm(__(confirmText))) return;
 
-        send(() => sendRequest(method, url), succeed);
+        send((submissionId) => sendRequest(method, url, new FormData(), submissionId), succeed);
     }
 
     return (

@@ -18,9 +18,9 @@ export function useHttpValue(url: string, initialValue: string): HttpValueState 
     const [value, setValue] = useOptimistic(savedValue);
 
     function change(newValue: string): void {
-        function request(): ReturnType<typeof sendRequest> {
+        function request(submissionId: string): ReturnType<typeof sendRequest> {
             setValue(newValue);
-            return sendRequest('PATCH', `${url}/${newValue}`);
+            return sendRequest('PATCH', `${url}/${newValue}`, new FormData(), submissionId);
         }
 
         function succeed(): void {

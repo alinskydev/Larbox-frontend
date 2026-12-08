@@ -8,13 +8,20 @@ import { getLocale, getTranslator } from '@/utils/locale';
 import { type Params, toApiQuery } from '@/utils/query';
 import { parseResponse } from '@/utils/response';
 
-export async function request<T>(method: HttpMethod, url: string, body?: FormData): Promise<ApiResponse<T>> {
+export async function request<T>(
+    method: HttpMethod,
+    url: string,
+    body?: FormData,
+    idempotencyKey: string = '',
+): Promise<ApiResponse<T>> {
     const __ = await getTranslator();
+    const locale = await getLocale();
     const cookieStore = await cookies();
     const headers = {
         'Accept': 'application/json',
-        'Accept-Language': await getLocale(),
+        'Accept-Language': locale,
         'Authorization': cookieStore.get('token')?.value ?? '',
+        'Idempotency-Key': idempotencyKey,
     };
 
     const startedAt = Date.now();
@@ -26,7 +33,7 @@ export async function request<T>(method: HttpMethod, url: string, body?: FormDat
         await recordRequest(method, url, response, Date.now() - startedAt, body);
     }
 
-    return parseResponse(response, __);
+    return parseResponse(response, locale, __);
 }
 
 export async function get<T>(url: string, params: Params = {}): Promise<T> {
