@@ -4,6 +4,7 @@ import TextInput from '@/components/inputs/TextInput';
 import Button from '@/components/layout/Button';
 import PageHeader from '@/components/layout/PageHeader';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
+import ResourceUpdateButton from '@/components/resource/buttons/ResourceUpdateButton';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
@@ -53,7 +54,12 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
                         <LinkValue value={director?.username} href={`mailto:${director?.username}`} />
                     ),
                 }}
-                actions={(company) => <ResourceShowButton url={url} record={company} />}
+                actions={(company) => (
+                    <>
+                        <ResourceShowButton url={url} record={company} />
+                        <ResourceUpdateButton url={url} record={company} />
+                    </>
+                )}
             />
 
             <ResourcePagination params={params} meta={companies.meta} />

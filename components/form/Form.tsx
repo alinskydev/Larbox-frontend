@@ -5,7 +5,6 @@ import type { ReactNode, SubmitEvent } from 'react';
 import FormScope from '@/components/form/FormScope';
 import HiddenInput from '@/components/inputs/HiddenInput';
 import { useToast } from '@/components/layout/ToastProvider';
-import { useUser } from '@/components/layout/UserProvider';
 import type { ApiResponse } from '@/types/response';
 import { useRequest } from '@/utils/useRequest';
 
@@ -14,7 +13,6 @@ interface Props {
     redirectUrl: string;
     record?: object;
     successText?: string;
-    permission?: string;
     children: ReactNode;
 }
 
@@ -23,15 +21,11 @@ export default function Form({
     redirectUrl,
     record = {},
     successText = 'Изменения сохранены',
-    permission,
     children,
 }: Props): ReactNode {
-    const { can } = useUser();
     const toast = useToast();
     const { errors, send } = useRequest();
     const router = useRouter();
-
-    const isDisabled = permission !== undefined && !can(permission);
 
     function succeed(): void {
         if (successText) toast(successText);
@@ -52,11 +46,9 @@ export default function Form({
 
     return (
         <FormScope record={record} errors={errors}>
-            <form method="post" className="@container" onSubmit={submit}>
-                <fieldset className="min-w-0 space-y-5" disabled={isDisabled}>
-                    <HiddenInput name="updated_at" />
-                    {children}
-                </fieldset>
+            <form method="post" className="@container space-y-5" onSubmit={submit}>
+                <HiddenInput name="updated_at" />
+                {children}
             </form>
         </FormScope>
     );

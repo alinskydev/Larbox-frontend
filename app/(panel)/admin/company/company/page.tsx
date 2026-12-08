@@ -7,6 +7,7 @@ import PageHeader from '@/components/layout/PageHeader';
 import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
 import ResourceRestoreButton from '@/components/resource/buttons/ResourceRestoreButton';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
+import ResourceUpdateButton from '@/components/resource/buttons/ResourceUpdateButton';
 import ResourceDeletedFilter from '@/components/resource/filters/ResourceDeletedFilter';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
@@ -68,6 +69,7 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
                 actions={(company) => (
                     <>
                         <ResourceShowButton url={url} record={company} />
+                        <ResourceUpdateButton url={url} record={company} />
                         <ResourceDeleteButton url={url} record={company} />
                         <ResourceRestoreButton url={url} record={company} />
                     </>

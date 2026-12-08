@@ -1,0 +1,35 @@
+import type { ReactNode } from 'react';
+import SubscriptionInputs from '@/app/(panel)/admin/company/subscription/SubscriptionInputs';
+import Form from '@/components/form/Form';
+import SubmitButton from '@/components/form/SubmitButton';
+import Can from '@/components/layout/Can';
+import PageHeader from '@/components/layout/PageHeader';
+import type { Subscription } from '@/models/company';
+import type { PageProps } from '@/types/props';
+import { sendRequest } from '@/utils/actions';
+import { get } from '@/utils/api';
+import { getTranslator } from '@/utils/locale';
+
+const url = 'admin/company/subscription';
+
+export default async function SubscriptionUpdatePage({ params }: PageProps): Promise<ReactNode> {
+    const { id } = await params;
+    const __ = await getTranslator();
+    const subscription = await get<Subscription>(`${url}/${id}`);
+
+    return (
+        <Can permission={`${url}/update`} redirectUrl="/common/forbidden">
+            <PageHeader title={subscription.name} backUrl={`/${url}`} />
+
+            <Form
+                key={subscription.updated_at}
+                action={sendRequest.bind(null, 'PUT', `${url}/${id}`)}
+                redirectUrl={`/${url}`}
+                record={subscription}
+            >
+                <SubscriptionInputs />
+                <SubmitButton>{__('Сохранить')}</SubmitButton>
+            </Form>
+        </Can>
+    );
+}

@@ -14,7 +14,7 @@ const colors: Record<ButtonColor, string> = {
 };
 
 export default function Button({ color = 'secondary', className = '', ...attributes }: Props): ReactNode {
-    const buttonClass = `inline-block rounded-lg border px-3 py-2 font-medium text-nowrap disabled:opacity-60 ${colors[color]} ${className}`;
+    const buttonClass = `inline-block rounded-lg border align-middle px-3 py-2 font-medium text-nowrap disabled:opacity-60 ${colors[color]} ${className}`;
 
     if (attributes.href === undefined) return <button className={buttonClass} {...attributes} />;
 

@@ -19,11 +19,11 @@ export default async function CompanyUpdateCredentialPage({ params }: PageProps)
 
     return (
         <>
-            <PageHeader title={company.name} backUrl={`/${url}`} />
+            <PageHeader title={company.name} backUrl={`/${url}/show`} />
 
             <Form
                 action={sendRequest.bind(null, 'PATCH', `${url}/update-credential`)}
-                redirectUrl={`/${url}`}
+                redirectUrl={`/${url}/show`}
                 record={company}
             >
                 <FormSection

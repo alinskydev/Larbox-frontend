@@ -1,0 +1,35 @@
+import type { ReactNode } from 'react';
+import CompanyInputs from '@/app/(panel)/admin/company/company/CompanyInputs';
+import Form from '@/components/form/Form';
+import SubmitButton from '@/components/form/SubmitButton';
+import Can from '@/components/layout/Can';
+import PageHeader from '@/components/layout/PageHeader';
+import type { Company } from '@/models/company';
+import type { PageProps } from '@/types/props';
+import { sendRequest } from '@/utils/actions';
+import { get } from '@/utils/api';
+import { getTranslator } from '@/utils/locale';
+
+const url = 'admin/company/company';
+
+export default async function CompanyUpdatePage({ params }: PageProps): Promise<ReactNode> {
+    const { id } = await params;
+    const __ = await getTranslator();
+    const company = await get<Company>(`${url}/${id}`, { 'with[]': ['parent', 'subscription', 'director.roles'] });
+
+    return (
+        <Can permission={`${url}/update`} redirectUrl="/common/forbidden">
+            <PageHeader title={company.name} backUrl={`/${url}`} />
+
+            <Form
+                key={company.updated_at}
+                action={sendRequest.bind(null, 'PUT', `${url}/${id}`)}
+                redirectUrl={`/${url}`}
+                record={company}
+            >
+                <CompanyInputs isParentDisabled />
+                <SubmitButton>{__('Сохранить')}</SubmitButton>
+            </Form>
+        </Can>
+    );
+}

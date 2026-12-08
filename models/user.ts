@@ -12,6 +12,7 @@ export interface User extends Model {
     updated_at: string;
 
     profile?: Profile;
+    roles?: Role[];
 }
 
 export interface Profile extends Model {
@@ -19,6 +20,17 @@ export interface Profile extends Model {
     last_name: string | null;
     position: string | null;
     full_name: string;
+}
+
+export interface Role extends Model {
+    id: number;
+    creator_id: number;
+    company_id: number | null;
+    type: string;
+    name: string;
+    description: string | null;
+    created_at: string;
+    updated_at: string;
 }
 
 export interface CurrentUser extends User {

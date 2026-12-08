@@ -16,8 +16,11 @@ export default async function ResourceShowButton({ url, record }: Props): Promis
 
     return (
         <Can permission={`${url}/show`}>
-            <Button href={`/${url}/${record.id}`} color="link">
-                {__('Открыть')}
+            <Button href={`/${url}/${record.id}/show`} color="link" title={__('Открыть')}>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" className="size-5">
+                    <path d="M1 8q7-9 14 0q-7 9-14 0z" />
+                    <circle cx="8" cy="8" r="2" />
+                </svg>
             </Button>
         </Can>
     );

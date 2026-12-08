@@ -2,22 +2,21 @@ import type { ReactNode } from 'react';
 import Can from '@/components/layout/Can';
 import ResourceAction from '@/components/resource/buttons/ResourceAction';
 import type { Model } from '@/models/base';
-import { getTranslator } from '@/utils/locale';
 
 interface Props {
     url: string;
     record: Model;
 }
 
-export default async function ResourceRestoreButton({ url, record }: Props): Promise<ReactNode> {
-    const __ = await getTranslator();
-
+export default function ResourceRestoreButton({ url, record }: Props): ReactNode {
     if (!record.is_deleted) return null;
 
     return (
         <Can permission={`${url}/restore`}>
-            <ResourceAction method="DELETE" url={`${url}/${record.id}/restore`} color="link">
-                {__('Восстановить')}
+            <ResourceAction method="DELETE" url={`${url}/${record.id}/restore`} color="link" title="Восстановить">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" className="size-5">
+                    <path d="M5 2L2 5l3 3M2 5h7.5a4 4 0 0 1 0 8.5H4" />
+                </svg>
             </ResourceAction>
         </Can>
     );

@@ -1,0 +1,26 @@
+import type { ReactNode } from 'react';
+import Button from '@/components/layout/Button';
+import Can from '@/components/layout/Can';
+import type { Model } from '@/models/base';
+import { getTranslator } from '@/utils/locale';
+
+interface Props {
+    url: string;
+    record: Model;
+}
+
+export default async function ResourceUpdateButton({ url, record }: Props): Promise<ReactNode> {
+    const __ = await getTranslator();
+
+    if (record.is_deleted) return null;
+
+    return (
+        <Can permission={`${url}/update`}>
+            <Button href={`/${url}/${record.id}/update`} color="link" title={__('Изменить')}>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" className="size-5">
+                    <path d="M2 14l1-4L11 2l3 3L6 13zM9 4l3 3" />
+                </svg>
+            </Button>
+        </Can>
+    );
+}

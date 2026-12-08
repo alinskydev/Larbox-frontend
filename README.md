@@ -16,18 +16,27 @@ Production: `npm run build`, then `npm run start`.
 | --- | --- |
 | `http/Admin`, `http/Company`, `http/Common` | `app/(panel)/admin`, `app/(panel)/company`, `app/common`: area, module, entity, the URL is the same as in the API. `(panel)` is not a part of the URL, it is the common layout of signed in users |
 | `SubscriptionController`, `SubscriptionSearch` | `app/(panel)/admin/company/subscription/page.tsx`: the relations are `with[]` of `get()`, the filters are inputs of `ResourceFilters` |
-| `SubscriptionRequest` | `app/(panel)/admin/company/subscription/[id]/page.tsx`: field names are the keys of `rules()` |
-| `ResourceController` | `components/resource/`: parts of the list and form pages |
+| `SubscriptionRequest` | `app/(panel)/admin/company/subscription/SubscriptionInputs.tsx`: field names are the keys of `rules()` |
+| `ResourceController` | The pages of an entity, see below. Their common parts are in `components/resource/` |
 | `modules/Company/Models` | `models/company.ts`: one file per module, fields and relations that the API returns |
 | `RoleMiddleware` | `<Can permission="admin/company/company/create">`, in client components `can()` of `useUser()`. The URL is turned into the route name |
 | `__('...')`, `lang/*.json` | The same. Text props are translated inside the components, texts between tags by the page |
 | `lang/*/fields.php` | `<FieldLabel name="name" />`, in client components `__('name')`. Labels of form fields, columns and filters are taken by the field name |
 
-`[id]` is also used for creating: `/admin/company/subscription/create`, the page does not request a record then.
+The pages of an entity:
+
+```
+subscription/
+    page.tsx                 the list
+    create/page.tsx          the form of a new record
+    [id]/show/page.tsx       the record without a form
+    [id]/update/page.tsx     the form of the record
+    SubscriptionInputs.tsx   inputs of both forms
+```
 
 ## Add an entity
 
-1. Copy the `subscription` folder (`page.tsx` and `[id]/page.tsx`).
+1. Copy the `subscription` folder.
 2. Describe the model in the file of its module in `models/`.
 3. Change `url`, columns and inputs.
 4. Add the section to `config/menu.ts`.
@@ -42,14 +51,15 @@ A page requests its data with `get()` and builds itself from independent parts. 
 | `ResourceFilters` | A form that puts its inputs into the URL. The names are the parameters of the API: `filter.name`, `show.0` |
 | `ResourceDeletedFilter` | The choice of deleted records |
 | `ResourceTable` | `columns` and `actions` are functions of the record |
-| `ResourceShowButton`, `ResourceDeleteButton`, `ResourceRestoreButton` | The usual buttons of a row, hidden when they do not suit the record |
+| `ResourceShowButton`, `ResourceUpdateButton`, `ResourceDeleteButton`, `ResourceRestoreButton` | The usual icons of a row, hidden when they do not suit the record |
 | `ResourcePagination` | Total and pages |
-| `ResourceForm` | Creates a record if `record` is `null`, otherwise updates it. Any other request is a `Form` with its own `action` |
-| `FormSection` | A card with a title, `className` adds classes to the grid of its inputs |
+| `ResourceField` | The label and the value of a field on the page of a record |
+| `Form` | Sends its inputs with `action` and opens `redirectUrl`. `record` fills the inputs, give `key={record.updated_at}` with it: a changed record will fill them again |
+| `FormSection` | A card with a title for inputs or for `ResourceField`, `className` adds classes to its grid |
 | `SubmitButton` | Sends the form it is in, blocked while the request is being sent |
-| `ResourceAction` | A button that sends a request without a form |
+| `ResourceAction` | A button that sends a request without a form, give `title` if it has only an icon |
 
-`ResourceForm`, `ResourceDeletedFilter` and the buttons of a row check the permission themselves. Wrap everything else in `Can`, `ResourceAction` too.
+`ResourceDeletedFilter` and the buttons of a row check the permission themselves. Wrap everything else in `Can`, `ResourceAction` too. `Can` around a whole page needs `redirectUrl`.
 
 ## Inputs
 
@@ -104,7 +114,7 @@ A table column is a function of the record, an empty result is shown as a dash:
 ```tsx
 columns={{
     'logo': (company) => <ImageValue value={company.logo} />,
-    'parent_id': (company) => <LinkValue value={company.parent?.name} href={`/admin/company/company/${company.parent_id}`} />,
+    'parent_id': (company) => <LinkValue value={company.parent?.name} href={`/admin/company/company/${company.parent_id}/show`} />,
 }}
 ```
 

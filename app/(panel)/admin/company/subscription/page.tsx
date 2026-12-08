@@ -5,6 +5,7 @@ import Can from '@/components/layout/Can';
 import PageHeader from '@/components/layout/PageHeader';
 import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
+import ResourceUpdateButton from '@/components/resource/buttons/ResourceUpdateButton';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
@@ -49,6 +50,7 @@ export default async function SubscriptionIndexPage({ searchParams }: PageProps)
                 actions={(subscription) => (
                     <>
                         <ResourceShowButton url={url} record={subscription} />
+                        <ResourceUpdateButton url={url} record={subscription} />
                         <ResourceDeleteButton url={url} record={subscription} />
                     </>
                 )}

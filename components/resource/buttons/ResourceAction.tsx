@@ -13,11 +13,12 @@ interface Props {
     method: HttpMethod;
     url: string;
     color?: ButtonColor;
+    title?: string;
     confirmText?: string;
     children: ReactNode;
 }
 
-export default function ResourceAction({ method, url, color, confirmText, children }: Props): ReactNode {
+export default function ResourceAction({ method, url, color, title, confirmText, children }: Props): ReactNode {
     const { __ } = useLocale();
     const toast = useToast();
     const { isPending, send } = useRequest();
@@ -35,7 +36,7 @@ export default function ResourceAction({ method, url, color, confirmText, childr
     }
 
     return (
-        <Button type="button" color={color} disabled={isPending} onClick={process}>
+        <Button type="button" color={color} title={title && __(title)} disabled={isPending} onClick={process}>
             {children}
         </Button>
     );

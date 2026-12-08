@@ -1,0 +1,61 @@
+import type { ReactNode } from 'react';
+import FormSection from '@/components/form/FormSection';
+import Button from '@/components/layout/Button';
+import Can from '@/components/layout/Can';
+import PageHeader from '@/components/layout/PageHeader';
+import ResourceField from '@/components/resource/ResourceField';
+import ImageValue from '@/components/values/ImageValue';
+import LinkValue from '@/components/values/LinkValue';
+import TextValue from '@/components/values/TextValue';
+import type { Company } from '@/models/company';
+import type { PageProps } from '@/types/props';
+import { get } from '@/utils/api';
+import { getTranslator } from '@/utils/locale';
+
+const url = 'company/company/company';
+
+export default async function CompanyShowPage({ params }: PageProps): Promise<ReactNode> {
+    const { id } = await params;
+    const __ = await getTranslator();
+    const company = await get<Company>(`${url}/${id}`, { 'with[]': ['parent', 'subscription', 'director.profile'] });
+    const { director } = company;
+
+    return (
+        <>
+            <PageHeader title={company.name} backUrl={`/${url}`}>
+                <Can permission={`${url}/update`}>
+                    <Button href={`/${url}/${id}/update`} color="primary">
+                        {__('Изменить')}
+                    </Button>
+                </Can>
+            </PageHeader>
+
+            <FormSection title="Основное">
+                <ResourceField name="name">
+                    <TextValue value={company.name} />
+                </ResourceField>
+                <ResourceField name="address">
+                    <TextValue value={company.address} />
+                </ResourceField>
+                <ResourceField name="subscription_id">
+                    <TextValue value={company.subscription?.name} />
+                </ResourceField>
+                <ResourceField name="parent_id">
+                    <TextValue value={company.parent?.name} />
+                </ResourceField>
+                <ResourceField name="logo">
+                    <ImageValue value={company.logo} hasZoom />
+                </ResourceField>
+            </FormSection>
+
+            <FormSection title="Директор">
+                <ResourceField name="director.username">
+                    <LinkValue value={director?.username} href={`mailto:${director?.username}`} />
+                </ResourceField>
+                <ResourceField name="director.phone">
+                    <LinkValue value={director?.phone} href={`tel:+${director?.phone}`} />
+                </ResourceField>
+            </FormSection>
+        </>
+    );
+}
