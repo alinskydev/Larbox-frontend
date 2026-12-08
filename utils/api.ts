@@ -5,10 +5,12 @@ import type { ApiResponse } from '@/types/response';
 import { type Params, toApiQuery } from '@/utils/data';
 import { getLocale } from '@/utils/locale';
 import { parseResponse } from '@/utils/response';
+import { recordRequest } from '@/utils/debug';
 
 export async function request<T>(method: string, url: string, body?: FormData): Promise<ApiResponse<T>> {
     const cookieStore = await cookies();
     const token = cookieStore.get('token')?.value ?? '';
+    const startedAt = Date.now();
 
     const response = await fetch(`${apiUrl}/${url}`, {
         method,
@@ -20,6 +22,10 @@ export async function request<T>(method: string, url: string, body?: FormData): 
         body,
     });
 
+    if (process.env.NODE_ENV === 'development') {
+        await recordRequest(method, url, response.clone(), Date.now() - startedAt, body);
+    }
+
     return parseResponse(response);
 }
 
@@ -30,7 +36,7 @@ export async function get<T>(url: string, params: Params = {}): Promise<T> {
 
     if (status === 401) redirect('/common/auth/login');
     if (status === 403) redirect('/common/forbidden');
-    if (status === 400 || status === 404) notFound();
+    if (status === 404) notFound();
 
-    throw new Error(data.message);
+    throw Object.assign(new Error(data.message), { digest: data.message });
 }

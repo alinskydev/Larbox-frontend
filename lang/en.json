@@ -44,6 +44,7 @@
     "Отправить код ещё раз": "Send the code again",
     "Попробовать снова": "Try again",
     "Сбросить дневной лимит": "Reset daily limit",
+    "Сервер вернул некорректный ответ": "The server returned an invalid response",
     "Сохранить": "Save",
     "Страница не найдена": "Page not found",
     "Текущие данные не показываются. Пустой пароль оставит прежний.": "Current values are not shown. Leave the password empty to keep it.",

@@ -97,6 +97,10 @@ Tailwind classes right in the components. Own styles are only the common look of
 
 The accent color is Tailwind `teal`, the logo and the favicon are `assets/icon.svg`. The Onest font is downloaded from Google during the build and served by Next.js.
 
+## Requests to the API
+
+Most requests are sent by the Next.js server, so the browser does not show them. With `npm run dev` open `/_debug`: the last 500 requests with their parameters and responses, the list is updated when the tab gets focus. Requests of the auth pages are sent by the browser, see its Network tab.
+
 ## Errors
 
 The backend validates everything. An error is shown under the field with the same name, all others in a toast.
