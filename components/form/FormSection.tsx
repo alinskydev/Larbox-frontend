@@ -4,10 +4,11 @@ import { getTranslator } from '@/utils/locale';
 interface Props {
     title: string;
     hint?: string;
+    className?: string;
     children: ReactNode;
 }
 
-export default async function FormSection({ title, hint, children }: Props): Promise<ReactNode> {
+export default async function FormSection({ title, hint, className = '', children }: Props): Promise<ReactNode> {
     const __ = await getTranslator();
 
     return (
@@ -17,7 +18,7 @@ export default async function FormSection({ title, hint, children }: Props): Pro
                 {hint && <p className="text-gray-600">{__(hint)}</p>}
             </div>
 
-            <div className="grid items-start gap-5 sm:grid-cols-2 lg:col-span-2">{children}</div>
+            <div className={`grid items-start gap-5 sm:grid-cols-2 lg:col-span-2 ${className}`}>{children}</div>
         </section>
     );
 }

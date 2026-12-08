@@ -1,12 +1,10 @@
 import Link from 'next/link';
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
 export type ButtonColor = 'primary' | 'secondary' | 'link' | 'danger';
 
-interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
-    href?: string;
-    color?: ButtonColor;
-}
+type ButtonProps = ComponentProps<'button'> & { href?: undefined };
+type Props = (ButtonProps | ComponentProps<typeof Link>) & { color?: ButtonColor };
 
 const colors: Record<ButtonColor, string> = {
     'primary': 'border-teal-700 bg-teal-700 text-white shadow-xs hover:bg-teal-800',
@@ -15,20 +13,10 @@ const colors: Record<ButtonColor, string> = {
     'danger': 'border-transparent text-red-700 hover:bg-red-50',
 };
 
-export default function Button({ href, color = 'secondary', children, ...attributes }: Props): ReactNode {
-    const className = `inline-block rounded-lg border px-3 py-2 font-medium text-nowrap disabled:opacity-60 ${colors[color]}`;
+export default function Button({ color = 'secondary', className = '', ...attributes }: Props): ReactNode {
+    const buttonClass = `inline-block rounded-lg border px-3 py-2 font-medium text-nowrap disabled:opacity-60 ${colors[color]} ${className}`;
 
-    if (href) {
-        return (
-            <Link href={href} className={className}>
-                {children}
-            </Link>
-        );
-    }
+    if (attributes.href === undefined) return <button className={buttonClass} {...attributes} />;
 
-    return (
-        <button className={className} {...attributes}>
-            {children}
-        </button>
-    );
+    return <Link className={buttonClass} {...attributes} />;
 }

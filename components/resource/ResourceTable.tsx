@@ -4,12 +4,9 @@ import type { Model } from '@/models/base';
 import { getTranslator } from '@/utils/locale';
 
 export interface TableProps<T> {
+    records: T[];
     columns: Record<string, (record: T) => ReactNode>;
     actions?: (record: T) => ReactNode;
-}
-
-interface Props<T> extends TableProps<T> {
-    records: T[];
 }
 
 const deletedClass = 'text-gray-500 line-through';
@@ -18,7 +15,7 @@ export default async function ResourceTable<T extends Model>({
     records,
     columns,
     actions,
-}: Props<T>): Promise<ReactNode> {
+}: TableProps<T>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     return (
@@ -31,7 +28,7 @@ export default async function ResourceTable<T extends Model>({
                                 <FieldLabel name={name} />
                             </th>
                         ))}
-                        <th />
+                        {actions && <th />}
                     </tr>
                 </thead>
                 <tbody>
@@ -45,7 +42,7 @@ export default async function ResourceTable<T extends Model>({
                                     {cell(record)}
                                 </td>
                             ))}
-                            <td className="px-2 text-right text-nowrap">{actions?.(record)}</td>
+                            {actions && <td className="px-2 text-right text-nowrap">{actions(record)}</td>}
                         </tr>
                     ))}
                 </tbody>

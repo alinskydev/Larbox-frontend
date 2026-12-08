@@ -1,41 +1,62 @@
 import type { ReactNode } from 'react';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
-import ResourceIndex from '@/components/resource/ResourceIndex';
+import Button from '@/components/layout/Button';
+import PageHeader from '@/components/layout/PageHeader';
+import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
+import ResourceFilters from '@/components/resource/filters/ResourceFilters';
+import ResourcePagination from '@/components/resource/ResourcePagination';
+import ResourceTable from '@/components/resource/ResourceTable';
 import ImageValue from '@/components/values/ImageValue';
 import LinkValue from '@/components/values/LinkValue';
 import TextValue from '@/components/values/TextValue';
 import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
+import type { Paginated } from '@/types/response';
+import { get } from '@/utils/api';
+import { getTranslator } from '@/utils/locale';
 
-export default function CompanyIndexPage({ searchParams }: PageProps): ReactNode {
+const url = 'company/company/company';
+
+export default async function CompanyIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+    const __ = await getTranslator();
+    const params = await searchParams;
+    const companies = await get<Paginated<Company>>(url, {
+        ...params,
+        'with[]': ['parent', 'subscription', 'director.profile'],
+    });
+
     return (
-        <ResourceIndex<Company>
-            searchParams={searchParams}
-            url="company/company/company"
-            title="Компании"
-            relations={['parent', 'subscription', 'director.profile']}
-            filters={
-                <>
-                    <TextInput name="name" />
-                    <SelectInput
-                        name="is_root"
-                        label="Головные и дочерние"
-                        emptyText="Все"
-                        options={{ '1': 'Только головные', '0': 'Только дочерние' }}
-                    />
-                </>
-            }
-            columns={{
-                'logo': (company) => <ImageValue value={company.logo} />,
-                'name': (company) => <TextValue value={company.name} />,
-                'parent_id': (company) => <TextValue value={company.parent?.name} />,
-                'address': (company) => <TextValue value={company.address} />,
-                'subscription_id': (company) => <TextValue value={company.subscription?.name} />,
-                'director.username': ({ director }) => (
-                    <LinkValue value={director?.username} href={`mailto:${director?.username}`} />
-                ),
-            }}
-        />
+        <>
+            <PageHeader title={__('Компании')} />
+
+            <ResourceFilters params={params}>
+                <TextInput name="filter.name" />
+                <SelectInput
+                    name="filter.is_root"
+                    label="Головные и дочерние"
+                    emptyText="Все"
+                    options={{ '1': 'Только головные', '0': 'Только дочерние' }}
+                />
+                <Button>{__('Найти')}</Button>
+            </ResourceFilters>
+
+            <ResourceTable
+                records={companies.data}
+                columns={{
+                    'logo': (company) => <ImageValue value={company.logo} />,
+                    'name': (company) => <TextValue value={company.name} />,
+                    'parent_id': (company) => <TextValue value={company.parent?.name} />,
+                    'address': (company) => <TextValue value={company.address} />,
+                    'subscription_id': (company) => <TextValue value={company.subscription?.name} />,
+                    'director.username': ({ director }) => (
+                        <LinkValue value={director?.username} href={`mailto:${director?.username}`} />
+                    ),
+                }}
+                actions={(company) => <ResourceShowButton url={url} record={company} />}
+            />
+
+            <ResourcePagination params={params} meta={companies.meta} />
+        </>
     );
 }

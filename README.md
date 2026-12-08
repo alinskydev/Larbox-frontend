@@ -15,15 +15,15 @@ Production: `npm run build`, then `npm run start`.
 | Backend | Frontend |
 | --- | --- |
 | `http/Admin`, `http/Company`, `http/Common` | `app/(panel)/admin`, `app/(panel)/company`, `app/common`: area, module, entity, the URL is the same as in the API. `(panel)` is not a part of the URL, it is the common layout of signed in users |
-| `SubscriptionController`, `SubscriptionSearch` | `app/(panel)/admin/company/subscription/page.tsx`: `url`, `relations`, `filters`, `columns`, `actions` |
+| `SubscriptionController`, `SubscriptionSearch` | `app/(panel)/admin/company/subscription/page.tsx`: the relations are `with[]` of `get()`, the filters are inputs of `ResourceFilters` |
 | `SubscriptionRequest` | `app/(panel)/admin/company/subscription/[id]/page.tsx`: field names are the keys of `rules()` |
-| `ResourceController` | `components/resource/`: `ResourceIndex`, `ResourceForm` |
+| `ResourceController` | `components/resource/`: parts of the list and form pages |
 | `modules/Company/Models` | `models/company.ts`: one file per module, fields and relations that the API returns |
 | `RoleMiddleware` | `<Can permission="admin/company/company/create">`, in client components `can()` of `useUser()`. The URL is turned into the route name |
 | `__('...')`, `lang/*.json` | The same. Text props are translated inside the components, texts between tags by the page |
 | `lang/*/fields.php` | `<FieldLabel name="name" />`, in client components `__('name')`. Labels of form fields, columns and filters are taken by the field name |
 
-`[id]` is also used for creating: `/admin/company/subscription/create`.
+`[id]` is also used for creating: `/admin/company/subscription/create`, the page does not request a record then.
 
 ## Add an entity
 
@@ -32,17 +32,28 @@ Production: `npm run build`, then `npm run start`.
 3. Change `url`, columns and inputs.
 4. Add the section to `config/menu.ts`.
 
-## Flexibility
+## Pages
 
-`filters`, `columns`, `actions` and form inputs take any markup, not settings:
+A page requests its data with `get()` and builds itself from independent parts. No component knows what the whole page looks like, so any part can be moved, removed or replaced with your own markup.
 
-- `actions` of `ResourceIndex` replaces the buttons of a row. The usual ones are `ResourceRowActions`, put your own next to it.
-- `actions` of `ResourceForm` adds buttons to the header of an existing record.
-- A list that does not fit `ResourceIndex` is assembled on the page from `ResourceFilters`, `ResourceTable` and `ResourcePagination`.
+| Part | What it does |
+| --- | --- |
+| `PageHeader` | Title and `backUrl`, the buttons are its children |
+| `ResourceFilters` | A form that puts its inputs into the URL. The names are the parameters of the API: `filter.name`, `show.0` |
+| `ResourceDeletedFilter` | The choice of deleted records |
+| `ResourceTable` | `columns` and `actions` are functions of the record |
+| `ResourceShowButton`, `ResourceDeleteButton`, `ResourceRestoreButton` | The usual buttons of a row, hidden when they do not suit the record |
+| `ResourcePagination` | Total and pages |
+| `ResourceForm` | Creates a record if `record` is `null`, otherwise updates it. Any other request is a `Form` with its own `action` |
+| `FormSection` | A card with a title, `className` adds classes to the grid of its inputs |
+| `SubmitButton` | Sends the form it is in, blocked while the request is being sent |
+| `ResourceAction` | A button that sends a request without a form |
+
+`ResourceForm`, `ResourceDeletedFilter` and the buttons of a row check the permission themselves. Wrap everything else in `Can`, `ResourceAction` too.
 
 ## Inputs
 
-`components/inputs/`: one component per input type, the same ones are used in forms and in `filters`. The label, value and error are found by `name`, `label` replaces the label, `hint` adds a text under the input, `className` adds classes to its wrapper. Simple inputs also take native attributes: `required`, `disabled`, `defaultValue`, `type="number"`.
+`components/inputs/`: one component per input type, the same ones are used in forms and in `ResourceFilters`. The label, value and error are found by `name`, `label` replaces the label, `hint` adds a text under the input, `className` adds classes to its wrapper. Simple inputs also take native attributes: `required`, `disabled`, `defaultValue`, `type="number"`.
 
 `RecordInput` takes `urlField`, the field of `url` to search by and to show, and `relation` with `relationField`, the loaded relation and its field with the text of the current value. The list is loaded by pages while it is scrolled.
 
@@ -76,7 +87,7 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 
 `DateInput` and `DateTimeInput` show `DD.MM.YYYY` and `DD.MM.YYYY HH:mm`, the same as `DateValue` and `DateTimeValue`, but take and send `YYYY-MM-DD` and `YYYY-MM-DD HH:mm`. `PhoneInput` shows `+998 90 123 45 67` and sends `998901234567`.
 
-A range in `filters` is two inputs: `<DateInput name="created_at.0" label="..." />` and `<DateInput name="created_at.1" label="..." />`.
+A range in `ResourceFilters` is two inputs: `<DateInput name="filter.created_at.0" label="..." />` and `<DateInput name="filter.created_at.1" label="..." />`.
 
 All files of one form must fit into `bodySizeLimit` of `next.config.ts`.
 
@@ -104,7 +115,7 @@ columns={{
 | Status | `BooleanValue`, `particles/BadgeValue` (a colored label, `color`) |
 | Link | `LinkValue` (an email too: ``href={`mailto:${email}`}``), `FileValue`, `FilesValue` |
 | Image | `ImageValue`, `ImagesValue`: `path` is the size to show, `scaleDown_100.webp` by default, `hasZoom` opens the original on click |
-| Array, object | `ListValue`, `RowsValue` (a table, `columns` as in `ResourceIndex`), `JsonValue` |
+| Array, object | `ListValue`, `RowsValue` (a table, `columns` as in `ResourceTable`), `JsonValue` |
 | Changed right in the table | `HttpSelectValue`, `HttpSwitchValue`: the new value is sent as `PATCH {url}/{value}`, a switch sends `1` or `0` |
 
 `HtmlValue` shows HTML in an isolated frame, scripts in it are not executed. Do not print HTML of the API in any other way.
@@ -123,7 +134,7 @@ After changing the user's own profile call `router.refresh()`, it reloads the la
 
 ## Styles
 
-Tailwind classes right in the components. Own styles are only the common look of inputs, focus and cursor in `assets/globals.css`, buttons are `components/layout/Button.tsx` (`color`: `primary`, `secondary`, `link`, `danger`).
+Tailwind classes right in the components. Own styles are only the common look of inputs, focus and cursor in `assets/globals.css`, buttons are `components/layout/Button.tsx` (`color`: `primary`, `secondary`, `link`, `danger`, with `href` it is a link).
 
 The accent color is Tailwind `teal`, the logo and the favicon are `assets/icon.svg`. The Onest font is downloaded from Google during the build and served by Next.js.
 

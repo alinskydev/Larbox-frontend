@@ -4,8 +4,6 @@ import { useRouter } from 'next/navigation';
 import type { ReactNode, SubmitEvent } from 'react';
 import FormScope from '@/components/form/FormScope';
 import HiddenInput from '@/components/inputs/HiddenInput';
-import Button from '@/components/layout/Button';
-import { useLocale } from '@/components/layout/LocaleProvider';
 import { useToast } from '@/components/layout/ToastProvider';
 import { useUser } from '@/components/layout/UserProvider';
 import type { ApiResponse } from '@/types/response';
@@ -16,7 +14,6 @@ interface Props {
     redirectUrl: string;
     record?: object;
     successText?: string;
-    submitLabel?: string;
     permission?: string;
     children: ReactNode;
 }
@@ -26,14 +23,12 @@ export default function Form({
     redirectUrl,
     record = {},
     successText = 'Изменения сохранены',
-    submitLabel = 'Сохранить',
     permission,
     children,
 }: Props): ReactNode {
-    const { __ } = useLocale();
     const { can } = useUser();
     const toast = useToast();
-    const { errors, isPending, send } = useRequest();
+    const { errors, send } = useRequest();
     const router = useRouter();
 
     const isDisabled = permission !== undefined && !can(permission);
@@ -61,12 +56,6 @@ export default function Form({
                 <fieldset className="min-w-0 space-y-5" disabled={isDisabled}>
                     <HiddenInput name="updated_at" />
                     {children}
-
-                    <div className="grid @md:justify-start">
-                        <Button color="primary" disabled={isPending}>
-                            {__(submitLabel)}
-                        </Button>
-                    </div>
                 </fieldset>
             </form>
         </FormScope>
