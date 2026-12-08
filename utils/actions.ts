@@ -61,6 +61,7 @@ export async function saveToken(token: string): Promise<void> {
         httpOnly: true,
         sameSite: 'lax',
         secure: isHttps,
+        maxAge: 365 * day,
     });
 }
 
