@@ -7,12 +7,10 @@ interface Props extends ValueProps<string> {
 }
 
 export default async function DateValue({ value, hasTime = false }: Props): Promise<ReactNode> {
-    const locale = await getLocale();
-
     if (!value) return null;
 
+    const locale = await getLocale();
     const [date, time = '00:00'] = value.split(' ');
-
     const text = new Date(`${date}T${time}`).toLocaleString(locale, {
         dateStyle: 'short',
         timeStyle: hasTime ? 'short' : undefined,

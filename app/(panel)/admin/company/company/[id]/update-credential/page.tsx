@@ -18,7 +18,11 @@ export default async function CompanyUpdateCredentialPage({ params }: PageProps)
         <>
             <PageHeader title={company.name} backUrl={`/${url}`} />
 
-            <Form action={sendRequest.bind(null, 'PATCH', `${url}/update-credential`)} redirectUrl={`/${url}`} record={company}>
+            <Form
+                action={sendRequest.bind(null, 'PATCH', `${url}/update-credential`)}
+                redirectUrl={`/${url}`}
+                record={company}
+            >
                 <FormSection
                     title="Доступ к Store"
                     hint="Текущие данные не показываются. Пустой пароль оставит прежний."

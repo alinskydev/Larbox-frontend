@@ -2,14 +2,11 @@
 
 import type { ReactNode, SelectHTMLAttributes } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
+import InputWrapper from '@/components/inputs/InputWrapper';
+import type { OptionsInputProps } from '@/components/inputs/OptionsInput';
 import { useLocale } from '@/components/layout/LocaleProvider';
 
-type Props = InputProps &
-    SelectHTMLAttributes<HTMLSelectElement> & {
-        options: Record<string, string>;
-        emptyText?: string;
-    };
+type Props = OptionsInputProps & SelectHTMLAttributes<HTMLSelectElement> & { emptyText?: string };
 
 export default function SelectInput({
     name,

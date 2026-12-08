@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import UploadInput, { type UploadInputProps } from '@/components/inputs/UploadInput';
+import FileInput, { type FileInputProps } from '@/components/inputs/FileInput';
 
-export default function FilesInput(props: UploadInputProps): ReactNode {
-    return <UploadInput isMultiple {...props} />;
+export default function FilesInput(props: FileInputProps): ReactNode {
+    return <FileInput isMultiple {...props} />;
 }

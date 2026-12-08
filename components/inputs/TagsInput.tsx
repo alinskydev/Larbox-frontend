@@ -28,7 +28,12 @@ export default function TagsInput({ name, label }: InputProps): ReactNode {
 
     return (
         <InputWrapper name={name} label={label}>
-            <input id={input.name} placeholder={__('Введите текст и нажмите Enter')} autoComplete="off" onKeyDown={add} />
+            <input
+                id={input.name}
+                placeholder={__('Введите текст и нажмите Enter')}
+                autoComplete="off"
+                onKeyDown={add}
+            />
 
             <div className="flex w-full flex-wrap gap-1.5 empty:hidden">
                 {tags.map((tag) => (

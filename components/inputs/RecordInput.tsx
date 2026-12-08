@@ -9,6 +9,8 @@ import { type RecordOption, searchRecords } from '@/utils/actions';
 import { dataGetText, toArray } from '@/utils/data';
 import type { Params } from '@/utils/query';
 
+type Value = { id: number } | string | number;
+
 interface Props extends InputProps {
     url: string;
     urlField: string;
@@ -18,8 +20,6 @@ interface Props extends InputProps {
     isMultiple?: boolean;
     isDisabled?: boolean;
 }
-
-type Value = { id: number } | string | number;
 
 export default function RecordInput({
     name,

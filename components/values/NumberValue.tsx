@@ -7,10 +7,9 @@ interface Props extends ValueProps<string | number> {
 }
 
 export default async function NumberValue({ value, decimals }: Props): Promise<ReactNode> {
-    const locale = await getLocale();
-
     if (value === null || value === undefined) return null;
 
+    const locale = await getLocale();
     const text = Number(value).toLocaleString(locale, {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals,

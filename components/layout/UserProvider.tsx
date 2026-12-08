@@ -27,7 +27,5 @@ export default function UserProvider({ user, children }: Props): ReactNode {
         return routeNames.includes(permission.replaceAll('/', '.'));
     }
 
-    return (
-        <UserContext value={{ username: user.username, isSuperadmin: user.id === 1, can }}>{children}</UserContext>
-    );
+    return <UserContext value={{ username: user.username, isSuperadmin: user.id === 1, can }}>{children}</UserContext>;
 }

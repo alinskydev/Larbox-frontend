@@ -1,14 +1,9 @@
 'use client';
 
-import { createContext, type ReactNode, use, useCallback, useRef, useState } from 'react';
+import { createContext, type ReactNode, use, useRef, useState } from 'react';
 import { useLocale } from '@/components/layout/LocaleProvider';
 
-const colors = {
-    success: 'bg-teal-700',
-    error: 'bg-red-700',
-};
-
-type ToastColor = keyof typeof colors;
+type ToastColor = 'success' | 'error';
 type ShowToast = (text: string, color?: ToastColor) => void;
 
 interface Toast {
@@ -16,6 +11,11 @@ interface Toast {
     text: string;
     color: ToastColor;
 }
+
+const colors: Record<ToastColor, string> = {
+    'success': 'bg-teal-700',
+    'error': 'bg-red-700',
+};
 
 const ToastContext = createContext<ShowToast>(() => {});
 
@@ -28,15 +28,12 @@ export default function ToastProvider({ children }: { children: ReactNode }): Re
     const [toasts, setToasts] = useState<Toast[]>([]);
     const lastId = useRef(0);
 
-    const toast = useCallback<ShowToast>(
-        (text, color = 'success') => {
-            const id = ++lastId.current;
+    function toast(text: string, color: ToastColor = 'success'): void {
+        const id = ++lastId.current;
 
-            setToasts((toasts) => [...toasts, { id, text: __(text), color }]);
-            setTimeout(() => setToasts((toasts) => toasts.filter((toast) => toast.id !== id)), 6000);
-        },
-        [__],
-    );
+        setToasts((toasts) => [...toasts, { id, text: __(text), color }]);
+        setTimeout(() => setToasts((toasts) => toasts.filter((toast) => toast.id !== id)), 6000);
+    }
 
     return (
         <ToastContext value={toast}>

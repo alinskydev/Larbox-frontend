@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import UploadInput, { type UploadInputProps } from '@/components/inputs/UploadInput';
+import FileInput, { type FileInputProps } from '@/components/inputs/FileInput';
 
-export default function ImageInput(props: UploadInputProps): ReactNode {
-    return <UploadInput accept=".jpg,.png,.webp" {...props} />;
+export default function ImageInput(props: FileInputProps): ReactNode {
+    return <FileInput accept=".jpg,.png,.webp" {...props} />;
 }

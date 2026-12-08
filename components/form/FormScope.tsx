@@ -10,15 +10,15 @@ interface Scope {
     prefix: string;
 }
 
-interface Props extends Partial<Scope> {
-    children: ReactNode;
-}
-
 interface InputState<T> {
     name: string;
     label: string;
     value: T | null | undefined;
     error: string | undefined;
+}
+
+interface Props extends Partial<Scope> {
+    children: ReactNode;
 }
 
 const ScopeContext = createContext<Scope>({ record: {}, errors: {}, prefix: '' });

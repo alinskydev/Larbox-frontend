@@ -28,6 +28,13 @@ export default function DebugList({ loadEntries, clearEntries }: Props): ReactNo
     const [entries, setEntries] = useState<DebugEntry[]>([]);
     const [count, setCount] = useState(pageSize);
 
+    useEffect(() => {
+        load();
+        window.addEventListener('focus', load);
+
+        return () => window.removeEventListener('focus', load);
+    }, [count]);
+
     async function load(): Promise<void> {
         setEntries(await loadEntries(count));
     }
@@ -37,13 +44,6 @@ export default function DebugList({ loadEntries, clearEntries }: Props): ReactNo
         setEntries([]);
         setCount(pageSize);
     }
-
-    useEffect(() => {
-        load();
-        window.addEventListener('focus', load);
-
-        return () => window.removeEventListener('focus', load);
-    }, [count]);
 
     return (
         <main className="mx-auto max-w-7xl space-y-5 p-4 md:p-8">
