@@ -7,6 +7,7 @@ import HiddenInput from '@/components/inputs/HiddenInput';
 import Button from '@/components/layout/Button';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import { useToast } from '@/components/layout/ToastProvider';
+import { useUser } from '@/components/layout/UserProvider';
 import type { ApiResponse } from '@/types/response';
 import { useRequest } from '@/utils/useRequest';
 
@@ -16,7 +17,7 @@ interface Props {
     record?: object;
     successText?: string;
     submitLabel?: string;
-    isDisabled?: boolean;
+    permission?: string;
     children: ReactNode;
 }
 
@@ -26,13 +27,16 @@ export default function Form({
     record = {},
     successText = 'Изменения сохранены',
     submitLabel = 'Сохранить',
-    isDisabled = false,
+    permission,
     children,
 }: Props): ReactNode {
     const { __ } = useLocale();
+    const { can } = useUser();
     const toast = useToast();
     const { errors, isPending, send } = useRequest();
     const router = useRouter();
+
+    const isDisabled = permission !== undefined && !can(permission);
 
     function succeed(): void {
         if (successText) toast(successText);

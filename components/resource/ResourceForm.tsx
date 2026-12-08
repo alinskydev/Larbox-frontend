@@ -1,13 +1,12 @@
-import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import Form from '@/components/form/Form';
+import Can from '@/components/layout/Can';
 import PageHeader from '@/components/layout/PageHeader';
 import type { Model } from '@/models/base';
 import { sendRequest } from '@/utils/actions';
 import { get } from '@/utils/api';
 import { dataGetText } from '@/utils/data';
 import { getTranslator } from '@/utils/locale';
-import { getPermissions } from '@/utils/user';
 
 interface Props<T> {
     id: string;
@@ -29,21 +28,17 @@ export default async function ResourceForm<T extends Model>({
     children,
 }: Props<T>): Promise<ReactNode> {
     const __ = await getTranslator();
-    const can = await getPermissions();
-
     const indexUrl = `/${url}`;
 
     if (id === 'create') {
-        if (!can(`${url}/create`)) redirect('/common/forbidden');
-
         return (
-            <>
+            <Can permission={`${url}/create`} redirectUrl="/common/forbidden">
                 <PageHeader title={__(createTitle)} backUrl={indexUrl} />
 
                 <Form action={sendRequest.bind(null, 'POST', url)} redirectUrl={indexUrl}>
                     {children}
                 </Form>
-            </>
+            </Can>
         );
     }
 
@@ -61,7 +56,7 @@ export default async function ResourceForm<T extends Model>({
                 action={sendRequest.bind(null, 'PUT', recordUrl)}
                 redirectUrl={indexUrl}
                 record={record}
-                isDisabled={!can(`${url}/update`)}
+                permission={`${url}/update`}
             >
                 {children}
             </Form>

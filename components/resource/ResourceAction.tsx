@@ -25,7 +25,7 @@ export default function ResourceAction({ method, url, color, confirmText, childr
 
     function succeed(): void {
         toast('Изменения сохранены');
-        router.refresh();
+        router.replace(window.location.href, { scroll: false });
     }
 
     function process(): void {

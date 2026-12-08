@@ -10,22 +10,19 @@ import RecordInput from '@/components/inputs/RecordInput';
 import RowsInput from '@/components/inputs/RowsInput';
 import TextInput from '@/components/inputs/TextInput';
 import Button from '@/components/layout/Button';
+import Can from '@/components/layout/Can';
+import SuperadminOnly from '@/components/layout/SuperadminOnly';
 import ResourceAction from '@/components/resource/ResourceAction';
 import ResourceForm from '@/components/resource/ResourceForm';
 import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
 import { getTranslator } from '@/utils/locale';
-import { getPermissions, getUser } from '@/utils/user';
 
 const url = 'admin/company/company';
 
 export default async function CompanyFormPage({ params }: PageProps): Promise<ReactNode> {
     const { id } = await params;
     const __ = await getTranslator();
-    const can = await getPermissions();
-    const user = await getUser();
-
-    const isSuperadmin = user.id === 1;
 
     return (
         <ResourceForm<Company>
@@ -36,12 +33,14 @@ export default async function CompanyFormPage({ params }: PageProps): Promise<Re
             relations={['parent', 'subscription', 'director.roles']}
             actions={
                 <>
-                    {isSuperadmin && <Button href={`/${url}/${id}/update-credential`}>{__('Доступ к Store')}</Button>}
-                    {can(`${url}/reset-daily-limit`) && (
+                    <SuperadminOnly>
+                        <Button href={`/${url}/${id}/update-credential`}>{__('Доступ к Store')}</Button>
+                    </SuperadminOnly>
+                    <Can permission={`${url}/reset-daily-limit`}>
                         <ResourceAction method="PATCH" url={`${url}/${id}/reset-daily-limit`}>
                             {__('Сбросить дневной лимит')}
                         </ResourceAction>
-                    )}
+                    </Can>
                 </>
             }
         >

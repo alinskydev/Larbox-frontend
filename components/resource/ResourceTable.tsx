@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import FieldLabel from '@/components/layout/FieldLabel';
 import type { Model } from '@/models/base';
 import { getTranslator } from '@/utils/locale';
 
@@ -27,7 +28,7 @@ export default async function ResourceTable<T extends Model>({
                     <tr>
                         {Object.keys(columns).map((name) => (
                             <th key={name} className="px-4 py-3 font-medium text-nowrap">
-                                {__(name)}
+                                <FieldLabel name={name} />
                             </th>
                         ))}
                         <th />

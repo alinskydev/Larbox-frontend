@@ -6,16 +6,16 @@ import type { ReactNode } from 'react';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher';
 import Logo from '@/components/layout/Logo';
+import { useUser } from '@/components/layout/UserProvider';
+import { menu } from '@/config/menu';
 import { logout } from '@/utils/actions';
 
-interface Props {
-    menu: [url: string, label: string][];
-    username: string;
-}
-
-export default function Sidebar({ menu, username }: Props): ReactNode {
+export default function Sidebar(): ReactNode {
     const { __ } = useLocale();
+    const { username, can } = useUser();
     const pathname = usePathname();
+
+    const availableMenu = Object.entries(menu).filter(([url]) => can(`${url}/index`));
 
     function isActive(url: string): boolean {
         return `${pathname}/`.startsWith(`/${url}/`);
@@ -26,7 +26,7 @@ export default function Sidebar({ menu, username }: Props): ReactNode {
             <Logo />
 
             <nav className="flex gap-1 overflow-auto font-medium *:shrink-0 md:flex-1 md:flex-col">
-                {menu.map(([url, label]) => (
+                {availableMenu.map(([url, label]) => (
                     <Link
                         key={url}
                         href={`/${url}`}

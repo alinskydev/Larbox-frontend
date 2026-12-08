@@ -1,0 +1,23 @@
+import { type ReactNode, Suspense } from 'react';
+import Sidebar from '@/components/layout/Sidebar';
+import UserProvider from '@/components/layout/UserProvider';
+import type { CurrentUser } from '@/models/user';
+import { get } from '@/utils/api';
+import { getTranslator } from '@/utils/locale';
+
+export default async function PanelLayout({ children }: { children: ReactNode }): Promise<ReactNode> {
+    const __ = await getTranslator();
+    const user = await get<CurrentUser>('common/user/profile');
+
+    return (
+        <UserProvider user={user}>
+            <div className="md:flex">
+                <Sidebar />
+
+                <main className="mx-auto max-w-7xl min-w-0 flex-1 space-y-5 p-4 md:p-8">
+                    <Suspense fallback={<p className="text-gray-600">{__('Загрузка…')}</p>}>{children}</Suspense>
+                </main>
+            </div>
+        </UserProvider>
+    );
+}

@@ -14,14 +14,14 @@ Production: `npm run build`, then `npm run start`.
 
 | Backend | Frontend |
 | --- | --- |
-| `http/Admin`, `http/Company`, `http/Common` | `app/admin`, `app/company`, `app/common`: area, module, entity, the URL is the same as in the API |
-| `SubscriptionController`, `SubscriptionSearch` | `app/admin/company/subscription/page.tsx`: `url`, `relations`, `filters`, `columns`, `actions` |
-| `SubscriptionRequest` | `app/admin/company/subscription/[id]/page.tsx`: field names are the keys of `rules()` |
+| `http/Admin`, `http/Company`, `http/Common` | `app/(panel)/admin`, `app/(panel)/company`, `app/common`: area, module, entity, the URL is the same as in the API. `(panel)` is not a part of the URL, it is the common layout of signed in users |
+| `SubscriptionController`, `SubscriptionSearch` | `app/(panel)/admin/company/subscription/page.tsx`: `url`, `relations`, `filters`, `columns`, `actions` |
+| `SubscriptionRequest` | `app/(panel)/admin/company/subscription/[id]/page.tsx`: field names are the keys of `rules()` |
 | `ResourceController` | `components/resource/`: `ResourceIndex`, `ResourceForm` |
 | `modules/Company/Models` | `models/company.ts`: one file per module, fields and relations that the API returns |
-| `RoleMiddleware` | `can('admin/company/company/create')`, the URL is turned into the route name |
+| `RoleMiddleware` | `<Can permission="admin/company/company/create">`, in client components `can()` of `useUser()`. The URL is turned into the route name |
 | `__('...')`, `lang/*.json` | The same. Text props are translated inside the components, texts between tags by the page |
-| `lang/*/fields.php` | `__('name')`: labels of form fields, columns and filters are taken by the field name |
+| `lang/*/fields.php` | `<FieldLabel name="name" />`, in client components `__('name')`. Labels of form fields, columns and filters are taken by the field name |
 
 `[id]` is also used for creating: `/admin/company/subscription/create`.
 
@@ -94,6 +94,12 @@ columns={{
 They come from `lang/*/fields.php` of the backend through `common/system`, so pages contain only field names. The backend caches them for a day: after editing run `php artisan cache:clear`.
 
 A field without a translation is shown by its name. `common/system` is closed for guests, so this is always the case on the auth pages.
+
+## Profile and system data
+
+`common/user/profile` and `common/system` are requested only by the layouts: when the site is opened, after login and when the language is changed. Components take them from `useUser()` and `useLocale()`, pages must not request them.
+
+After changing the user's own profile call `router.refresh()`, it reloads the layouts too.
 
 ## Styles
 

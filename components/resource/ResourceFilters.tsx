@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import FormScope from '@/components/form/FormScope';
 import SelectInput from '@/components/inputs/SelectInput';
 import Button from '@/components/layout/Button';
-import { type Params, toQuery } from '@/utils/query';
+import Can from '@/components/layout/Can';
 import { getTranslator } from '@/utils/locale';
-import { getPermissions } from '@/utils/user';
+import { type Params, toQuery } from '@/utils/query';
 
 interface Props {
     url: string;
@@ -15,8 +15,6 @@ interface Props {
 
 export default async function ResourceFilters({ url, params, children }: Props): Promise<ReactNode> {
     const __ = await getTranslator();
-    const can = await getPermissions();
-
     const filters = Object.entries(params).map(([name, value]) => [name.replace(/^filter\.|\[\]$/g, ''), value]);
 
     return (
@@ -26,7 +24,7 @@ export default async function ResourceFilters({ url, params, children }: Props):
                     {children}
                 </FormScope>
 
-                {can(`${url}/restore`) && (
+                <Can permission={`${url}/restore`}>
                     <FormScope record={params}>
                         <SelectInput
                             name="show.0"
@@ -35,7 +33,7 @@ export default async function ResourceFilters({ url, params, children }: Props):
                             options={{ 'with_deleted': 'Вместе с удалёнными', 'only_deleted': 'Только удалённые' }}
                         />
                     </FormScope>
-                )}
+                </Can>
             </div>
 
             <Button>{__('Найти')}</Button>
