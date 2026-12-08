@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import AuthForm from '@/components/form/AuthForm';
+import AuthForm from '@/app/common/auth/AuthForm';
 import SubmitButton from '@/components/form/SubmitButton';
 import PasswordInput from '@/components/inputs/PasswordInput';
 import TextInput from '@/components/inputs/TextInput';
