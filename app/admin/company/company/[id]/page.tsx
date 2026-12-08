@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import FormSection from '@/components/form/FormSection';
 import CheckboxInput from '@/components/inputs/CheckboxInput';
 import EmailInput from '@/components/inputs/EmailInput';
@@ -11,13 +12,14 @@ import TextInput from '@/components/inputs/TextInput';
 import Button from '@/components/layout/Button';
 import ResourceAction from '@/components/resource/ResourceAction';
 import ResourceForm from '@/components/resource/ResourceForm';
+import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
 import { getTranslator } from '@/utils/locale';
 import { getPermissions, getUser } from '@/utils/user';
 
 const url = 'admin/company/company';
 
-export default async function CompanyFormPage({ params }: PageProps) {
+export default async function CompanyFormPage({ params }: PageProps): Promise<ReactNode> {
     const { id } = await params;
     const __ = await getTranslator();
     const can = await getPermissions();
@@ -26,7 +28,7 @@ export default async function CompanyFormPage({ params }: PageProps) {
     const isSuperadmin = user.id === 1;
 
     return (
-        <ResourceForm
+        <ResourceForm<Company>
             id={id}
             url={url}
             titleField="name"

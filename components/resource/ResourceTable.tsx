@@ -13,7 +13,11 @@ interface Props<T> extends TableProps<T> {
 
 const deletedClass = 'text-gray-500 line-through';
 
-export default async function ResourceTable<T extends Model>({ records, columns, actions }: Props<T>) {
+export default async function ResourceTable<T extends Model>({
+    records,
+    columns,
+    actions,
+}: Props<T>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     return (

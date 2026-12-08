@@ -23,7 +23,7 @@ export function useToast(): ShowToast {
     return use(ToastContext);
 }
 
-export default function ToastProvider({ children }: { children: ReactNode }) {
+export default function ToastProvider({ children }: { children: ReactNode }): ReactNode {
     const { __ } = useLocale();
     const [toasts, setToasts] = useState<Toast[]>([]);
     const lastId = useRef(0);

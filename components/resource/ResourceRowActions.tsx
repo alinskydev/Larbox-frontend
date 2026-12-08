@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Button from '@/components/layout/Button';
 import ResourceAction from '@/components/resource/ResourceAction';
 import type { Model } from '@/models/base';
@@ -10,7 +11,11 @@ interface Props {
     deleteText?: string;
 }
 
-export default async function ResourceRowActions({ url, record, deleteText = 'Удалить запись?' }: Props) {
+export default async function ResourceRowActions({
+    url,
+    record,
+    deleteText = 'Удалить запись?',
+}: Props): Promise<ReactNode> {
     const __ = await getTranslator();
     const can = await getPermissions();
 

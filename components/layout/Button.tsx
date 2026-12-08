@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 const colors = {
     primary: 'border-teal-700 bg-teal-700 text-white shadow-xs hover:bg-teal-800',
@@ -15,7 +15,7 @@ interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
     color?: ButtonColor;
 }
 
-export default function Button({ href, color = 'secondary', children, ...attributes }: Props) {
+export default function Button({ href, color = 'secondary', children, ...attributes }: Props): ReactNode {
     const className = `inline-block rounded-lg border px-3 py-2 font-medium text-nowrap disabled:opacity-60 ${colors[color]}`;
 
     if (href) {

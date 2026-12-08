@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import PageTitle from '@/components/layout/PageTitle';
 import { getTranslator } from '@/utils/locale';
 
-export default async function NotFoundPage() {
+export default async function NotFoundPage(): Promise<ReactNode> {
     const __ = await getTranslator();
 
     return (

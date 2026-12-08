@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher';
 import Logo from '@/components/layout/Logo';
 
-export default function AuthLayout({ children }: { children: ReactNode }) {
+export default function AuthLayout({ children }: { children: ReactNode }): ReactNode {
     return (
         <div className="min-h-screen bg-teal-950 px-4 py-6 sm:pt-32">
             <div className="mx-auto max-w-sm space-y-6">

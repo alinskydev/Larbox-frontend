@@ -1,4 +1,4 @@
-export const menu = {
+export const menu: Record<string, string> = {
     'admin/company/company': 'Компании',
     'admin/company/subscription': 'Уровни подписки',
 

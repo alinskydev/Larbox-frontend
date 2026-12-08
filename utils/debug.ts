@@ -1,3 +1,5 @@
+import type { HttpMethod } from '@/types/request';
+
 export interface DebugEntry {
     id: string;
     time: string;
@@ -9,17 +11,20 @@ export interface DebugEntry {
     response: string;
 }
 
-const limit = 500;
-const storage = globalThis as typeof globalThis & { debugEntries?: DebugEntry[] };
+declare global {
+    var debugEntries: DebugEntry[] | undefined;
+}
 
-export const entries = (storage.debugEntries ??= []);
+const limit = 500;
+
+export const entries: DebugEntry[] = (globalThis.debugEntries ??= []);
 
 export async function recordRequest(
-    method: string,
+    method: HttpMethod,
     url: string,
     response: Response,
     duration: number,
-    body = new FormData(),
+    body: FormData = new FormData(),
 ): Promise<void> {
     const [path = '', query] = url.split('?');
     const params = [...new URLSearchParams(query), ...body];

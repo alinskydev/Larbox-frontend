@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
@@ -13,7 +14,7 @@ interface Props extends OptionsInputProps {
     type: 'radio' | 'checkbox';
 }
 
-export default function OptionsInput({ name, label, options, type }: Props) {
+export default function OptionsInput({ name, label, options, type }: Props): ReactNode {
     const { __ } = useLocale();
     const input = useInput<string | number | (string | number)[]>(name);
 

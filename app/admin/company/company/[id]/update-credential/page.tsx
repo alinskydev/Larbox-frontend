@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Form from '@/components/form/Form';
 import FormSection from '@/components/form/FormSection';
 import PasswordInput from '@/components/inputs/PasswordInput';
@@ -8,7 +9,7 @@ import type { PageProps } from '@/types/props';
 import { sendRequest } from '@/utils/actions';
 import { get } from '@/utils/api';
 
-export default async function CompanyUpdateCredentialPage({ params }: PageProps) {
+export default async function CompanyUpdateCredentialPage({ params }: PageProps): Promise<ReactNode> {
     const { id } = await params;
     const url = `admin/company/company/${id}`;
     const company = await get<Company>(url);

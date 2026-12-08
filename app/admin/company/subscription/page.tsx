@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceIndex from '@/components/resource/ResourceIndex';
 import DateTimeValue from '@/components/values/DateTimeValue';
@@ -6,7 +7,7 @@ import TextValue from '@/components/values/TextValue';
 import type { Subscription } from '@/models/company';
 import type { PageProps } from '@/types/props';
 
-export default function SubscriptionIndexPage({ searchParams }: PageProps) {
+export default function SubscriptionIndexPage({ searchParams }: PageProps): ReactNode {
     return (
         <ResourceIndex<Subscription>
             searchParams={searchParams}

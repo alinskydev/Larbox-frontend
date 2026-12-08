@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 interface Props {
     name: string;
     value: string | number;
@@ -6,7 +8,7 @@ interface Props {
     onRemove: () => void;
 }
 
-export default function Chip({ name, value, text, isDisabled = false, onRemove }: Props) {
+export default function Chip({ name, value, text, isDisabled = false, onRemove }: Props): ReactNode {
     return (
         <button
             type="button"

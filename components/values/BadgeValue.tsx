@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ValueProps } from '@/types/props';
 
 const colors = {
@@ -14,7 +15,7 @@ interface Props extends ValueProps<string | number> {
     color?: BadgeColor;
 }
 
-export default function BadgeValue({ value, color = 'gray' }: Props) {
+export default function BadgeValue({ value, color = 'gray' }: Props): ReactNode {
     if (!value && value !== 0) return null;
 
     return <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${colors[color]}`}>{value}</span>;

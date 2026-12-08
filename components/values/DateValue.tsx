@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ValueProps } from '@/types/props';
 import { getLocale } from '@/utils/locale';
 
@@ -5,7 +6,7 @@ interface Props extends ValueProps<string> {
     hasTime?: boolean;
 }
 
-export default async function DateValue({ value, hasTime = false }: Props) {
+export default async function DateValue({ value, hasTime = false }: Props): Promise<ReactNode> {
     const locale = await getLocale();
 
     if (!value) return null;

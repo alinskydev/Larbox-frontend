@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useInput } from '@/components/form/FormScope';
 
 interface Props {
@@ -7,7 +8,7 @@ interface Props {
     defaultValue?: string | number;
 }
 
-export default function HiddenInput({ name, defaultValue }: Props) {
+export default function HiddenInput({ name, defaultValue }: Props): ReactNode {
     const input = useInput<string | number>(name);
     const value = input.value ?? defaultValue;
 

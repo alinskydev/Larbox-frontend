@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
 import { appName } from '@/config/app';
 
-export default function PageTitle({ children }: { children: string }) {
+export default function PageTitle({ children }: { children: string }): ReactNode {
     return (
         <>
             <title>{`${children} | ${appName}`}</title>

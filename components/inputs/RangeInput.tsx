@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
@@ -8,7 +9,7 @@ interface Props extends InputProps {
     type: 'date' | 'number';
 }
 
-export default function RangeInput({ name, label, type }: Props) {
+export default function RangeInput({ name, label, type }: Props): ReactNode {
     const { __ } = useLocale();
     const input = useInput<unknown>(name);
     const from = useInput<string | number>(`${name}.0`);

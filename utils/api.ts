@@ -1,13 +1,14 @@
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { apiUrl } from '@/config/app';
+import type { HttpMethod } from '@/types/request';
 import type { ApiResponse } from '@/types/response';
 import { type Params, toApiQuery } from '@/utils/data';
 import { getLocale } from '@/utils/locale';
 import { parseResponse } from '@/utils/response';
 import { recordRequest } from '@/utils/debug';
 
-export async function request<T>(method: string, url: string, body?: FormData): Promise<ApiResponse<T>> {
+export async function request<T>(method: HttpMethod, url: string, body?: FormData): Promise<ApiResponse<T>> {
     const cookieStore = await cookies();
     const token = cookieStore.get('token')?.value ?? '';
     const startedAt = Date.now();

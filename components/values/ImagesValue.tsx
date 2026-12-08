@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import type { Image } from '@/types/image';
 import type { ValueProps } from '@/types/props';
 
-export default function ImagesValue({ value }: ValueProps<Image[]>) {
+export default function ImagesValue({ value }: ValueProps<Image[]>): ReactNode {
     if (!value?.length) return null;
 
     return (

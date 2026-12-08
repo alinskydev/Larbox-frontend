@@ -13,7 +13,7 @@ interface Props {
     children: ReactNode;
 }
 
-export default async function ResourceFilters({ url, params, children }: Props) {
+export default async function ResourceFilters({ url, params, children }: Props): Promise<ReactNode> {
     const __ = await getTranslator();
     const can = await getPermissions();
 

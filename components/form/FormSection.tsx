@@ -7,7 +7,7 @@ interface Props {
     children: ReactNode;
 }
 
-export default async function FormSection({ title, hint, children }: Props) {
+export default async function FormSection({ title, hint, children }: Props): Promise<ReactNode> {
     const __ = await getTranslator();
 
     return (

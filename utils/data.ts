@@ -1,13 +1,25 @@
 export type Params = Record<string, string | string[]>;
 
-export function dataGet(data: any, path: string): unknown {
-    if (data?.[path] !== undefined) return data[path];
+function isObject(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null;
+}
+
+export function dataGet(data: unknown, path: string): unknown {
+    if (isObject(data) && data[path] !== undefined) return data[path];
+
+    let value = data;
 
     for (const key of path.split('.')) {
-        data = data?.[key];
+        value = isObject(value) ? value[key] : undefined;
     }
 
-    return data;
+    return value;
+}
+
+export function dataGetText(data: unknown, path: string): string {
+    const value = dataGet(data, path);
+
+    return typeof value === 'string' || typeof value === 'number' ? String(value) : '';
 }
 
 export function toArray<T>(value?: T | T[] | null): T[] {

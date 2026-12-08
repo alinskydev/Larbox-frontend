@@ -20,7 +20,15 @@ interface Props {
     children: ReactNode;
 }
 
-export default function AuthForm({ title, url, redirectUrl, successText = '', submitLabel, links, children }: Props) {
+export default function AuthForm({
+    title,
+    url,
+    redirectUrl,
+    successText = '',
+    submitLabel,
+    links,
+    children,
+}: Props): ReactNode {
     const { locale, __ } = useLocale();
 
     async function send(body: FormData): Promise<ApiResponse> {

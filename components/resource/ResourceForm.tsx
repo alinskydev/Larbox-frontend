@@ -5,21 +5,21 @@ import PageHeader from '@/components/layout/PageHeader';
 import type { Model } from '@/models/base';
 import { sendRequest } from '@/utils/actions';
 import { get } from '@/utils/api';
-import { dataGet } from '@/utils/data';
+import { dataGetText } from '@/utils/data';
 import { getTranslator } from '@/utils/locale';
 import { getPermissions } from '@/utils/user';
 
-interface Props {
+interface Props<T> {
     id: string;
     url: string;
-    titleField: string;
+    titleField: keyof T & string;
     createTitle?: string;
     relations?: string[];
     actions?: ReactNode;
     children: ReactNode;
 }
 
-export default async function ResourceForm({
+export default async function ResourceForm<T extends Model>({
     id,
     url,
     titleField,
@@ -27,7 +27,7 @@ export default async function ResourceForm({
     relations = [],
     actions,
     children,
-}: Props) {
+}: Props<T>): Promise<ReactNode> {
     const __ = await getTranslator();
     const can = await getPermissions();
 
@@ -48,11 +48,11 @@ export default async function ResourceForm({
     }
 
     const recordUrl = `${url}/${id}`;
-    const record = await get<Model>(recordUrl, { 'with[]': relations });
+    const record = await get<T>(recordUrl, { 'with[]': relations });
 
     return (
         <>
-            <PageHeader title={String(dataGet(record, titleField))} backUrl={indexUrl}>
+            <PageHeader title={dataGetText(record, titleField)} backUrl={indexUrl}>
                 {actions}
             </PageHeader>
 

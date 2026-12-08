@@ -3,16 +3,21 @@
 import { revalidatePath } from 'next/cache';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import type { HttpMethod } from '@/types/request';
 import type { ApiResponse, Paginated } from '@/types/response';
 import { request } from '@/utils/api';
-import { dataGet, type Params, toApiQuery } from '@/utils/data';
+import { dataGetText, type Params, toApiQuery } from '@/utils/data';
 
 export interface RecordOption {
     id: number;
     name: string;
 }
 
-export async function sendRequest(method: string, url: string, data = new FormData()): Promise<ApiResponse> {
+export async function sendRequest(
+    method: HttpMethod,
+    url: string,
+    data: FormData = new FormData(),
+): Promise<ApiResponse> {
     const body = new FormData();
     body.append('_method', method);
 
@@ -23,7 +28,7 @@ export async function sendRequest(method: string, url: string, data = new FormDa
         body.append(name.replace(/\.(\w+)/g, '[$1]'), value);
     }
 
-    const response = await request('POST', url, body);
+    const response = await request<unknown>('POST', url, body);
 
     if (response.status === 401) revalidatePath('/', 'layout');
 
@@ -34,14 +39,14 @@ export async function searchRecords(
     url: string,
     field: string,
     params: Params,
-    search = '',
+    search: string = '',
 ): Promise<RecordOption[]> {
     const query = toApiQuery({ ...params, [`filter.${field}`]: search });
     const { ok, data } = await request<Paginated<{ id: number }>>('GET', `${url}?${query}`);
 
     if (!ok) return [];
 
-    return data.data.map((record) => ({ id: record.id, name: dataGet(record, field) as string }));
+    return data.data.map((record) => ({ id: record.id, name: dataGetText(record, field) }));
 }
 
 export async function saveToken(token: string): Promise<void> {
@@ -57,7 +62,7 @@ export async function saveToken(token: string): Promise<void> {
 }
 
 export async function logout(): Promise<void> {
-    await request('POST', 'common/auth/logout').catch(() => null);
+    await request<unknown>('POST', 'common/auth/logout').catch(() => null);
 
     const cookieStore = await cookies();
     cookieStore.delete('token');

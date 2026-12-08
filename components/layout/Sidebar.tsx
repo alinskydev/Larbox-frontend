@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { ReactNode } from 'react';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher';
 import Logo from '@/components/layout/Logo';
@@ -12,7 +13,7 @@ interface Props {
     username: string;
 }
 
-export default function Sidebar({ menu, username }: Props) {
+export default function Sidebar({ menu, username }: Props): ReactNode {
     const { __ } = useLocale();
     const pathname = usePathname();
 

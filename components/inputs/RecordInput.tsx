@@ -1,12 +1,12 @@
 'use client';
 
-import { type ChangeEvent, useEffect, useState } from 'react';
+import { type ChangeEvent, type ReactNode, useEffect, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import Chip from '@/components/inputs/Chip';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import { type RecordOption, searchRecords } from '@/utils/actions';
-import { dataGet, type Params, toArray } from '@/utils/data';
+import { dataGetText, type Params, toArray } from '@/utils/data';
 
 interface Props extends InputProps {
     url: string;
@@ -30,7 +30,7 @@ export default function RecordInput({
     params = {},
     isMultiple = false,
     isDisabled = false,
-}: Props) {
+}: Props): ReactNode {
     const { __ } = useLocale();
     const input = useInput<Value | Value[]>(name);
     const relationInput = useInput<Value | Value[]>(relation);
@@ -38,7 +38,7 @@ export default function RecordInput({
     const inputName = isMultiple ? `${input.name}[]` : input.name;
     const records: RecordOption[] = toArray(relationInput.value)
         .filter((item) => typeof item === 'object')
-        .map((item) => ({ id: item.id, name: dataGet(item, relationField) as string }));
+        .map((item) => ({ id: item.id, name: dataGetText(item, relationField) }));
 
     const [selected, setSelected] = useState(records);
     const [options, setOptions] = useState<RecordOption[]>([]);

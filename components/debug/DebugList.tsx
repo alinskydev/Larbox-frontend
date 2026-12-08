@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import Button from '@/components/layout/Button';
 import PageTitle from '@/components/layout/PageTitle';
 import BadgeValue, { type BadgeColor } from '@/components/values/BadgeValue';
@@ -24,7 +24,7 @@ const methodColors: Record<string, BadgeColor> = {
 const rowClass = 'grid grid-cols-[4rem_3rem_4.5rem_1fr_auto] items-center justify-items-start gap-3 px-4 py-3';
 const codeClass = 'max-h-96 overflow-auto rounded-lg bg-gray-100 p-3 text-xs';
 
-export default function DebugList({ loadEntries, clearEntries }: Props) {
+export default function DebugList({ loadEntries, clearEntries }: Props): ReactNode {
     const [entries, setEntries] = useState<DebugEntry[]>([]);
     const [count, setCount] = useState(pageSize);
 

@@ -1,26 +1,26 @@
 'use client';
 
 import { createContext, type ReactNode, use } from 'react';
-import { defaultLocale } from '@/config/app';
+import { defaultLocale, type Locale } from '@/config/app';
 
-interface Locale {
-    locale: string;
+interface LocaleState {
+    locale: Locale;
     __: (text: string) => string;
 }
 
 interface Props {
-    locale: string;
+    locale: Locale;
     translations: Record<string, string>;
     children: ReactNode;
 }
 
-const LocaleContext = createContext<Locale>({ locale: defaultLocale, __: (text) => text });
+const LocaleContext = createContext<LocaleState>({ locale: defaultLocale, __: (text) => text });
 
-export function useLocale(): Locale {
+export function useLocale(): LocaleState {
     return use(LocaleContext);
 }
 
-export default function LocaleProvider({ locale, translations, children }: Props) {
+export default function LocaleProvider({ locale, translations, children }: Props): ReactNode {
     function __(text: string): string {
         return translations[text] ?? text;
     }

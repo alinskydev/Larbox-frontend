@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import type { ValueProps } from '@/types/props';
 
 interface Props extends ValueProps<string | number> {
@@ -6,7 +7,7 @@ interface Props extends ValueProps<string | number> {
     target?: string;
 }
 
-export default function LinkValue({ value, href, target }: Props) {
+export default function LinkValue({ value, href, target }: Props): ReactNode {
     if (!value) return null;
 
     return (

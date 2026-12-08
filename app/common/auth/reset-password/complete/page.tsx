@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import AuthForm from '@/components/form/AuthForm';
 import EmailInput from '@/components/inputs/EmailInput';
 import PasswordInput from '@/components/inputs/PasswordInput';
 import TextInput from '@/components/inputs/TextInput';
 
-export default function ResetPasswordCompletePage() {
+export default function ResetPasswordCompletePage(): ReactNode {
     return (
         <AuthForm
             title="Новый пароль"

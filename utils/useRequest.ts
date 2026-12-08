@@ -4,7 +4,13 @@ import { useState, useTransition } from 'react';
 import { useToast } from '@/components/layout/ToastProvider';
 import type { ApiError, ApiResponse } from '@/types/response';
 
-export function useRequest() {
+interface RequestState {
+    errors: ApiError['errors'];
+    isPending: boolean;
+    send: (request: () => Promise<ApiResponse>, onSuccess: () => void) => void;
+}
+
+export function useRequest(): RequestState {
     const toast = useToast();
     const [errors, setErrors] = useState<ApiError['errors']>({});
     const [isPending, startTransition] = useTransition();
@@ -35,7 +41,7 @@ export function useRequest() {
         }
 
         for (const [field, messages] of Object.entries(error.errors)) {
-            if (!document.getElementById(field)) toast(messages[0]!, 'error');
+            if (!document.getElementById(field)) toast(messages[0], 'error');
         }
     }
 

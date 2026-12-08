@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import type { InputProps } from '@/components/inputs/InputWrapper';
 import TextareaInput from '@/components/inputs/TextareaInput';
@@ -11,7 +12,7 @@ interface Props extends InputProps {
     isMultiline?: boolean;
 }
 
-export default function LocalizedInput({ name, label, isMultiline = false }: Props) {
+export default function LocalizedInput({ name, label, isMultiline = false }: Props): ReactNode {
     const { __ } = useLocale();
     const input = useInput<unknown>(name);
 

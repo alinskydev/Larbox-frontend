@@ -11,7 +11,7 @@ interface Props {
     children: ReactNode;
 }
 
-export default function RowsInput({ name, children }: Props) {
+export default function RowsInput({ name, children }: Props): ReactNode {
     const { __ } = useLocale();
     const input = useInput<object[]>(name);
     const [rows, setRows] = useState(toArray(input.value).map((record, key) => ({ key, record })));

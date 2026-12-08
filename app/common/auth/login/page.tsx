@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react';
 import AuthForm from '@/components/form/AuthForm';
 import EmailInput from '@/components/inputs/EmailInput';
 import PasswordInput from '@/components/inputs/PasswordInput';
 
-export default function LoginPage() {
+export default function LoginPage(): ReactNode {
     return (
         <AuthForm
             title="Вход"

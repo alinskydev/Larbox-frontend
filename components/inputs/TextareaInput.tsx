@@ -1,13 +1,13 @@
 'use client';
 
-import type { TextareaHTMLAttributes } from 'react';
+import type { ReactNode, TextareaHTMLAttributes } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 
 type Props = InputProps & TextareaHTMLAttributes<HTMLTextAreaElement>;
 
-export default function TextareaInput({ name, label, defaultValue, ...attributes }: Props) {
-    const input = useInput(name);
+export default function TextareaInput({ name, label, defaultValue, ...attributes }: Props): ReactNode {
+    const input = useInput<string>(name);
 
     return (
         <InputWrapper name={name} label={label}>

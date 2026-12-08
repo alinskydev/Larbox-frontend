@@ -1,9 +1,10 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type NativeInputProps } from '@/components/inputs/InputWrapper';
 
-export default function TextInput({ name, label, defaultValue, ...attributes }: NativeInputProps) {
+export default function TextInput({ name, label, defaultValue, ...attributes }: NativeInputProps): ReactNode {
     const input = useInput<string | number>(name);
 
     return (

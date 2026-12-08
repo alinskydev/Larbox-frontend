@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
 import BadgeValue, { type BadgeColor } from '@/components/values/BadgeValue';
 import type { ValueProps } from '@/types/props';
-import { dataGet } from '@/utils/data';
+import { dataGetText } from '@/utils/data';
 import { getSystem } from '@/utils/system';
 
 interface Props extends ValueProps<string> {
@@ -8,12 +9,12 @@ interface Props extends ValueProps<string> {
     colors?: Record<string, BadgeColor>;
 }
 
-export default async function EnumValue({ value, enumName, colors = {} }: Props) {
+export default async function EnumValue({ value, enumName, colors = {} }: Props): Promise<ReactNode> {
     const { enums } = await getSystem();
 
     if (!value) return null;
 
-    const label = dataGet(enums, `${enumName}.${value}`) as string;
+    const label = dataGetText(enums, `${enumName}.${value}`);
 
     return <BadgeValue value={label} color={colors[value]} />;
 }

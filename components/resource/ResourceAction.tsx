@@ -5,18 +5,19 @@ import type { ReactNode } from 'react';
 import Button, { type ButtonColor } from '@/components/layout/Button';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import { useToast } from '@/components/layout/ToastProvider';
+import type { HttpMethod } from '@/types/request';
 import { sendRequest } from '@/utils/actions';
 import { useRequest } from '@/utils/useRequest';
 
 interface Props {
-    method: string;
+    method: HttpMethod;
     url: string;
     color?: ButtonColor;
     confirmText?: string;
     children: ReactNode;
 }
 
-export default function ResourceAction({ method, url, color, confirmText, children }: Props) {
+export default function ResourceAction({ method, url, color, confirmText, children }: Props): ReactNode {
     const { __ } = useLocale();
     const toast = useToast();
     const { isPending, send } = useRequest();

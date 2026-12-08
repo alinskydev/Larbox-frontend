@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceIndex from '@/components/resource/ResourceIndex';
@@ -7,7 +8,7 @@ import TextValue from '@/components/values/TextValue';
 import type { Company } from '@/models/company';
 import type { PageProps } from '@/types/props';
 
-export default function CompanyIndexPage({ searchParams }: PageProps) {
+export default function CompanyIndexPage({ searchParams }: PageProps): ReactNode {
     return (
         <ResourceIndex<Company>
             searchParams={searchParams}

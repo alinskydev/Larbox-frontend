@@ -1,10 +1,12 @@
-export const appName = 'Larbox 2';
+export type Locale = 'ru' | 'en' | 'uz';
 
-export const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost';
+export const appName: string = 'Larbox 2';
 
-export const defaultLocale = 'ru';
+export const apiUrl: string = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost';
 
-export const languages: Record<string, string> = {
+export const defaultLocale: Locale = 'ru';
+
+export const languages: Record<Locale, string> = {
     'ru': 'Русский',
     'en': 'English',
     'uz': "O'zbek",

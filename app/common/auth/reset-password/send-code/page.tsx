@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import AuthForm from '@/components/form/AuthForm';
 import EmailInput from '@/components/inputs/EmailInput';
 
-export default function ResetPasswordSendCodePage() {
+export default function ResetPasswordSendCodePage(): ReactNode {
     return (
         <AuthForm
             title="Восстановление пароля"

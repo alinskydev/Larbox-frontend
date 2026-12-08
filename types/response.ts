@@ -1,6 +1,6 @@
 export interface ApiError {
     message: string;
-    errors?: Record<string, string[]>;
+    errors?: Record<string, [string, ...string[]]>;
 }
 
 export type ApiResponse<T = unknown> =

@@ -1,15 +1,11 @@
 import { cache } from 'react';
 import { get } from '@/utils/api';
 
-interface System {
-    enums: {
-        Company: {
-            SubscriptionRecordLimit: Record<string, string>;
-        };
-    };
+export interface System {
+    enums: Record<string, Record<string, Record<string, string>>>;
     translations: {
         fields: Record<string, string>;
     };
 }
 
-export const getSystem = cache(() => get<System>('common/system'));
+export const getSystem: () => Promise<System> = cache(() => get<System>('common/system'));

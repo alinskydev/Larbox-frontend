@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
 import type { ValueProps } from '@/types/props';
 
-export default function JsonValue({ value }: ValueProps<object>) {
+export default function JsonValue({ value }: ValueProps<object>): ReactNode {
     if (!value) return null;
 
     return (

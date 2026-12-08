@@ -1,4 +1,4 @@
-import type { ApiResponse } from '@/types/response';
+import type { ApiError, ApiResponse } from '@/types/response';
 
 export async function parseResponse<T>(response: Response): Promise<ApiResponse<T>> {
     const { ok, status } = response;
@@ -6,7 +6,9 @@ export async function parseResponse<T>(response: Response): Promise<ApiResponse<
     const unescapedText = text.replaceAll('&lt;', '<').replaceAll('&gt;', '>');
 
     try {
-        return { ok, status, data: JSON.parse(unescapedText) };
+        const data: unknown = JSON.parse(unescapedText);
+
+        return ok ? { ok, status, data: data as T } : { ok: false, status, data: data as ApiError };
     } catch {
         return { ok: false, status, data: { message: 'Сервер вернул некорректный ответ' } };
     }

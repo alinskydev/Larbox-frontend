@@ -15,7 +15,7 @@ interface Props extends InputProps {
     children: ReactNode;
 }
 
-export default function InputWrapper({ name, label, children }: Props) {
+export default function InputWrapper({ name, label, children }: Props): ReactNode {
     const { __ } = useLocale();
     const input = useInput<unknown>(name);
 

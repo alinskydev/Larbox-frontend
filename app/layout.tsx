@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     icons: icon.src,
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }): Promise<ReactNode> {
     const locale = await getLocale();
     const translations = await getTranslations();
 

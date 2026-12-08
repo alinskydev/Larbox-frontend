@@ -4,7 +4,7 @@ import { menu } from '@/config/menu';
 import { getTranslator } from '@/utils/locale';
 import { getPermissions, getUser } from '@/utils/user';
 
-export default async function PanelLayout({ children }: { children: ReactNode }) {
+export default async function PanelLayout({ children }: { children: ReactNode }): Promise<ReactNode> {
     const __ = await getTranslator();
     const user = await getUser();
     const can = await getPermissions();

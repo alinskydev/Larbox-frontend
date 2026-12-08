@@ -1,13 +1,13 @@
 'use client';
 
-import { type KeyboardEvent, useState } from 'react';
+import { type KeyboardEvent, type ReactNode, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import Chip from '@/components/inputs/Chip';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import { toArray } from '@/utils/data';
 
-export default function TagsInput({ name, label }: InputProps) {
+export default function TagsInput({ name, label }: InputProps): ReactNode {
     const { __ } = useLocale();
     const input = useInput<string | string[]>(name);
     const [tags, setTags] = useState(toArray(input.value));

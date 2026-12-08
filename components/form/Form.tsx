@@ -28,7 +28,7 @@ export default function Form({
     submitLabel = 'Сохранить',
     isDisabled = false,
     children,
-}: Props) {
+}: Props): ReactNode {
     const { __ } = useLocale();
     const toast = useToast();
     const { errors, isPending, send } = useRequest();

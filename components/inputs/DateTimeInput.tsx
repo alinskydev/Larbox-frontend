@@ -1,10 +1,11 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type NativeInputProps } from '@/components/inputs/InputWrapper';
 
-export default function DateTimeInput({ name, label, defaultValue, ...attributes }: NativeInputProps) {
-    const input = useInput(name);
+export default function DateTimeInput({ name, label, defaultValue, ...attributes }: NativeInputProps): ReactNode {
+    const input = useInput<string>(name);
     const value = input.value?.replace(' ', 'T').slice(0, 16) ?? defaultValue;
 
     return (

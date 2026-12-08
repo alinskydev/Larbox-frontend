@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Button from '@/components/layout/Button';
 import type { Paginated } from '@/types/response';
 import { type Params, toQuery } from '@/utils/data';
@@ -8,7 +9,7 @@ interface Props {
     meta: Paginated<unknown>['meta'];
 }
 
-export default async function ResourcePagination({ params, meta }: Props) {
+export default async function ResourcePagination({ params, meta }: Props): Promise<ReactNode> {
     const __ = await getTranslator();
     const { current_page: page, last_page: lastPage, total } = meta;
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import Button from '@/components/layout/Button';
@@ -15,11 +15,14 @@ export interface UploadInputProps extends InputProps {
 }
 
 interface Props extends UploadInputProps {
-    isImage?: boolean;
     isMultiple?: boolean;
 }
 
-export default function UploadInput({ name, label, accept, isImage = false, isMultiple = false }: Props) {
+function UploadedFile({ file }: { file: Image | string | undefined }): ReactNode {
+    return typeof file === 'string' ? <FileValue value={file} /> : <ImageValue value={file} />;
+}
+
+export default function UploadInput({ name, label, accept, isMultiple = false }: Props): ReactNode {
     const { __ } = useLocale();
     const input = useInput<Image | string | (Image | string)[]>(name);
 
@@ -45,7 +48,7 @@ export default function UploadInput({ name, label, accept, isImage = false, isMu
 
             {oldKeys.map((key) => (
                 <div key={key} className="flex w-full items-center gap-3">
-                    {isImage ? <ImageValue value={files[key] as Image} /> : <FileValue value={files[key] as string} />}
+                    <UploadedFile file={files[key]} />
                     <Button type="button" onClick={() => remove(key)}>
                         {__('Убрать')}
                     </Button>

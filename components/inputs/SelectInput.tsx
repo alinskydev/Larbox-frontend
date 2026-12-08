@@ -1,6 +1,6 @@
 'use client';
 
-import type { SelectHTMLAttributes } from 'react';
+import type { ReactNode, SelectHTMLAttributes } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
@@ -18,7 +18,7 @@ export default function SelectInput({
     emptyText = 'Не выбрано',
     defaultValue = '',
     ...attributes
-}: Props) {
+}: Props): ReactNode {
     const { __ } = useLocale();
     const input = useInput<string | number>(name);
 

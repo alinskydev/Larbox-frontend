@@ -23,7 +23,7 @@ interface InputState<T> {
 
 const ScopeContext = createContext<Scope>({ record: {}, errors: {}, prefix: '' });
 
-export function useInput<T = string>(name: string): InputState<T> {
+export function useInput<T>(name: string): InputState<T> {
     const { record, errors, prefix } = use(ScopeContext);
     const fullName = `${prefix}${name}`;
 
@@ -35,7 +35,7 @@ export function useInput<T = string>(name: string): InputState<T> {
     };
 }
 
-export default function FormScope({ children, ...scope }: Props) {
+export default function FormScope({ children, ...scope }: Props): ReactNode {
     const parentScope = use(ScopeContext);
 
     return <ScopeContext value={{ ...parentScope, ...scope }}>{children}</ScopeContext>;

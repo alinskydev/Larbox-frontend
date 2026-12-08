@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import BadgeValue from '@/components/values/BadgeValue';
 import type { ValueProps } from '@/types/props';
 
-export default function ListValue({ value }: ValueProps<(string | number)[]>) {
+export default function ListValue({ value }: ValueProps<(string | number)[]>): ReactNode {
     if (!value?.length) return null;
 
     return (

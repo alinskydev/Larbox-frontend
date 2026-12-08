@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import PageTitle from '@/components/layout/PageTitle';
 
@@ -7,7 +8,7 @@ interface Props {
     error: Error & { digest?: string };
 }
 
-export default function ErrorPage({ error }: Props) {
+export default function ErrorPage({ error }: Props): ReactNode {
     const { __ } = useLocale();
 
     return (

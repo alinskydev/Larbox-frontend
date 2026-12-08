@@ -9,7 +9,7 @@ interface Props {
     children?: ReactNode;
 }
 
-export default async function PageHeader({ title, backUrl, children }: Props) {
+export default async function PageHeader({ title, backUrl, children }: Props): Promise<ReactNode> {
     const __ = await getTranslator();
 
     return (

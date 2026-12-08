@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type NativeInputProps } from '@/components/inputs/InputWrapper';
 
@@ -9,7 +10,7 @@ export default function CheckboxInput({
     defaultChecked = false,
     className = 'my-0.5 size-4',
     ...attributes
-}: NativeInputProps) {
+}: NativeInputProps): ReactNode {
     const input = useInput<boolean | number>(name);
 
     return (

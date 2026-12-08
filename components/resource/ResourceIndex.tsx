@@ -28,7 +28,7 @@ export default async function ResourceIndex<T extends Model>({
     filters,
     columns,
     actions = (record) => <ResourceRowActions url={url} record={record} />,
-}: Props<T>) {
+}: Props<T>): Promise<ReactNode> {
     const __ = await getTranslator();
     const can = await getPermissions();
 
