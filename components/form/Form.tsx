@@ -4,7 +4,9 @@ import { useRouter } from 'next/navigation';
 import type { ReactNode, SubmitEvent } from 'react';
 import FormScope from '@/components/form/FormScope';
 import HiddenInput from '@/components/inputs/HiddenInput';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import { useToast } from '@/components/providers/ToastProvider';
+import { maxFilesSizeMb } from '@/config/app';
 import type { ApiResponse } from '@/types/response';
 import { useRequest } from '@/utils/useRequest';
 
@@ -23,6 +25,7 @@ export default function Form({
     successText = 'Изменения сохранены',
     children,
 }: Props): ReactNode {
+    const { __ } = useLocale();
     const toast = useToast();
     const { errors, send } = useRequest();
     const router = useRouter();
@@ -39,6 +42,14 @@ export default function Form({
 
         for (const input of event.currentTarget.querySelectorAll<HTMLInputElement>('[data-skip-empty]')) {
             if (input.value === '') data.delete(input.name);
+        }
+
+        const files = Array.from(data.values()).filter((value) => value instanceof File);
+        const filesSize = files.reduce((size, file) => size + file.size, 0);
+
+        if (filesSize > maxFilesSizeMb * 1024 * 1024) {
+            toast(`${__('Максимальный общий размер файлов')}: ${maxFilesSizeMb} ${__('МБ')}`, 'error');
+            return;
         }
 
         send(() => action(data), succeed);

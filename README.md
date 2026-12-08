@@ -101,7 +101,7 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 
 A range in `ResourceFilters` is two inputs: `<DateInput name="filter.created_at.0" label="..." />` and `<DateInput name="filter.created_at.1" label="..." />`.
 
-All files of one form must fit into `bodySizeLimit` of `next.config.ts`.
+All files of one form must fit into `maxFilesSizeMb` of `config/app.ts`, a bigger form is not sent.
 
 ## Values
 
@@ -156,4 +156,4 @@ Most requests are sent by the Next.js server, so the browser does not show them.
 
 ## Errors
 
-The backend validates everything. An error is shown under the field with the same name, all others in a toast.
+The backend validates everything. An error is shown under the field with the same name, all others in a toast. `RecordInput` shows an error of the search in its list. If `common/system` is not loaded, there are no field labels and enums, so a red line is shown above the page.

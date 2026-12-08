@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { get } from '@/utils/api';
+import { request } from '@/utils/api';
 
 export type Enums = Record<string, Record<string, Record<string, string>>>;
 
@@ -8,6 +8,7 @@ interface System {
     translations: {
         fields: Record<string, string>;
     };
+    isFailed?: boolean;
 }
 
 const emptySystem: System = { enums: {}, translations: { fields: {} } };
@@ -18,5 +19,9 @@ export async function getSystem(): Promise<System> {
 
     if (isGuest) return emptySystem;
 
-    return get<System>('common/system').catch(() => emptySystem);
+    const { ok, status, data } = await request<System>('GET', 'common/system');
+
+    if (ok) return data;
+
+    return { ...emptySystem, isFailed: status !== 401 };
 }

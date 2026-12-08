@@ -6,11 +6,13 @@ import { useLocale } from '@/components/providers/LocaleProvider';
 
 export default function ErrorPage({ error }: { error: Error & { digest?: string } }): ReactNode {
     const { __ } = useLocale();
+    const digest = error.digest ?? '';
+    const isHash = /^\d+$/.test(digest);
 
     return (
         <main className="grid min-h-screen place-content-center gap-3 p-8 text-center">
             <PageHeader title={__('Не удалось загрузить страницу')} />
-            <p className="text-gray-600">{__(error.digest ?? '')}</p>
+            {!isHash && <p className="text-gray-600">{__(digest)}</p>}
             <a href="" className="font-medium text-teal-700 hover:underline">
                 {__('Попробовать снова')}
             </a>

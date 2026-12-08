@@ -4,11 +4,12 @@ import { apiUrl } from '@/config/app';
 import type { HttpMethod } from '@/types/request';
 import type { ApiResponse } from '@/types/response';
 import { recordRequest } from '@/utils/debug';
-import { getLocale } from '@/utils/locale';
+import { getLocale, getTranslator } from '@/utils/locale';
 import { type Params, toApiQuery } from '@/utils/query';
 import { parseResponse } from '@/utils/response';
 
 export async function request<T>(method: HttpMethod, url: string, body?: FormData): Promise<ApiResponse<T>> {
+    const __ = await getTranslator();
     const cookieStore = await cookies();
     const headers = {
         'Accept': 'application/json',
@@ -17,13 +18,15 @@ export async function request<T>(method: HttpMethod, url: string, body?: FormDat
     };
 
     const startedAt = Date.now();
-    const response = await fetch(`${apiUrl}/${url}`, { method, headers, body });
+    const response = await fetch(`${apiUrl}/${url}`, { method, headers, body }).catch(() => null);
+
+    if (!response) return { ok: false, status: 0, data: { message: 'Нет связи с сервером' } };
 
     if (process.env.NODE_ENV === 'development') {
         await recordRequest(method, url, response, Date.now() - startedAt, body);
     }
 
-    return parseResponse(response);
+    return parseResponse(response, __);
 }
 
 export async function get<T>(url: string, params: Params = {}): Promise<T> {

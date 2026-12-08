@@ -40,13 +40,15 @@ export async function searchRecords(
     params: Params,
     search: string = '',
     page: number = 1,
-): Promise<Option[]> {
+): Promise<ApiResponse<Option[]>> {
     const query = toApiQuery({ ...params, [`filter.${field}`]: search, page: String(page) });
-    const { ok, data } = await request<Paginated<{ id: number }>>('GET', `${url}?${query}`);
+    const response = await request<Paginated<{ id: number }>>('GET', `${url}?${query}`);
 
-    if (!ok) return [];
+    if (!response.ok) return response;
 
-    return data.data.map((record) => ({ id: record.id, name: dataGetText(record, field) }));
+    const options = response.data.data.map((record) => ({ id: record.id, name: dataGetText(record, field) }));
+
+    return { ...response, data: options };
 }
 
 export async function saveToken(token: string): Promise<void> {

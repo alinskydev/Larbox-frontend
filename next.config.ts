@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { maxFilesSizeMb } from './config/app';
 
 const nextConfig: NextConfig = {
     agentRules: false,
@@ -6,7 +7,7 @@ const nextConfig: NextConfig = {
     experimental: {
         agentUpgrade: false,
         serverActions: {
-            bodySizeLimit: '3mb',
+            bodySizeLimit: `${maxFilesSizeMb + 1}mb`,
         },
     },
 };

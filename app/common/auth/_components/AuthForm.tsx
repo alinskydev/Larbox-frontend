@@ -16,7 +16,7 @@ interface Props {
 }
 
 export default function AuthForm({ url, redirectUrl, successText = '', children }: Props): ReactNode {
-    const { locale } = useLocale();
+    const { locale, __ } = useLocale();
 
     async function send(body: FormData): Promise<ApiResponse> {
         const response = await fetch(`${apiUrl}/${url}`, {
@@ -28,7 +28,7 @@ export default function AuthForm({ url, redirectUrl, successText = '', children 
             body,
         });
 
-        const result = await parseResponse<{ token?: string }>(response);
+        const result = await parseResponse<{ token?: string }>(response, __);
 
         if (result.ok && result.data.token) await saveToken(result.data.token);
 

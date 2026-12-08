@@ -38,6 +38,7 @@ export default function Combobox({
     const [isOpen, setIsOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [hasMore, setHasMore] = useState(false);
+    const [error, setError] = useState('');
     const [search, setSearch] = useState('');
     const [page, setPage] = useState(1);
     const [options, setOptions] = useState<Option[]>([]);
@@ -51,18 +52,26 @@ export default function Combobox({
         const request = ++lastRequest.current;
 
         setIsLoading(true);
+        setError('');
         setSearch(search);
         setPage(page);
 
         if (search) await new Promise((resolve) => setTimeout(resolve, delay));
         if (request !== lastRequest.current) return;
 
-        const found = await load(search, page).catch(() => []);
+        const found = await load(search, page).catch((error: Error) => error);
         if (request !== lastRequest.current) return;
+
+        setIsLoading(false);
+
+        if (found instanceof Error) {
+            setError(found.message);
+            setHasMore(false);
+            return;
+        }
 
         setOptions((options) => [...options, ...found]);
         setHasMore(found.length > 0);
-        setIsLoading(false);
     }
 
     function open(search: string): void {
@@ -194,7 +203,8 @@ export default function Combobox({
                         ))}
 
                         {isLoading && <li className="px-3 py-2 text-gray-600">{__('Загрузка…')}</li>}
-                        {!isLoading && options.length === 0 && (
+                        {error && <li className="px-3 py-2 text-red-700">{__(error)}</li>}
+                        {!isLoading && !error && options.length === 0 && (
                             <li className="px-3 py-2 text-gray-600">{__('Ничего не найдено')}</li>
                         )}
                     </ul>
