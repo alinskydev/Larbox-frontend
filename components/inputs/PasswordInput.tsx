@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { NativeInputProps } from '@/components/inputs/InputWrapper';
+import type { NativeInputProps } from '@/components/inputs/particles/InputWrapper';
 import TextInput from '@/components/inputs/TextInput';
 
 export default function PasswordInput(props: NativeInputProps): ReactNode {

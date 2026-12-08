@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import InputWrapper, { type NativeInputProps } from '@/components/inputs/InputWrapper';
+import InputWrapper, { type NativeInputProps } from '@/components/inputs/particles/InputWrapper';
 
 export default function CheckboxInput({
     name,

@@ -2,7 +2,7 @@
 
 import type { ReactNode, TextareaHTMLAttributes } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
+import InputWrapper, { type InputProps } from '@/components/inputs/particles/InputWrapper';
 
 type Props = InputProps & TextareaHTMLAttributes<HTMLTextAreaElement>;
 

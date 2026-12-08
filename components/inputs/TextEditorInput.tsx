@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
+import InputWrapper, { type InputProps } from '@/components/inputs/particles/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
 
 const blocks: Record<string, string> = {

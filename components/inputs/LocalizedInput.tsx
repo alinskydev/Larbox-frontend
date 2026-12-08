@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import type { InputProps } from '@/components/inputs/InputWrapper';
+import type { InputProps } from '@/components/inputs/particles/InputWrapper';
 import TextareaInput from '@/components/inputs/TextareaInput';
 import TextEditorInput from '@/components/inputs/TextEditorInput';
 import TextInput from '@/components/inputs/TextInput';

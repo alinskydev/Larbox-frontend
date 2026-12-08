@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import Combobox, { type ComboboxProps } from '@/components/inputs/Combobox';
+import Combobox, { type ComboboxProps } from '@/components/inputs/particles/Combobox';
 import type { Option } from '@/types/option';
 import { searchRecords } from '@/utils/actions';
 import { dataGetText, toArray } from '@/utils/data';

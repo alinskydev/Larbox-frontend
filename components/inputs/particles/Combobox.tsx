@@ -2,8 +2,8 @@
 
 import { type KeyboardEvent, type ReactNode, type UIEvent, useRef, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import Chip from '@/components/inputs/Chip';
-import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
+import Chip from '@/components/inputs/particles/Chip';
+import InputWrapper, { type InputProps } from '@/components/inputs/particles/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import type { Option } from '@/types/option';
 

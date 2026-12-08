@@ -2,7 +2,7 @@
 
 import { type ChangeEvent, type ReactNode, useEffect, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
-import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
+import InputWrapper, { type InputProps } from '@/components/inputs/particles/InputWrapper';
 import Button from '@/components/layout/Button';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import FileValue from '@/components/values/FileValue';

@@ -52,7 +52,7 @@ Rows of `RowsInput` that are records of the API need `<HiddenInput name="id" />`
 
 `data-skip-empty` on an input: an empty value is not sent at all. `PasswordInput` has it, so an empty password keeps the old one.
 
-An input of your own is any markup inside `InputWrapper`, its name and value come from `useInput(name)`.
+An input of your own is any markup inside `InputWrapper`, its name and value come from `useInput(name)`. `InputWrapper` and other parts that are not inputs themselves are in `components/inputs/particles/`.
 
 | Type | Components |
 | --- | --- |
@@ -63,6 +63,8 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 | Records of the API | `RecordInput` (`isMultiple` only with `common/record/*`) |
 | Files | `FileInput`, `FilesInput`, `ImageInput`, `ImagesInput` |
 | Arrays | `TagsInput` for strings, `RowsInput` for objects |
+
+`DateInput` and `DateTimeInput` show `DD.MM.YYYY` and `DD.MM.YYYY HH:mm`, but take and send `YYYY-MM-DD` and `YYYY-MM-DD HH:mm`.
 
 A range in `filters` is two inputs: `<DateInput name="created_at.0" label="..." />` and `<DateInput name="created_at.1" label="..." />`.
 
@@ -89,7 +91,7 @@ columns={{
 | --- | --- |
 | Text | `TextValue`, `LongTextValue`, `LocalizedValue`, `HtmlValue` |
 | Number, date | `NumberValue`, `MoneyValue`, `DateValue`, `DateTimeValue` |
-| Status | `BadgeValue`, `BooleanValue` |
+| Status | `BooleanValue`, `particles/BadgeValue` (a colored label, `color`) |
 | Link | `LinkValue`, `EmailValue`, `FileValue`, `FilesValue` |
 | Image | `ImageValue`, `ImagesValue` |
 | Array, object | `ListValue`, `RowsValue` (a table, `columns` as in `ResourceIndex`), `FieldsValue` (`fields` of a record with labels), `JsonValue` |

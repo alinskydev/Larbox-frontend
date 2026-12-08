@@ -3,7 +3,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import Button from '@/components/layout/Button';
 import PageTitle from '@/components/layout/PageTitle';
-import BadgeValue, { type BadgeColor } from '@/components/values/BadgeValue';
+import BadgeValue, { type BadgeColor } from '@/components/values/particles/BadgeValue';
 import type { DebugEntry } from '@/utils/debug';
 
 interface Props {

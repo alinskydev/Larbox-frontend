@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import BadgeValue from '@/components/values/BadgeValue';
+import BadgeValue from '@/components/values/particles/BadgeValue';
 import type { ValueProps } from '@/types/props';
 
 export default function ListValue({ value }: ValueProps<(string | number)[]>): ReactNode {
