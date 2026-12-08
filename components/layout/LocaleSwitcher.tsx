@@ -1,0 +1,26 @@
+'use client';
+
+import { useLocale } from '@/components/layout/LocaleProvider';
+import { languages } from '@/config/app';
+import { setLocale } from '@/utils/actions';
+
+export default function LocaleSwitcher() {
+    const { locale, __ } = useLocale();
+
+    return (
+        <div role="group" aria-label={__('Язык')} className="flex gap-1">
+            {Object.entries(languages).map(([code, name]) => (
+                <button
+                    key={code}
+                    type="button"
+                    title={name}
+                    aria-pressed={code === locale}
+                    className="rounded-md px-2 py-1 text-xs font-medium uppercase hover:bg-teal-900 aria-pressed:bg-teal-800"
+                    onClick={() => setLocale(code)}
+                >
+                    {code}
+                </button>
+            ))}
+        </div>
+    );
+}

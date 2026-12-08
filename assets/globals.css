@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+@layer base {
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-teal-600;
+    }
+
+    button:enabled {
+        @apply cursor-pointer;
+    }
+
+    input:not([type='checkbox'], [type='radio']),
+    select,
+    textarea {
+        @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-xs placeholder:text-gray-500;
+        @apply focus-visible:-outline-offset-1;
+        @apply disabled:bg-gray-100 disabled:text-gray-600 disabled:placeholder:text-transparent;
+    }
+}

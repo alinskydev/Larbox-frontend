@@ -1,0 +1,9 @@
+import CheckboxInput from '@/components/inputs/CheckboxInput';
+import type { NativeInputProps } from '@/components/inputs/InputWrapper';
+
+const trackClass = 'h-5 w-9 appearance-none rounded-full bg-gray-300 p-0.5 checked:bg-teal-700 disabled:opacity-60';
+const thumbClass = 'before:block before:size-4 before:rounded-full before:bg-white checked:before:translate-x-4';
+
+export default function SwitchInput(props: NativeInputProps) {
+    return <CheckboxInput className={`${trackClass} ${thumbClass}`} {...props} />;
+}

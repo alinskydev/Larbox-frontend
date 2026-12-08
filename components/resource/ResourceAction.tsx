@@ -1,0 +1,37 @@
+'use client';
+
+import type { ReactNode } from 'react';
+import Button, { type ButtonColor } from '@/components/layout/Button';
+import { useLocale } from '@/components/layout/LocaleProvider';
+import { useToast } from '@/components/layout/ToastProvider';
+import { sendRequest } from '@/utils/actions';
+import { useRequest } from '@/utils/useRequest';
+
+interface Props {
+    method: string;
+    url: string;
+    color?: ButtonColor;
+    confirmText?: string;
+    children: ReactNode;
+}
+
+export default function ResourceAction({ method, url, color, confirmText, children }: Props) {
+    const { __ } = useLocale();
+    const toast = useToast();
+    const { isPending, send } = useRequest();
+
+    function process(): void {
+        if (confirmText && !confirm(__(confirmText))) return;
+
+        send(
+            () => sendRequest(method, url),
+            () => toast('Изменения сохранены'),
+        );
+    }
+
+    return (
+        <Button type="button" color={color} disabled={isPending} onClick={process}>
+            {children}
+        </Button>
+    );
+}
