@@ -1,20 +1,15 @@
 import type { ReactNode } from 'react';
 import type { ValueProps } from '@/types/props';
-import { getLocale } from '@/utils/locale';
+import { reverseDate } from '@/utils/date';
 
 interface Props extends ValueProps<string> {
     hasTime?: boolean;
 }
 
-export default async function DateValue({ value, hasTime = false }: Props): Promise<ReactNode> {
+export default function DateValue({ value, hasTime = false }: Props): ReactNode {
     if (!value) return null;
 
-    const locale = await getLocale();
-    const [date, time = '00:00'] = value.split(' ');
-    const text = new Date(`${date}T${time}`).toLocaleString(locale, {
-        dateStyle: 'short',
-        timeStyle: hasTime ? 'short' : undefined,
-    });
+    const text = value.slice(0, hasTime ? 16 : 10);
 
-    return <span className="text-nowrap">{text}</span>;
+    return <span className="text-nowrap">{reverseDate(text, '-', '.')}</span>;
 }

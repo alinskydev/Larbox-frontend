@@ -4,6 +4,7 @@ import { type ChangeEvent, type ReactNode, useRef, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import InputWrapper, { type NativeInputProps } from '@/components/inputs/particles/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
+import { reverseDate } from '@/utils/date';
 
 type Props = NativeInputProps & { hasTime?: boolean };
 
@@ -81,12 +82,6 @@ export default function DateInput({
             </div>
         </InputWrapper>
     );
-}
-
-function reverseDate(text: string, from: string, to: string): string {
-    const [date = '', ...time] = text.split(' ');
-
-    return [date.split(from).reverse().join(to), ...time].join(' ');
 }
 
 function applyFormat(text: string, format: string): string {

@@ -22,6 +22,7 @@ const errorClass = '*:border-red-700 [&>div>input]:border-red-700';
 export default function InputWrapper({ name, label, hint, isWide = false, children }: Props): ReactNode {
     const { __ } = useLocale();
     const input = useInput<unknown>(name);
+    const language = input.locale && ` (${input.locale.toUpperCase()})`;
 
     return (
         <div
@@ -29,6 +30,7 @@ export default function InputWrapper({ name, label, hint, isWide = false, childr
         >
             <label id={`${input.name}_label`} htmlFor={input.name} className="font-medium">
                 {__(label ?? input.label)}
+                {language}
             </label>
             {children}
             {hint && <span className="w-full text-gray-600">{__(hint)}</span>}

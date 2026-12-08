@@ -46,7 +46,15 @@ Production: `npm run build`, then `npm run start`.
 
 `RecordInput` takes `urlField`, the field of `url` to search by and to show, and `relation` with `relationField`, the loaded relation and its field with the text of the current value. The list is loaded by pages while it is scrolled.
 
-`TextEditorInput` edits HTML, `LocalizedInput` does the same with `isHtml`. Images are inserted by URL, the API has no upload for them.
+`LocalizedInput` repeats the inputs inside it for every language, `name` becomes `name.ru`, `name.en`, `name.uz`:
+
+```tsx
+<LocalizedInput>
+    <TextInput name="name" required />
+</LocalizedInput>
+```
+
+`TextEditorInput` edits HTML. Images are inserted by URL, the API has no upload for them.
 
 Rows of `RowsInput` that are records of the API need `<HiddenInput name="id" />` among the inputs.
 
@@ -56,15 +64,16 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 
 | Type | Components |
 | --- | --- |
-| Text | `TextInput`, `TextareaInput`, `TextEditorInput`, `LocalizedInput`, `EmailInput`, `PhoneInput`, `PasswordInput`, `HiddenInput` |
+| Text | `TextInput`, `TextareaInput`, `TextEditorInput`, `EmailInput`, `PhoneInput`, `PasswordInput`, `HiddenInput` |
 | Number, date | `NumberInput`, `DateInput`, `DateTimeInput`, `TimeInput` |
 | Yes / no, not for filters | `CheckboxInput`, `SwitchInput` |
 | Choice from `options` | `SelectInput`, `SearchSelectInput` (with search and `isMultiple`) |
 | Records of the API | `RecordInput` (`isMultiple` only with `common/record/*`) |
 | Files | `FileInput`, `FilesInput`, `ImageInput`, `ImagesInput` |
 | Arrays | `TagsInput` for strings, `RowsInput` for objects |
+| `localizedRules()` | `LocalizedInput` around any input |
 
-`DateInput` and `DateTimeInput` show `DD.MM.YYYY` and `DD.MM.YYYY HH:mm`, but take and send `YYYY-MM-DD` and `YYYY-MM-DD HH:mm`.
+`DateInput` and `DateTimeInput` show `DD.MM.YYYY` and `DD.MM.YYYY HH:mm`, the same as `DateValue` and `DateTimeValue`, but take and send `YYYY-MM-DD` and `YYYY-MM-DD HH:mm`.
 
 A range in `filters` is two inputs: `<DateInput name="created_at.0" label="..." />` and `<DateInput name="created_at.1" label="..." />`.
 

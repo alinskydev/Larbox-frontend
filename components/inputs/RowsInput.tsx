@@ -33,7 +33,7 @@ export default function RowsInput({ name, children }: Props): ReactNode {
             {rows.map(({ key, record }, index) => (
                 <div key={key} className="flex flex-wrap items-end gap-2">
                     <div className="grid min-w-48 flex-1 gap-4 sm:grid-cols-2">
-                        <FormScope record={record} prefix={`${input.name}.${index}.`}>
+                        <FormScope record={record} prefix={`${input.name}.${index}.`} locale="">
                             {children}
                         </FormScope>
                     </div>

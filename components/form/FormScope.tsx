@@ -8,11 +8,13 @@ interface Scope {
     record: object;
     errors: ApiError['errors'];
     prefix: string;
+    locale: string;
 }
 
 interface InputState<T> {
     name: string;
     label: string;
+    locale: string;
     value: T | null | undefined;
     error: string | undefined;
 }
@@ -21,16 +23,18 @@ interface Props extends Partial<Scope> {
     children: ReactNode;
 }
 
-const ScopeContext = createContext<Scope>({ record: {}, errors: {}, prefix: '' });
+const ScopeContext = createContext<Scope>({ record: {}, errors: {}, prefix: '', locale: '' });
 
 export function useInput<T>(name: string): InputState<T> {
-    const { record, errors, prefix } = use(ScopeContext);
-    const fullName = `${prefix}${name}`;
+    const { record, errors, prefix, locale } = use(ScopeContext);
+    const path = locale ? `${name}.${locale}` : name;
+    const fullName = `${prefix}${path}`;
 
     return {
         name: fullName,
-        label: fullName.replace(/^filter\./, '').replace(/\.\d+/g, '.*'),
-        value: dataGet(record, name) as T | null | undefined,
+        label: `${prefix}${name}`.replace(/^filter\./, '').replace(/\.\d+/g, '.*'),
+        locale,
+        value: dataGet(record, path) as T | null | undefined,
         error: errors?.[fullName]?.[0],
     };
 }
