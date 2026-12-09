@@ -32,4 +32,22 @@ describe('ResourceDeleteButton', () => {
 
         expect(screen.queryByTitle('Удалить')).not.toBeInTheDocument();
     });
+    it('is shown only to the superadmin when it is superadmin-only', () => {
+        const { unmount } = render(
+            <UserProvider user={createUser(['admin.user.user.delete'])}>
+                <ResourceDeleteButton url="admin/user/user" record={{ id: 1 }} isSuperadminOnly />
+            </UserProvider>,
+        );
+
+        expect(screen.queryByTitle('Удалить')).not.toBeInTheDocument();
+
+        unmount();
+        render(
+            <UserProvider user={createUser([], 1)}>
+                <ResourceDeleteButton url="admin/user/user" record={{ id: 1 }} isSuperadminOnly />
+            </UserProvider>,
+        );
+
+        expect(screen.getByTitle('Удалить')).toBeInTheDocument();
+    });
 });

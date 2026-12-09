@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import SuperadminOnly from '@/components/access/SuperadminOnly';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
+import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
+import ResourceUpdateButton from '@/components/resource/buttons/ResourceUpdateButton';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
@@ -49,31 +50,10 @@ export default async function LanguageIndexPage({ searchParams }: PageProps): Pr
                     'created_at': (language) => <DateTimeValue value={language.created_at} />,
                 }}
                 actions={(language) => (
-                    <SuperadminOnly>
-                        <Button href={`/${url}/${language.id}/show`} color="link" title={__('Открыть')}>
-                            <svg
-                                viewBox="0 0 16 16"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.25"
-                                className="size-5"
-                            >
-                                <path d="M1 8q7-9 14 0q-7 9-14 0z" />
-                                <circle cx="8" cy="8" r="2" />
-                            </svg>
-                        </Button>
-                        <Button href={`/${url}/${language.id}/update`} color="link" title={__('Изменить')}>
-                            <svg
-                                viewBox="0 0 16 16"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.25"
-                                className="size-5"
-                            >
-                                <path d="M2 14l1-4L11 2l3 3L6 13zM9 4l3 3" />
-                            </svg>
-                        </Button>
-                    </SuperadminOnly>
+                    <>
+                        <ResourceShowButton url={url} record={language} isSuperadminOnly />
+                        <ResourceUpdateButton url={url} record={language} isSuperadminOnly />
+                    </>
                 )}
             />
 

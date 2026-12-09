@@ -77,10 +77,10 @@ A page requests its data with `get()` and builds itself from independent parts. 
 | `Form` | Sends its inputs with `action` and opens `redirectUrl`. `record` fills the inputs, give `key={record.updated_at}` with it: a changed record will fill them again |
 | `FormSection` | A card with a title for inputs or for `ResourceField`, `className` adds classes to its grid |
 | `SubmitButton` | Sends the form it is in, blocked while the request is being sent |
-| `ResourceAction` | A button that sends a request without a form, give `title` if it has only an icon |
+| `ResourceAction` | A button that sends a request without a form, `data` adds fields to it, give `title` if it has only an icon |
 | `ResourceDownloadButton` | A button that downloads a file of the API (`params` such as `format: 'excel'`), a queued export shows the message of the backend |
 
-`ResourceDeletedFilter` and the buttons of a row check the permission themselves. Wrap everything else in `Can`, `ResourceAction` too. `Can` around a whole page needs `redirectUrl`.
+`ResourceDeletedFilter` and the buttons of a row check the permission themselves, with `isSuperadminOnly` they are shown only to the superadmin. Wrap everything else in `Can`, `ResourceAction` too. `Can` around a whole page needs `redirectUrl`.
 
 ## Inputs
 

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import RemoveProductButton from '@/app/(panel)/company/trade/purchase/_components/RemoveProductButton';
 import Can from '@/components/access/Can';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
@@ -112,10 +111,24 @@ export default async function PurchaseShowPage({ params, searchParams }: PagePro
                         <ResourceShowButton url={productUrl} record={product} />
                         {isPending && (
                             <Can permission={`${url}/remove-products`}>
-                                <RemoveProductButton
+                                <ResourceAction
+                                    method="PATCH"
                                     url={`${url}/${id}/remove-products`}
-                                    productId={product.product_id}
-                                />
+                                    data={{ 'product_ids.0': String(product.product_id) }}
+                                    color="danger"
+                                    title="Убрать"
+                                    confirmText="Убрать товар из оприходования?"
+                                >
+                                    <svg
+                                        viewBox="0 0 16 16"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="1.25"
+                                        className="size-5"
+                                    >
+                                        <path d="M2 4h12M6 4V2h4v2M3.5 4l.5 10h8l.5-10M6.5 7v4M9.5 7v4" />
+                                    </svg>
+                                </ResourceAction>
                             </Can>
                         )}
                     </>

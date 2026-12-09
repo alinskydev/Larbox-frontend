@@ -4,7 +4,9 @@ import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import EnumSelectInput from '@/components/inputs/EnumSelectInput';
 import TextInput from '@/components/inputs/TextInput';
-import ResourceAction from '@/components/resource/buttons/ResourceAction';
+import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
+import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
+import ResourceUpdateButton from '@/components/resource/buttons/ResourceUpdateButton';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
@@ -59,48 +61,11 @@ export default async function RoleIndexPage({ searchParams }: PageProps): Promis
                     'created_at': (role) => <DateTimeValue value={role.created_at} />,
                 }}
                 actions={(role) => (
-                    <SuperadminOnly>
-                        <Button href={`/${url}/${role.id}/show`} color="link" title={__('Открыть')}>
-                            <svg
-                                viewBox="0 0 16 16"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.25"
-                                className="size-5"
-                            >
-                                <path d="M1 8q7-9 14 0q-7 9-14 0z" />
-                                <circle cx="8" cy="8" r="2" />
-                            </svg>
-                        </Button>
-                        <Button href={`/${url}/${role.id}/update`} color="link" title={__('Изменить')}>
-                            <svg
-                                viewBox="0 0 16 16"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.25"
-                                className="size-5"
-                            >
-                                <path d="M2 14l1-4L11 2l3 3L6 13zM9 4l3 3" />
-                            </svg>
-                        </Button>
-                        <ResourceAction
-                            method="DELETE"
-                            url={`${url}/${role.id}`}
-                            color="danger"
-                            title="Удалить"
-                            confirmText="Удалить запись?"
-                        >
-                            <svg
-                                viewBox="0 0 16 16"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.25"
-                                className="size-5"
-                            >
-                                <path d="M2 4h12M6 4V2h4v2M3.5 4l.5 10h8l.5-10M6.5 7v4M9.5 7v4" />
-                            </svg>
-                        </ResourceAction>
-                    </SuperadminOnly>
+                    <>
+                        <ResourceShowButton url={url} record={role} isSuperadminOnly />
+                        <ResourceUpdateButton url={url} record={role} isSuperadminOnly />
+                        <ResourceDeleteButton url={url} record={role} isSuperadminOnly />
+                    </>
                 )}
             />
 

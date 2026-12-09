@@ -32,4 +32,20 @@ describe('ResourceUpdateButton', () => {
 
         expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
     });
+    it('is shown only to the superadmin when it is superadmin-only', async () => {
+        const button = await ResourceUpdateButton({
+            url: 'admin/user/user',
+            record: { id: 1 },
+            isSuperadminOnly: true,
+        });
+
+        const { unmount } = render(<UserProvider user={createUser(['admin.user.user.update'])}>{button}</UserProvider>);
+
+        expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
+
+        unmount();
+        render(<UserProvider user={createUser([], 1)}>{button}</UserProvider>);
+
+        expect(screen.getByTitle('Изменить')).toHaveAttribute('href', '/admin/user/user/1/update');
+    });
 });

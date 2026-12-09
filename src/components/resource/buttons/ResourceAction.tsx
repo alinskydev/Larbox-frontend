@@ -15,10 +15,19 @@ interface Props {
     color?: ButtonColor;
     title?: string;
     confirmText?: string;
+    data?: Record<string, string>;
     children: ReactNode;
 }
 
-export default function ResourceAction({ method, url, color, title, confirmText, children }: Props): ReactNode {
+export default function ResourceAction({
+    method,
+    url,
+    color,
+    title,
+    confirmText,
+    data = {},
+    children,
+}: Props): ReactNode {
     const { __ } = useLocale();
     const toast = useToast();
     const { isPending, send } = useRequest();
@@ -32,7 +41,11 @@ export default function ResourceAction({ method, url, color, title, confirmText,
     function process(): void {
         if (confirmText && !confirm(__(confirmText))) return;
 
-        send((submissionId) => sendRequest(method, url, new FormData(), submissionId), succeed);
+        const body = new FormData();
+
+        for (const [name, value] of Object.entries(data)) body.append(name, value);
+
+        send((submissionId) => sendRequest(method, url, body, submissionId), succeed);
     }
 
     return (

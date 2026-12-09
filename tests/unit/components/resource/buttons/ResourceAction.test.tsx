@@ -45,4 +45,22 @@ describe('ResourceAction', () => {
         );
         expect(useRouter().replace).toHaveBeenCalledWith(window.location.href, { scroll: false });
     });
+
+    it('sends the given data', async () => {
+        vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
+
+        render(
+            <ResourceAction
+                method="PATCH"
+                url="company/trade/purchase/1/remove-products"
+                data={{ 'product_ids.0': '5' }}
+            >
+                Remove
+            </ResourceAction>,
+        );
+
+        await userEvent.click(screen.getByRole('button', { name: 'Remove' }));
+
+        expect([...vi.mocked(sendRequest).mock.calls[0]![2]]).toEqual([['product_ids.0', '5']]);
+    });
 });
