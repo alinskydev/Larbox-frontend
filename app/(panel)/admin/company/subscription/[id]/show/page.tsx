@@ -13,9 +13,10 @@ import { get } from '@/utils/api';
 import { getTranslator } from '@/utils/locale';
 
 export default async function SubscriptionShowPage({ params }: PageProps): Promise<ReactNode> {
+    const __ = await getTranslator();
+
     const url = 'admin/company/subscription';
     const { id } = await params;
-    const __ = await getTranslator();
     const subscription = await get<Subscription>(`${url}/${id}`);
 
     return (

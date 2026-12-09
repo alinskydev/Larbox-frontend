@@ -19,8 +19,9 @@ import { get } from '@/utils/api';
 import { getTranslator } from '@/utils/locale';
 
 export default async function SubscriptionIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
-    const url = 'admin/company/subscription';
     const __ = await getTranslator();
+
+    const url = 'admin/company/subscription';
     const params = await searchParams;
     const subscriptions = await get<Paginated<Subscription>>(url, params);
 

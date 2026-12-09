@@ -8,8 +8,9 @@ import { sendRequest } from '@/utils/actions';
 import { getTranslator } from '@/utils/locale';
 
 export default async function SubscriptionCreatePage(): Promise<ReactNode> {
-    const url = 'admin/company/subscription';
     const __ = await getTranslator();
+
+    const url = 'admin/company/subscription';
 
     return (
         <Can permission={`${url}/create`} redirectUrl="/common/forbidden">

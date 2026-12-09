@@ -14,12 +14,14 @@ import { get } from '@/utils/api';
 import { getTranslator } from '@/utils/locale';
 
 export default async function CompanyShowPage({ params }: PageProps): Promise<ReactNode> {
+    const __ = await getTranslator();
+
     const url = 'company/company/company';
     const { id } = await params;
-    const __ = await getTranslator();
     const company = await get<Company>(`${url}/${id}`, {
         'with[]': ['parent', 'subscription', 'credential', 'director.profile'],
     });
+
     const { director } = company;
 
     return (

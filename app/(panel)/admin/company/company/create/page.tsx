@@ -8,8 +8,9 @@ import { sendRequest } from '@/utils/actions';
 import { getTranslator } from '@/utils/locale';
 
 export default async function CompanyCreatePage(): Promise<ReactNode> {
-    const url = 'admin/company/company';
     const __ = await getTranslator();
+
+    const url = 'admin/company/company';
 
     return (
         <Can permission={`${url}/create`} redirectUrl="/common/forbidden">
