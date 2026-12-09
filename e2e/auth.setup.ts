@@ -23,6 +23,7 @@ for (const [role, [username = '', password = '']] of Object.entries(users)) {
             await expect(page).not.toHaveURL(/\/common\/auth\/login/);
         }
 
+        await page.waitForLoadState('networkidle');
         await page.context().storageState({ path: statePath });
     });
 }

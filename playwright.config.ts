@@ -6,7 +6,8 @@ const baseURL = 'http://localhost:3000';
 
 const config: PlaywrightTestConfig = defineConfig({
     testDir: 'e2e',
-    workers: 1,
+    fullyParallel: true,
+    maxFailures: 1,
     reporter: [['list'], ['html', { open: 'never' }]],
     use: {
         baseURL,
