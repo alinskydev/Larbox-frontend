@@ -63,6 +63,20 @@ describe('useRequest', () => {
         expect(onSuccess).not.toHaveBeenCalled();
     });
 
+    it('shows the message of the error with the empty field errors', async () => {
+        const { result } = renderHook(() => useRequest(), { wrapper: ToastProvider });
+
+        act(() =>
+            result.current.send(
+                async () => ({ ok: false, status: 422, data: { message: 'Invalid', errors: {} } }),
+                vi.fn(),
+            ),
+        );
+
+        expect(await screen.findByText('Invalid')).toBeInTheDocument();
+        expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+    });
+
     it('keeps the field errors, toasts the errors of the missing fields and scrolls to the first field', async () => {
         render(
             <>

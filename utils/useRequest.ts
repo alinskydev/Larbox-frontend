@@ -39,24 +39,22 @@ export function useRequest(): RequestState {
     }
 
     function showError(error: ApiError): void {
+        const fieldErrors = Object.entries(error.errors ?? {});
+
         setErrors(error.errors);
 
-        if (!error.errors) {
+        if (fieldErrors.length === 0) {
             toast(error.message, 'error');
             return;
         }
 
-        for (const [field, messages] of Object.entries(error.errors)) {
+        for (const [field, messages] of fieldErrors) {
             if (!document.getElementById(field)) toast(messages[0], 'error');
         }
 
-        const fieldsSelector = Object.keys(error.errors)
-            .map((field) => `#${CSS.escape(field)}`)
-            .join(',');
+        const fieldsSelector = fieldErrors.map(([field]) => `#${CSS.escape(field)}`).join(',');
 
-        if (fieldsSelector) {
-            document.querySelector(fieldsSelector)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+        document.querySelector(fieldsSelector)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     return { errors, isPending, send };
