@@ -3,7 +3,9 @@
 .env
 *.tsbuildinfo
 
+*_AUDIT.md
 TASK.md
+
 /tests/e2e/.auth
 /test-results
 /playwright-report
