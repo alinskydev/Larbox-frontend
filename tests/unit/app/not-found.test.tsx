@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import NotFoundPage from '@/app/not-found';
-import { renderServer } from '@/tests/unit/server';
+import { renderServer } from '@tests/unit/server';
 
 describe('Not found page', () => {
     it('tells that the page is not found and links to the home page', async () => {

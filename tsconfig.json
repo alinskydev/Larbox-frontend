@@ -23,7 +23,8 @@
             }
         ],
         "paths": {
-            "@/*": ["./*"]
+            "@/*": ["./src/*"],
+            "@tests/*": ["./tests/*"]
         },
         "allowJs": false,
         "esModuleInterop": true

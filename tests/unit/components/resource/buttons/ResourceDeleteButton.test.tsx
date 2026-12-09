@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import UserProvider from '@/components/providers/UserProvider';
 import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
-import { createUser } from '@/tests/unit/user';
+import { createUser } from '@tests/unit/user';
 
 const user = createUser(['admin.company.company.delete']);
 

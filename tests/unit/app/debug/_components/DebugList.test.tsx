@@ -2,7 +2,7 @@ import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import DebugList from '@/app/debug/_components/DebugList';
-import type { DebugEntry } from '@/utils/debug';
+import type { DebugEntry } from '@/lib/utils/debug';
 
 const entry: DebugEntry = {
     id: '1',

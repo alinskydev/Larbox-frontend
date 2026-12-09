@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import ToastProvider from '@/components/providers/ToastProvider';
 import ResourceAction from '@/components/resource/buttons/ResourceAction';
-import { sendRequest } from '@/utils/actions';
+import { sendRequest } from '@/lib/utils/actions';
 
 describe('ResourceAction', () => {
     it('does not send the request when the confirmation is canceled', async () => {

@@ -7,6 +7,7 @@ const config: ViteUserConfig = defineConfig({
     test: {
         dir: 'tests/unit',
         bail: 1,
+        pool: 'threads',
         clearMocks: true,
         restoreMocks: true,
         unstubEnvs: true,
@@ -14,7 +15,14 @@ const config: ViteUserConfig = defineConfig({
         setupFiles: ['tests/unit/setup.ts'],
         coverage: {
             provider: 'v8',
-            include: ['app/**', 'components/**', 'config/**', 'utils/**', 'proxy.ts', 'next.config.ts'],
+            include: [
+                'src/app/**',
+                'src/components/**',
+                'src/lib/config/**',
+                'src/lib/utils/**',
+                'src/proxy.ts',
+                'next.config.ts',
+            ],
             reporter: ['text', 'html'],
             watermarks: {
                 lines: [80, 90],

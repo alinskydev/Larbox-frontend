@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import ToastProvider from '@/components/providers/ToastProvider';
 import HttpSwitchValue from '@/components/values/HttpSwitchValue';
-import { sendRequest } from '@/utils/actions';
+import { sendRequest } from '@/lib/utils/actions';
 
 describe('HttpSwitchValue', () => {
     it('saves the switched value', async () => {

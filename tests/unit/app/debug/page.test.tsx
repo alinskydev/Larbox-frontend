@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { notFound } from 'next/navigation';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import DebugPage from '@/app/debug/page';
-import { entries } from '@/utils/debug';
+import { entries } from '@/lib/utils/debug';
 
 afterEach(() => {
     entries.splice(0);

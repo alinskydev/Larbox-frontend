@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import ResetPasswordSendCodePage from '@/app/common/auth/reset-password/send-code/page';
 import ToastProvider from '@/components/providers/ToastProvider';
-import { apiUrl } from '@/config/app';
-import { renderServer } from '@/tests/unit/server';
+import { apiUrl } from '@/lib/config/app';
+import { renderServer } from '@tests/unit/server';
 
 describe('Reset password send code page', () => {
     it('sends the code, tells about it and opens the next step', async () => {

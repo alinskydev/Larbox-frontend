@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 import UserProvider, { useUser } from '@/components/providers/UserProvider';
-import { createUser } from '@/tests/unit/user';
+import { createUser } from '@tests/unit/user';
 
 function Access({ permission }: { permission: string }): ReactNode {
     const { can } = useUser();

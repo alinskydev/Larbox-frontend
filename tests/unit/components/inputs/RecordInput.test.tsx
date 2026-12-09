@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import FormScope from '@/components/form/FormScope';
 import RecordInput from '@/components/inputs/RecordInput';
 import ToastProvider from '@/components/providers/ToastProvider';
-import { searchRecords } from '@/utils/actions';
+import { searchRecords } from '@/lib/utils/actions';
 
 describe('RecordInput', () => {
     it('takes the selected record from the relation without a request', () => {

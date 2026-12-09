@@ -1,5 +1,5 @@
 import type { NextConfig } from 'next';
-import { maxFilesSizeMb } from './config/app';
+import { maxFilesSizeMb } from './src/lib/config/app';
 
 const nextConfig: NextConfig = {
     agentRules: false,

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import ToastProvider from '@/components/providers/ToastProvider';
 import HttpSelectValue from '@/components/values/HttpSelectValue';
-import { sendRequest } from '@/utils/actions';
+import { sendRequest } from '@/lib/utils/actions';
 
 const options = { 'active': 'Активна', 'blocked': 'Заблокирована' };
 

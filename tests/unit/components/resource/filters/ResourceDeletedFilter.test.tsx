@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import UserProvider from '@/components/providers/UserProvider';
 import ResourceDeletedFilter from '@/components/resource/filters/ResourceDeletedFilter';
-import { createUser } from '@/tests/unit/user';
+import { createUser } from '@tests/unit/user';
 
 describe('ResourceDeletedFilter', () => {
     it('is shown with the restore permission', () => {

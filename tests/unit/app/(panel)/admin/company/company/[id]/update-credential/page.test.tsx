@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import CompanyUpdateCredentialPage from '@/app/(panel)/admin/company/company/[id]/update-credential/page';
-import { renderServer } from '@/tests/unit/server';
-import { sendRequest } from '@/utils/actions';
-import { get } from '@/utils/api';
+import { renderServer } from '@tests/unit/server';
+import { sendRequest } from '@/lib/utils/actions';
+import { get } from '@/lib/utils/api';
 
 describe('Admin company update credential page', () => {
     it('keeps the saved password and sends the credential', async () => {

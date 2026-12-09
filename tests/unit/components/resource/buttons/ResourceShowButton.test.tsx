@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import UserProvider from '@/components/providers/UserProvider';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
-import { createUser } from '@/tests/unit/user';
+import { createUser } from '@tests/unit/user';
 
 const user = createUser(['admin.company.company.show']);
 

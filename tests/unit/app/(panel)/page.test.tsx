@@ -3,7 +3,7 @@ import { useRouter } from 'next/navigation';
 import { describe, expect, it } from 'vitest';
 import HomePage from '@/app/(panel)/page';
 import UserProvider from '@/components/providers/UserProvider';
-import { createUser } from '@/tests/unit/user';
+import { createUser } from '@tests/unit/user';
 
 describe('Home page', () => {
     it('redirects to the first allowed menu item', () => {

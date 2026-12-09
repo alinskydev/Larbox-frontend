@@ -1,4 +1,4 @@
-import type { CurrentUser } from '@/models/user';
+import type { CurrentUser } from '@/lib/models/user';
 
 export function createUser(routes: string[], id: number = 2): CurrentUser {
     return {

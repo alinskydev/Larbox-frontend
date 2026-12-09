@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { describe, expect, it } from 'vitest';
 import Can from '@/components/access/Can';
 import UserProvider from '@/components/providers/UserProvider';
-import { createUser } from '@/tests/unit/user';
+import { createUser } from '@tests/unit/user';
 
 const user = createUser(['company.company.company.index']);
 

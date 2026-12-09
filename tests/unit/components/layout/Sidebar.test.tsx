@@ -3,7 +3,7 @@ import { usePathname } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import Sidebar from '@/components/layout/Sidebar';
 import UserProvider from '@/components/providers/UserProvider';
-import { createUser } from '@/tests/unit/user';
+import { createUser } from '@tests/unit/user';
 
 describe('Sidebar', () => {
     it('shows only the allowed menu items and marks the current one', () => {

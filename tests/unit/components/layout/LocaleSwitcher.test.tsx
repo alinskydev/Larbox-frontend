@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher';
 import LocaleProvider from '@/components/providers/LocaleProvider';
-import { setLocale } from '@/utils/actions';
+import { setLocale } from '@/lib/utils/actions';
 
 describe('LocaleSwitcher', () => {
     it('marks the current locale and switches to another one', async () => {

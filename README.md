@@ -2,6 +2,8 @@
 
 Next.js (App Router, SSR) client for the Larbox 2 API: authentication and the Company module (`admin`, `company`).
 
+The code is in `src/`: pages in `app/`, shared components in `components/`, `config`, `models`, `types` and `utils` in `lib/`, translations in `lang/`, styles and the icon in `assets/`. The alias `@/` points to `src/`, `@tests/` to `tests/`.
+
 ## Run
 
 1. `npm install`
@@ -12,9 +14,9 @@ Production: `npm run build`, then `npm run start`.
 
 ## Unit tests
 
-Vitest, tests are in `tests/unit/` and repeat the structure of the project: `utils/query.ts` → `tests/unit/utils/query.test.ts`, `components/inputs/DateInput.tsx` → `tests/unit/components/inputs/DateInput.test.tsx`. `npm test` runs them once, `npx vitest` watches the changes, `npm run coverage` also shows the covered lines and branches in the terminal and in `coverage/index.html` and fails below 90% of lines, functions, branches or statements.
+Vitest, tests are in `tests/unit/` and repeat the structure of `src/`: `src/lib/utils/query.ts` → `tests/unit/lib/utils/query.test.ts`, `src/components/inputs/DateInput.tsx` → `tests/unit/components/inputs/DateInput.test.tsx`. `npm test` runs them once, `npx vitest` watches the changes, `npm run coverage` also shows the covered lines and branches in the terminal and in `coverage/index.html` and fails below 90% of lines, functions, branches or statements.
 
-All tests run in jsdom with Testing Library, so any file of the project can be tested: utils, hooks, components, `_components` of pages. A component is rendered without providers, their default values are enough: `FormScope` gives a record or errors when a test needs them. Server-only modules (`next/headers` with an in-memory cookie store, `next/navigation`, `@/utils/actions`, `@/utils/locale`) are mocked in `tests/unit/setup.ts`, the tests of `actions`, `api` and `locale` themselves call `vi.unmock()`; async Server Components and pages are rendered by `renderServer()` from `tests/unit/server.ts`: it awaits every async component of the tree before the render, React cannot render them on the client; `@/utils/api` is mocked too, so a page gets its data from `vi.mocked(get)`; a user with permissions is made by `createUser()` from `tests/unit/user.ts`. A sync component that places async ones inside itself (like `CompanyInputs` with `FormSection`) is not called by `renderServer()`, so its test mocks them with `vi.mock`.
+All tests run in jsdom with Testing Library, so any file of the project can be tested: utils, hooks, components, `_components` of pages. A component is rendered without providers, their default values are enough: `FormScope` gives a record or errors when a test needs them. Server-only modules (`next/headers` with an in-memory cookie store, `next/navigation`, `@/lib/utils/actions`, `@/lib/utils/locale`) are mocked in `tests/unit/setup.ts`, the tests of `actions`, `api` and `locale` themselves call `vi.unmock()`; async Server Components and pages are rendered by `renderServer()` from `@tests/unit/server`: it awaits every async component of the tree before the render, React cannot render them on the client; `@/lib/utils/api` is mocked too, so a page gets its data from `vi.mocked(get)`; a user with permissions is made by `createUser()` from `@tests/unit/user`. A sync component that places async ones inside itself (like `CompanyInputs` with `FormSection`) is not called by `renderServer()`, so its test mocks them with `vi.mock`.
 
 ## E2E tests
 
@@ -30,13 +32,13 @@ The tests open `http://localhost:3000`, the running `npm run dev` is used, other
 
 | Backend | Frontend |
 | --- | --- |
-| `http/Admin`, `http/Company`, `http/Common` | `app/(panel)/admin`, `app/(panel)/company`, `app/common`: area, module, entity, the URL is the same as in the API. `(panel)` is not a part of the URL, it is the common layout of signed in users |
-| `SubscriptionController`, `SubscriptionSearch` | `app/(panel)/admin/company/subscription/page.tsx`: the relations are `with[]` of `get()`, the filters are inputs of `ResourceFilters` |
-| `SubscriptionRequest` | `app/(panel)/admin/company/subscription/_components/SubscriptionInputs.tsx`: field names are the keys of `rules()` |
-| `ResourceController` | The pages of an entity, see below. Their common parts are in `components/resource/` |
-| `modules/Company/Models` | `models/company.ts`: one file per module, fields and relations that the API returns |
+| `http/Admin`, `http/Company`, `http/Common` | `src/app/(panel)/admin`, `src/app/(panel)/company`, `src/app/common`: area, module, entity, the URL is the same as in the API. `(panel)` is not a part of the URL, it is the common layout of signed in users |
+| `SubscriptionController`, `SubscriptionSearch` | `src/app/(panel)/admin/company/subscription/page.tsx`: the relations are `with[]` of `get()`, the filters are inputs of `ResourceFilters` |
+| `SubscriptionRequest` | `src/app/(panel)/admin/company/subscription/_components/SubscriptionInputs.tsx`: field names are the keys of `rules()` |
+| `ResourceController` | The pages of an entity, see below. Their common parts are in `src/components/resource/` |
+| `modules/Company/Models` | `src/lib/models/company.ts`: one file per module, fields and relations that the API returns |
 | `RoleMiddleware` | `<Can permission="admin/company/company/create">`, in client components `can()` of `useUser()`. The URL is turned into the route name |
-| `__('...')`, `lang/*.json` | The same. Text props are translated inside the components, texts between tags by the page |
+| `__('...')`, `src/lang/*.json` | The same. Text props are translated inside the components, texts between tags by the page |
 | `lang/*/fields.php` | `<FieldLabel name="name" />`, in client components `__('name')`. Labels of form fields, columns and filters are taken by the field name |
 
 The pages of an entity:
@@ -50,14 +52,14 @@ subscription/
     _components/SubscriptionInputs.tsx   inputs of both forms
 ```
 
-Everything in `app` that is not a page or a layout is in `_components` next to the pages that use it, Next.js does not make URLs of such folders.
+Everything in `src/app` that is not a page or a layout is in `_components` next to the pages that use it, Next.js does not make URLs of such folders.
 
 ## Add an entity
 
 1. Copy the `subscription` folder.
-2. Describe the model in the file of its module in `models/`.
+2. Describe the model in the file of its module in `src/lib/models/`.
 3. Change `url`, columns and inputs.
-4. Add the section to `config/menu.ts`.
+4. Add the section to `src/lib/config/menu.ts`.
 
 ## Pages
 
@@ -81,7 +83,7 @@ A page requests its data with `get()` and builds itself from independent parts. 
 
 ## Inputs
 
-`components/inputs/`: one component per input type, the same ones are used in forms and in `ResourceFilters`. The label, value and error are found by `name`, `label` replaces the label, `hint` adds a text under the input, `className` adds classes to its wrapper. Simple inputs also take native attributes: `required`, `disabled`, `defaultValue`, `type="number"`.
+`src/components/inputs/`: one component per input type, the same ones are used in forms and in `ResourceFilters`. The label, value and error are found by `name`, `label` replaces the label, `hint` adds a text under the input, `className` adds classes to its wrapper. Simple inputs also take native attributes: `required`, `disabled`, `defaultValue`, `type="number"`.
 
 `RecordInput` takes `urlField`, the field of `url` to search by and to show, and `relation` with `relationField`, the loaded relation and its field with the text of the current value. The list is loaded by pages while it is scrolled.
 
@@ -99,7 +101,7 @@ Rows of `RowsInput` that are records of the API need `<HiddenInput name="id" />`
 
 `data-skip-empty` on an input: an empty value is not sent at all. `PasswordInput` has it, so an empty password keeps the old one.
 
-An input of your own is any markup inside `InputWrapper`, its name and value come from `useInput(name)`. `InputWrapper` and other parts that are not inputs themselves are in `components/inputs/particles/`.
+An input of your own is any markup inside `InputWrapper`, its name and value come from `useInput(name)`. `InputWrapper` and other parts that are not inputs themselves are in `src/components/inputs/particles/`.
 
 | Type | Components |
 | --- | --- |
@@ -117,11 +119,11 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 
 A range in `ResourceFilters` is two inputs: `<DateInput name="filter.created_at.0" label="..." />` and `<DateInput name="filter.created_at.1" label="..." />`.
 
-All files of one form must fit into `maxFilesSizeMb` of `config/app.ts`, a bigger form is not sent.
+All files of one form must fit into `maxFilesSizeMb` of `src/lib/config/app.ts`, a bigger form is not sent.
 
 ## Values
 
-`components/values/`: one component per value type, all of them take `value`. They are used in tables and anywhere else on a page:
+`src/components/values/`: one component per value type, all of them take `value`. They are used in tables and anywhere else on a page:
 
 ```tsx
 <DateTimeValue value={company.created_at} />
@@ -162,9 +164,9 @@ After changing the user's own profile call `router.refresh()`, it reloads the la
 
 ## Styles
 
-Tailwind classes right in the components. Own styles are only the common look of inputs, focus and cursor in `assets/globals.css`, buttons are `components/elements/Button.tsx` (`color`: `primary`, `secondary`, `link`, `danger`, with `href` it is a link).
+Tailwind classes right in the components. Own styles are only the common look of inputs, focus and cursor in `src/assets/globals.css`, buttons are `src/components/elements/Button.tsx` (`color`: `primary`, `secondary`, `link`, `danger`, with `href` it is a link).
 
-The accent color is Tailwind `teal`, the logo and the favicon are `assets/icon.svg`. The Onest font is downloaded from Google during the build and served by Next.js.
+The accent color is Tailwind `teal`, the logo and the favicon are `src/assets/icon.svg`. The Onest font is downloaded from Google during the build and served by Next.js.
 
 ## Requests to the API
 

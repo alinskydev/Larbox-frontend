@@ -1,0 +1,54 @@
+import { cookies } from 'next/headers';
+import { notFound, redirect } from 'next/navigation';
+import { apiUrl } from '@/lib/config/app';
+import type { HttpMethod } from '@/lib/types/request';
+import type { ApiResponse } from '@/lib/types/response';
+import { recordRequest } from '@/lib/utils/debug';
+import { getLocale, getTranslator } from '@/lib/utils/locale';
+import { type Params, toApiQuery } from '@/lib/utils/query';
+import { parseResponse } from '@/lib/utils/response';
+
+export async function request<T>(
+    method: HttpMethod,
+    url: string,
+    body?: FormData,
+    idempotencyKey: string = '',
+): Promise<ApiResponse<T>> {
+    const __ = await getTranslator();
+    const locale = await getLocale();
+    const cookieStore = await cookies();
+    const headers = {
+        'Accept': 'application/json',
+        'Accept-Language': locale,
+        'Authorization': cookieStore.get('token')?.value ?? '',
+        'Idempotency-Key': idempotencyKey,
+    };
+
+    const startedAt = Date.now();
+    const response = await fetch(`${apiUrl}/${url}`, { method, headers, body }).catch(() => null);
+
+    if (!response) return { ok: false, status: 0, data: { message: 'Нет связи с сервером' } };
+
+    if (process.env.NODE_ENV === 'development') {
+        await recordRequest(method, url, headers, response, Date.now() - startedAt, body);
+    }
+
+    return parseResponse(response, locale, __);
+}
+
+export async function get<T>(url: string, params: Params = {}): Promise<T> {
+    const cookieStore = await cookies();
+    const isGuest = !cookieStore.get('token')?.value;
+
+    if (isGuest) redirect('/common/auth/login');
+
+    const { ok, status, data } = await request<T>('GET', `${url}?${toApiQuery(params)}`);
+
+    if (ok) return data;
+
+    if (status === 401) redirect('/common/auth/login');
+    if (status === 403) redirect('/common/forbidden');
+    if (status === 404) notFound();
+
+    throw Object.assign(new Error(data.message), { digest: data.message });
+}

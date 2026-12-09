@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import SuperadminOnly from '@/components/access/SuperadminOnly';
 import UserProvider from '@/components/providers/UserProvider';
-import { createUser } from '@/tests/unit/user';
+import { createUser } from '@tests/unit/user';
 
 describe('SuperadminOnly', () => {
     it('shows the children to the user with ID 1', () => {

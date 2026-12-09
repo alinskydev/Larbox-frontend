@@ -20,12 +20,12 @@ vi.mock('next/navigation', () => {
     return { notFound: vi.fn(), redirect: vi.fn(), usePathname: vi.fn(() => '/'), useRouter: () => router };
 });
 
-vi.mock('@/utils/api', () => ({
+vi.mock('@/lib/utils/api', () => ({
     get: vi.fn(),
     request: vi.fn(),
 }));
 
-vi.mock('@/utils/actions', () => ({
+vi.mock('@/lib/utils/actions', () => ({
     logout: vi.fn(),
     saveToken: vi.fn(),
     searchRecords: vi.fn(),
@@ -33,7 +33,7 @@ vi.mock('@/utils/actions', () => ({
     setLocale: vi.fn(),
 }));
 
-vi.mock('@/utils/locale', () => ({
+vi.mock('@/lib/utils/locale', () => ({
     getLocale: async () => 'en',
     getTranslations: async () => ({}),
     getTranslator: async () => (text: string) => text,

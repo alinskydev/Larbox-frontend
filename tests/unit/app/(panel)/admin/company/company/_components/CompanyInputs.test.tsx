@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import CompanyInputs from '@/app/(panel)/admin/company/company/_components/CompanyInputs';
 import FormScope from '@/components/form/FormScope';
-import { searchRecords } from '@/utils/actions';
+import { searchRecords } from '@/lib/utils/actions';
 
 vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { children: ReactNode }) => children }));
 

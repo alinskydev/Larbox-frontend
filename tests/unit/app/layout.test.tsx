@@ -3,10 +3,10 @@ import type { ReactElement, ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import RootLayout from '@/app/layout';
 import FieldLabel from '@/components/elements/FieldLabel';
-import { getSystem } from '@/utils/system';
+import { getSystem } from '@/lib/utils/system';
 
 vi.mock('next/font/google', () => ({ Onest: () => ({ className: 'font' }) }));
-vi.mock('@/utils/system', () => ({ getSystem: vi.fn() }));
+vi.mock('@/lib/utils/system', () => ({ getSystem: vi.fn() }));
 
 type Html = ReactElement<{ lang: string; children: ReactElement<{ children: ReactNode }> }>;
 

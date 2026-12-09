@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import LoginPage from '@/app/common/auth/login/page';
-import { apiUrl } from '@/config/app';
-import { renderServer } from '@/tests/unit/server';
-import { saveToken } from '@/utils/actions';
+import { apiUrl } from '@/lib/config/app';
+import { renderServer } from '@tests/unit/server';
+import { saveToken } from '@/lib/utils/actions';
 
 describe('Login page', () => {
     it('signs in and opens the home page', async () => {
