@@ -7,9 +7,8 @@ import SubmitButton from '@/components/form/SubmitButton';
 import { sendRequest } from '@/utils/actions';
 import { getTranslator } from '@/utils/locale';
 
-const url = 'admin/company/subscription';
-
 export default async function SubscriptionCreatePage(): Promise<ReactNode> {
+    const url = 'admin/company/subscription';
     const __ = await getTranslator();
 
     return (

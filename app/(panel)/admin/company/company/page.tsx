@@ -22,9 +22,8 @@ import type { Paginated } from '@/types/response';
 import { get } from '@/utils/api';
 import { getTranslator } from '@/utils/locale';
 
-const url = 'admin/company/company';
-
 export default async function CompanyIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+    const url = 'admin/company/company';
     const __ = await getTranslator();
     const params = await searchParams;
     const companies = await get<Paginated<Company>>(url, {

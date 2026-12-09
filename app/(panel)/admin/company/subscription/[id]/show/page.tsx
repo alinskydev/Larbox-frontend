@@ -12,9 +12,8 @@ import type { PageProps } from '@/types/props';
 import { get } from '@/utils/api';
 import { getTranslator } from '@/utils/locale';
 
-const url = 'admin/company/subscription';
-
 export default async function SubscriptionShowPage({ params }: PageProps): Promise<ReactNode> {
+    const url = 'admin/company/subscription';
     const { id } = await params;
     const __ = await getTranslator();
     const subscription = await get<Subscription>(`${url}/${id}`);

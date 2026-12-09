@@ -7,9 +7,8 @@ import SubmitButton from '@/components/form/SubmitButton';
 import { sendRequest } from '@/utils/actions';
 import { getTranslator } from '@/utils/locale';
 
-const url = 'admin/company/company';
-
 export default async function CompanyCreatePage(): Promise<ReactNode> {
+    const url = 'admin/company/company';
     const __ = await getTranslator();
 
     return (

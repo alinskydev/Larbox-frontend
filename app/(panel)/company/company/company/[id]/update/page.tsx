@@ -13,9 +13,8 @@ import { sendRequest } from '@/utils/actions';
 import { get } from '@/utils/api';
 import { getTranslator } from '@/utils/locale';
 
-const url = 'company/company/company';
-
 export default async function CompanyUpdatePage({ params }: PageProps): Promise<ReactNode> {
+    const url = 'company/company/company';
     const { id } = await params;
     const __ = await getTranslator();
     const company = await get<Company>(`${url}/${id}`, { 'with[]': ['credential'] });
