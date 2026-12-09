@@ -69,6 +69,18 @@ describe('request', () => {
         });
     });
 
+    it('names the attachment without the file name and the type by default', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+            new Response(new TextEncoder().encode('PDF'), { headers: { 'Content-Disposition': 'attachment' } }),
+        );
+
+        expect(await request('GET', 'company/product/product/1?format=pdf')).toEqual({
+            ok: true,
+            status: 200,
+            data: { name: 'file', type: 'application/octet-stream', content: 'UERG' },
+        });
+    });
+
     it('returns the connection error when the server is not reachable', async () => {
         vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('fetch failed'));
 
