@@ -9,13 +9,12 @@ export interface TableProps<T> {
     actions?: (record: T) => ReactNode;
 }
 
-const deletedClass = 'text-gray-500 line-through';
-
 export default async function ResourceTable<T extends Model>({
     records,
     columns,
     actions,
 }: TableProps<T>): Promise<ReactNode> {
+    const deletedClass = 'text-gray-500 line-through';
     const __ = await getTranslator();
 
     return (

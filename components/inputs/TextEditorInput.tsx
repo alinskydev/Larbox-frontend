@@ -38,14 +38,13 @@ const colors: { command: string; title: string; value: string }[] = [
     { command: 'hiliteColor', title: 'Цвет фона', value: '#ffffff' },
 ];
 
-const toolClass = 'min-w-8 rounded px-2 py-1 enabled:hover:bg-gray-200 disabled:opacity-60';
-
 const frameHtml = `
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src * data:; media-src *; style-src 'unsafe-inline'; form-action 'none'">
     <style>body { margin: 12px; font: 14px sans-serif; } img { max-width: 100%; }</style>
 `;
 
 export default function TextEditorInput({ name, label, hint, className = '' }: InputProps): ReactNode {
+    const toolClass = 'min-w-8 rounded px-2 py-1 enabled:hover:bg-gray-200 disabled:opacity-60';
     const { __ } = useLocale();
     const input = useInput<string>(name);
     const [isSource, setIsSource] = useState(false);

@@ -4,8 +4,6 @@ import en from '@/lang/en.json';
 import uz from '@/lang/uz.json';
 import { type Replacements, replacePlaceholders } from '@/utils/data';
 
-const dictionaries: Record<Locale, Record<string, string>> = { ru: {}, en, uz };
-
 export async function getLocale(): Promise<Locale> {
     const cookieStore = await cookies();
     const locale = cookieStore.get('locale')?.value ?? '';
@@ -14,6 +12,7 @@ export async function getLocale(): Promise<Locale> {
 }
 
 export async function getTranslations(): Promise<Record<string, string>> {
+    const dictionaries: Record<Locale, Record<string, string>> = { ru: {}, en, uz };
     const locale = await getLocale();
 
     return dictionaries[locale];

@@ -19,8 +19,6 @@ interface Props extends ComboboxProps {
     onChange: (selected: Option[]) => void;
 }
 
-const steps: Record<string, number> = { 'ArrowDown': 1, 'ArrowUp': -1 };
-
 export default function Combobox({
     name,
     label,
@@ -33,6 +31,7 @@ export default function Combobox({
     load,
     onChange,
 }: Props): ReactNode {
+    const steps: Record<string, number> = { 'ArrowDown': 1, 'ArrowUp': -1 };
     const { __ } = useLocale();
     const input = useInput<unknown>(name);
     const [isOpen, setIsOpen] = useState(false);

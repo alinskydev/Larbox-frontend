@@ -11,8 +11,6 @@ interface Props {
     clearEntries: () => Promise<void>;
 }
 
-const pageSize = 50;
-
 const methodColors: Record<string, BadgeColor> = {
     'GET': 'gray',
     'POST': 'blue',
@@ -21,9 +19,9 @@ const methodColors: Record<string, BadgeColor> = {
     'DELETE': 'red',
 };
 
-const rowClass = 'grid grid-cols-[4rem_3rem_4.5rem_1fr_auto] items-center justify-items-start gap-3 px-4 py-3';
-
 export default function DebugList({ loadEntries, clearEntries }: Props): ReactNode {
+    const pageSize = 50;
+    const rowClass = 'grid grid-cols-[4rem_3rem_4.5rem_1fr_auto] items-center justify-items-start gap-3 px-4 py-3';
     const [entries, setEntries] = useState<DebugEntry[]>([]);
     const [count, setCount] = useState(pageSize);
 

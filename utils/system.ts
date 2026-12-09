@@ -11,9 +11,8 @@ interface System {
     isFailed?: boolean;
 }
 
-const emptySystem: System = { enums: {}, translations: { fields: {} } };
-
 export async function getSystem(): Promise<System> {
+    const emptySystem: System = { enums: {}, translations: { fields: {} } };
     const cookieStore = await cookies();
     const isGuest = !cookieStore.has('token');
 

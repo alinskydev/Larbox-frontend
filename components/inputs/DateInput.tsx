@@ -8,9 +8,6 @@ import { reverseDate } from '@/utils/date';
 
 type Props = NativeInputProps & { hasTime?: boolean };
 
-const datePattern = '(0[1-9]|[12][0-9]|3[01])[.](0[1-9]|1[0-2])[.][0-9]{4}';
-const timePattern = '([01][0-9]|2[0-3]):[0-5][0-9]';
-
 export default function DateInput({
     name,
     label,
@@ -20,6 +17,8 @@ export default function DateInput({
     hasTime = false,
     ...attributes
 }: Props): ReactNode {
+    const datePattern = '(0[1-9]|[12][0-9]|3[01])[.](0[1-9]|1[0-2])[.][0-9]{4}';
+    const timePattern = '([01][0-9]|2[0-3]):[0-5][0-9]';
     const { __ } = useLocale();
     const input = useInput<string>(name);
     const picker = useRef<HTMLInputElement>(null);

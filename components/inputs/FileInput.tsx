@@ -18,9 +18,6 @@ interface Props extends FileInputProps {
     isImage?: boolean;
 }
 
-const rowClass = 'flex w-full items-center gap-3';
-const imageClass = 'size-20 rounded-lg border border-gray-200 bg-white object-contain';
-
 export default function FileInput({
     name,
     label,
@@ -30,6 +27,8 @@ export default function FileInput({
     isMultiple = false,
     isImage = false,
 }: Props): ReactNode {
+    const rowClass = 'flex w-full items-center gap-3';
+    const imageClass = 'size-20 rounded-lg border border-gray-200 bg-white object-contain';
     const { __ } = useLocale();
     const input = useInput<Image | string | (Image | string)[]>(name);
     const [oldFiles, setOldFiles] = useState(toArray(input.value).map((file, key) => ({ key, file })));

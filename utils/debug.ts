@@ -17,8 +17,6 @@ declare global {
     var debugEntries: DebugEntry[] | undefined;
 }
 
-const maxEntries = 500;
-
 export const entries: DebugEntry[] = (globalThis.debugEntries ??= []);
 
 export async function recordRequest(
@@ -29,6 +27,7 @@ export async function recordRequest(
     duration: number,
     body: FormData = new FormData(),
 ): Promise<void> {
+    const maxEntries = 500;
     const [path = '', query] = url.split('?');
     const text = await response.clone().text();
 
