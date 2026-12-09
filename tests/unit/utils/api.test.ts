@@ -38,7 +38,7 @@ describe('request', () => {
     });
 
     it('records the request for the debug page only in development', async () => {
-        vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ id: 1 }));
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ id: 1 }));
         entries.splice(0);
 
         vi.stubEnv('NODE_ENV', 'production');

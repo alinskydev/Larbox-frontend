@@ -17,7 +17,7 @@ export default function ErrorPage({ error, retry }: Props): ReactNode {
     return (
         <main className="grid min-h-screen place-content-center gap-3 p-8 text-center">
             <PageHeader title={__('Не удалось загрузить страницу')} />
-            {!isHash && <p className="text-gray-600">{__(digest)}</p>}
+            {digest && !isHash && <p className="text-gray-600">{__(digest)}</p>}
             <button type="button" className="font-medium text-teal-700 hover:underline" onClick={retry}>
                 {__('Попробовать снова')}
             </button>

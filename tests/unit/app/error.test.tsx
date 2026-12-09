@@ -25,10 +25,11 @@ describe('Error page', () => {
         expect(screen.getByRole('heading', { name: 'Не удалось загрузить страницу' })).toBeInTheDocument();
     });
 
-    it('shows the page for the error without the digest', () => {
-        render(<ErrorPage error={new Error('Client error')} retry={vi.fn()} />);
+    it('shows no empty message for the error without the digest', () => {
+        const { container } = render(<ErrorPage error={new Error('Client error')} retry={vi.fn()} />);
 
         expect(screen.getByRole('heading', { name: 'Не удалось загрузить страницу' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Попробовать снова' })).toBeInTheDocument();
+        expect(container.querySelector('p')).not.toBeInTheDocument();
     });
 });
