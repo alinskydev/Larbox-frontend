@@ -27,6 +27,7 @@ vi.mock('@/utils/api', () => ({
 
 vi.mock('@/utils/actions', () => ({
     logout: vi.fn(),
+    saveToken: vi.fn(),
     searchRecords: vi.fn(),
     sendRequest: vi.fn(),
     setLocale: vi.fn(),

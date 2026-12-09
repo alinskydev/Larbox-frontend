@@ -7,7 +7,7 @@ import PhoneInput from '@/components/inputs/PhoneInput';
 describe('PhoneInput', () => {
     it('shows the API phone without the country code', () => {
         render(
-            <FormScope record={{ phone: '123' }}>
+            <FormScope record={{ phone: '998901234567' }}>
                 <PhoneInput name="phone" />
             </FormScope>,
         );

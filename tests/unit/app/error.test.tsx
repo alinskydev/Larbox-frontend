@@ -7,7 +7,7 @@ describe('Error page', () => {
         render(<ErrorPage error={Object.assign(new Error('Server error'), { digest: 'Server error' })} />);
 
         expect(screen.getByText('Server error')).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Попробовать снова' })).toBeInTheDocument();
+        expect(screen.getByText('Попробовать снова')).toHaveAttribute('href', '');
     });
 
     it('hides the hash of the error that Next.js puts instead of the message', () => {

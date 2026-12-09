@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import Form from '@/components/form/Form';
-import FileInput from '@/components/inputs/FileInput';
 import PasswordInput from '@/components/inputs/PasswordInput';
 import TextInput from '@/components/inputs/TextInput';
 import ToastProvider from '@/components/providers/ToastProvider';
@@ -69,17 +68,18 @@ describe('Form', () => {
 
     it('does not send the files over the size limit', async () => {
         const action = vi.fn();
+        const bigFile = new File([new Uint8Array(4 * 1024 * 1024)], 'big.pdf');
+
+        vi.spyOn(FormData.prototype, 'values').mockReturnValue([bigFile].values() as FormDataIterator<File>);
 
         render(
             <ToastProvider>
                 <Form action={action} redirectUrl="/">
-                    <FileInput name="file" />
                     <button>Save</button>
                 </Form>
             </ToastProvider>,
         );
 
-        await userEvent.upload(screen.getByLabelText('file'), new File([new Uint8Array(4 * 1024 * 1024)], 'big.pdf'));
         await userEvent.click(screen.getByRole('button', { name: 'Save' }));
 
         expect(screen.getByText('Максимальный общий размер файлов: 3 МБ')).toBeInTheDocument();
