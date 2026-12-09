@@ -49,6 +49,14 @@ export function useRequest(): RequestState {
         for (const [field, messages] of Object.entries(error.errors)) {
             if (!document.getElementById(field)) toast(messages[0], 'error');
         }
+
+        const fieldsSelector = Object.keys(error.errors)
+            .map((field) => `#${CSS.escape(field)}`)
+            .join(',');
+
+        if (fieldsSelector) {
+            document.querySelector(fieldsSelector)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
     }
 
     return { errors, isPending, send };

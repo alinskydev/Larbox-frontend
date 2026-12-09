@@ -1,9 +1,10 @@
 import type { ApiError, ApiResponse } from '@/types/response';
+import type { Replacements } from '@/utils/data';
 
 export async function parseResponse<T>(
     response: Response,
     locale: string,
-    __: (text: string) => string,
+    __: (text: string, replacements?: Replacements) => string,
 ): Promise<ApiResponse<T>> {
     const { ok, status, headers } = response;
     const secondsLeft = Number(headers.get('Retry-After'));
@@ -19,7 +20,7 @@ export async function parseResponse<T>(
 
         if (secondsLeft) {
             const time = new Intl.RelativeTimeFormat(locale).format(secondsLeft, 'second');
-            error.message = __('Повторите попытку :time').replace(':time', time);
+            error.message = __('Повторите попытку :time', { time });
         }
 
         error.message ||= 'На сервере что-то не так, попробуйте позже';

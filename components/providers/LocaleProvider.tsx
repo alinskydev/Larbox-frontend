@@ -2,12 +2,13 @@
 
 import { createContext, type ReactNode, use } from 'react';
 import { defaultLocale, type Locale } from '@/config/app';
+import { type Replacements, replacePlaceholders } from '@/utils/data';
 import type { Enums } from '@/utils/system';
 
 interface LocaleState {
     locale: Locale;
     enums: Enums;
-    __: (text: string) => string;
+    __: (text: string, replacements?: Replacements) => string;
 }
 
 interface Props {
@@ -24,8 +25,8 @@ export function useLocale(): LocaleState {
 }
 
 export default function LocaleProvider({ locale, translations, enums, children }: Props): ReactNode {
-    function __(text: string): string {
-        return translations[text] ?? text;
+    function __(text: string, replacements?: Replacements): string {
+        return replacePlaceholders(translations[text] ?? text, replacements);
     }
 
     return <LocaleContext value={{ locale, enums, __ }}>{children}</LocaleContext>;

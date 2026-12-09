@@ -38,6 +38,9 @@ export default async function SubscriptionIndexPage({ searchParams }: PageProps)
             <ResourceFilters params={params}>
                 <TextInput name="filter.name" />
                 <Button>{__('Найти')}</Button>
+                <Button href={`/${url}`} color="link">
+                    {__('Сбросить')}
+                </Button>
             </ResourceFilters>
 
             <ResourceTable

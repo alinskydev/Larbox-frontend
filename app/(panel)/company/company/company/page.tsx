@@ -40,6 +40,9 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
                     options={{ '1': 'Только головные', '0': 'Только дочерние' }}
                 />
                 <Button>{__('Найти')}</Button>
+                <Button href={`/${url}`} color="link">
+                    {__('Сбросить')}
+                </Button>
             </ResourceFilters>
 
             <ResourceTable

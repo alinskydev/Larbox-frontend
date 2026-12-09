@@ -1,3 +1,5 @@
+export type Replacements = Record<string, string | number>;
+
 export function dataGet(data: unknown, path: string): unknown {
     if (isObject(data) && data[path] !== undefined) return data[path];
 
@@ -17,6 +19,13 @@ export function dataGetText(data: unknown, path: string): string {
     const isText = typeof value === 'string' || typeof value === 'number';
 
     return isText ? String(value) : '';
+}
+
+export function replacePlaceholders(text: string, replacements: Replacements = {}): string {
+    return Object.entries(replacements).reduce(
+        (result, [key, value]) => result.replaceAll(`:${key}`, String(value)),
+        text,
+    );
 }
 
 export function toArray<T>(value?: T | T[] | null): T[] {

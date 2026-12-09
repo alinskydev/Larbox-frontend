@@ -29,7 +29,7 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
     const params = await searchParams;
     const companies = await get<Paginated<Company>>(url, {
         ...params,
-        'with[]': ['parent', 'subscription', 'director'],
+        'with[]': ['parent', 'subscription', 'director.profile'],
     });
 
     return (
@@ -52,6 +52,9 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
                 />
                 <ResourceDeletedFilter url={url} />
                 <Button>{__('Найти')}</Button>
+                <Button href={`/${url}`} color="link">
+                    {__('Сбросить')}
+                </Button>
             </ResourceFilters>
 
             <ResourceTable
