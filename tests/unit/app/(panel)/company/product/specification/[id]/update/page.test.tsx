@@ -56,4 +56,18 @@ describe('Company specification update page', () => {
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });
+
+    it('shows an empty title without the name in the current language', async () => {
+        vi.mocked(get)
+            .mockResolvedValueOnce({ ...specification, name: { ru: 'Размер' } })
+            .mockResolvedValueOnce(options);
+
+        await renderServer(
+            <UserProvider user={createUser(['company.product.specification.update'])}>
+                <SpecificationUpdatePage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByRole('heading', { level: 1 })).toBeEmptyDOMElement();
+    });
 });

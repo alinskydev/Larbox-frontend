@@ -33,6 +33,22 @@ describe('DateInput', () => {
         expect(screen.getByLabelText('date')).toHaveValue('09.12.2026');
     });
 
+    it('ignores the digits beyond the format', async () => {
+        render(<DateInput name="date" />);
+
+        await userEvent.type(screen.getByLabelText('date'), '091220261');
+
+        expect(screen.getByLabelText('date')).toHaveValue('09.12.2026');
+    });
+
+    it('does not format the text while erasing', async () => {
+        render(<DateInput name="date" />);
+
+        await userEvent.type(screen.getByLabelText('date'), '09122026{Backspace}{Backspace}{Backspace}{Backspace}');
+
+        expect(screen.getByLabelText('date')).toHaveValue('09.12.');
+    });
+
     it('formats the time', async () => {
         render(<DateInput name="datetime" hasTime />);
 

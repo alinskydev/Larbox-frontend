@@ -51,4 +51,17 @@ describe('Company option update page', () => {
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });
+
+    it('shows an empty title without the name in the current language', async () => {
+        vi.mocked(get).mockResolvedValue({ ...option, name: { ru: 'Маленький' } });
+        vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [{ id: 1, name: 'Size' }] });
+
+        await renderServer(
+            <UserProvider user={createUser(['company.product.option.update'])}>
+                <OptionUpdatePage params={Promise.resolve({ id: '7' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByRole('heading', { level: 1 })).toBeEmptyDOMElement();
+    });
 });

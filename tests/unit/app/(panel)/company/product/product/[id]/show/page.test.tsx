@@ -18,7 +18,7 @@ const product = {
     brand: { name: 'Brand 1' },
     barcode: '0000000000011',
     price: { price: 1500 },
-    options: [{ name: { ru: 'Красный', en: 'Red' } }],
+    options: [{ name: { ru: 'Красный', en: 'Red' } }, { name: { ru: 'Большой' } }],
     description: 'Description',
     image_list_thumbs: [
         {
@@ -49,6 +49,7 @@ describe('Company product show page', () => {
         expect(screen.getByText('Shoes | Boots')).toBeInTheDocument();
         expect(screen.getByText('1,500.00')).toBeInTheDocument();
         expect(screen.getByText('Red')).toBeInTheDocument();
+        expect(screen.queryByText('Большой')).not.toBeInTheDocument();
         expect(document.querySelector('img')).toHaveAttribute('src', 'https://example.com/100/a.png');
         expect(screen.queryByRole('link', { name: 'Изменить' })).not.toBeInTheDocument();
     });

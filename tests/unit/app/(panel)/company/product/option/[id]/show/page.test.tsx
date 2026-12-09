@@ -39,4 +39,12 @@ describe('Company option show page', () => {
             '/company/product/option/7/update',
         );
     });
+
+    it('shows an empty title without the name in the current language', async () => {
+        vi.mocked(get).mockResolvedValue({ ...option, name: { ru: 'Маленький' } });
+
+        await renderServer(<OptionShowPage params={Promise.resolve({ id: '7' })} searchParams={Promise.resolve({})} />);
+
+        expect(screen.getByRole('heading', { level: 1 })).toBeEmptyDOMElement();
+    });
 });

@@ -15,7 +15,7 @@ const user = {
     profile: { first_name: 'Ali', last_name: 'Valiev', position: 'Manager' },
     company: { name: 'Larbox' },
     roles: [{ name: 'Employee 1' }],
-    responsible_companies: [],
+    responsible_companies: [{ name: 'Larbox Market' }],
 };
 
 describe('Admin user show page', () => {
@@ -34,6 +34,7 @@ describe('Admin user show page', () => {
         expect(screen.getByText('Valiev')).toBeInTheDocument();
         expect(screen.getByText('Manager')).toBeInTheDocument();
         expect(screen.getByText('Employee 1')).toBeInTheDocument();
+        expect(screen.getByText('Larbox Market')).toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Изменить' })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Войти под пользователем' })).not.toBeInTheDocument();
     });

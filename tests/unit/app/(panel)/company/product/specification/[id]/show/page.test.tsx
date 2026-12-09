@@ -45,4 +45,14 @@ describe('Company specification show page', () => {
             '/company/product/specification/1/update',
         );
     });
+
+    it('shows an empty title without the name in the current language', async () => {
+        vi.mocked(get).mockResolvedValue({ ...specification, name: { ru: 'Размер' } });
+
+        await renderServer(
+            <SpecificationShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />,
+        );
+
+        expect(screen.getByRole('heading', { level: 1 })).toBeEmptyDOMElement();
+    });
 });

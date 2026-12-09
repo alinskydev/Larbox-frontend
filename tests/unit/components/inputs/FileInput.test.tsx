@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import FormScope from '@/components/form/FormScope';
@@ -78,5 +78,19 @@ describe('FileInput', () => {
         expect(document.querySelector('img')?.closest('a')).toHaveAttribute('href', 'https://example.com/a.png');
         expect(screen.getByLabelText('image_list')).toHaveAttribute('name', 'image_list[]');
         expect(document.querySelector('input[name="image_list_old_keys"]')).toHaveValue('[0]');
+    });
+
+    it('shows the old file again when the chosen files are cleared', async () => {
+        render(
+            <FormScope record={{ file: 'https://example.com/file.pdf' }}>
+                <FileInput name="file" />
+            </FormScope>,
+        );
+
+        await userEvent.upload(screen.getByLabelText('file'), new File(['new'], 'new.pdf'));
+        fireEvent.change(screen.getByLabelText('file'), { target: { files: null } });
+
+        expect(screen.getByRole('link', { name: 'Ссылка' })).toBeInTheDocument();
+        expect(screen.queryByText('new.pdf')).not.toBeInTheDocument();
     });
 });

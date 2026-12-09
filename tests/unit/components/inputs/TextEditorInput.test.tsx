@@ -96,4 +96,20 @@ describe('TextEditorInput', () => {
         expect(prompt).toHaveBeenCalledWith('Адрес изображения', 'https://');
         expect(vi.mocked(page.execCommand).mock.calls).toEqual([['createLink', false, 'https://larbox.uz']]);
     });
+
+    it('keeps the value when the frame has no document', async () => {
+        render(
+            <FormScope record={{ content: '<p>Text</p>' }}>
+                <TextEditorInput name="content" />
+            </FormScope>,
+        );
+
+        const frame = screen.getByTitle<HTMLIFrameElement>('content');
+        Object.defineProperty(frame, 'contentDocument', { value: null });
+
+        fireEvent.load(frame);
+        await userEvent.click(screen.getByTitle('Жирный'));
+
+        expect(screen.getByLabelText('content')).toHaveValue('<p>Text</p>');
+    });
 });

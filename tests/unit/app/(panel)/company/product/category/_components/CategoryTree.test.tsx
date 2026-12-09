@@ -11,7 +11,7 @@ const categories = [
             { id: 4, localized_name: 'Sandals', is_deleted: true, children: [] },
         ],
     },
-    { id: 5, localized_name: 'Bags', children: [] },
+    { id: 5, localized_name: 'Bags' },
 ];
 
 describe('CategoryTree', () => {
