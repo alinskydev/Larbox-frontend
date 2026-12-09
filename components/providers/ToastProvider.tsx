@@ -3,6 +3,13 @@
 import { createContext, type ReactNode, use, useRef, useState } from 'react';
 import { useLocale } from '@/components/providers/LocaleProvider';
 
+const colors: Record<ToastColor, string> = {
+    'success': 'bg-teal-700',
+    'error': 'bg-red-700',
+};
+
+const ToastContext = createContext<ShowToast>(() => {});
+
 type ToastColor = 'success' | 'error';
 type ShowToast = (text: string, color?: ToastColor) => void;
 
@@ -11,13 +18,6 @@ interface Toast {
     text: string;
     color: ToastColor;
 }
-
-const colors: Record<ToastColor, string> = {
-    'success': 'bg-teal-700',
-    'error': 'bg-red-700',
-};
-
-const ToastContext = createContext<ShowToast>(() => {});
 
 export function useToast(): ShowToast {
     return use(ToastContext);

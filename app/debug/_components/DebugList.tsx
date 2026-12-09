@@ -6,11 +6,6 @@ import PageHeader from '@/components/elements/PageHeader';
 import BadgeValue, { type BadgeColor } from '@/components/values/particles/BadgeValue';
 import type { DebugEntry } from '@/utils/debug';
 
-interface Props {
-    loadEntries: (count: number) => Promise<DebugEntry[]>;
-    clearEntries: () => Promise<void>;
-}
-
 const methodColors: Record<string, BadgeColor> = {
     'GET': 'gray',
     'POST': 'blue',
@@ -18,6 +13,11 @@ const methodColors: Record<string, BadgeColor> = {
     'PATCH': 'blue',
     'DELETE': 'red',
 };
+
+interface Props {
+    loadEntries: (count: number) => Promise<DebugEntry[]>;
+    clearEntries: () => Promise<void>;
+}
 
 export default function DebugList({ loadEntries, clearEntries }: Props): ReactNode {
     const pageSize = 50;

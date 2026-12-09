@@ -1,5 +1,7 @@
 import type { HttpMethod } from '@/types/request';
 
+export const entries: DebugEntry[] = (globalThis.debugEntries ??= []);
+
 export interface DebugEntry {
     id: string;
     time: string;
@@ -16,8 +18,6 @@ export interface DebugEntry {
 declare global {
     var debugEntries: DebugEntry[] | undefined;
 }
-
-export const entries: DebugEntry[] = (globalThis.debugEntries ??= []);
 
 export async function recordRequest(
     method: HttpMethod,

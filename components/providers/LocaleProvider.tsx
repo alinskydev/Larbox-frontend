@@ -5,6 +5,8 @@ import { defaultLocale, type Locale } from '@/config/app';
 import { type Replacements, replacePlaceholders } from '@/utils/data';
 import type { Enums } from '@/utils/system';
 
+const LocaleContext = createContext<LocaleState>({ locale: defaultLocale, enums: {}, __: (text) => text });
+
 interface LocaleState {
     locale: Locale;
     enums: Enums;
@@ -17,8 +19,6 @@ interface Props {
     enums: Enums;
     children: ReactNode;
 }
-
-const LocaleContext = createContext<LocaleState>({ locale: defaultLocale, enums: {}, __: (text) => text });
 
 export function useLocale(): LocaleState {
     return use(LocaleContext);
