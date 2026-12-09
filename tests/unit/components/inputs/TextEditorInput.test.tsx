@@ -52,6 +52,13 @@ describe('TextEditorInput', () => {
         expect(screen.getByLabelText('content')).toHaveValue('<p>New</p>');
     });
 
+    it('starts empty without the value', () => {
+        render(<TextEditorInput name="content" />);
+
+        expect(screen.getByLabelText('content')).toHaveValue('');
+        expect(screen.getByTitle<HTMLIFrameElement>('content').contentDocument!.body).toBeEmptyDOMElement();
+    });
+
     it('saves the editor without text as empty unless it has media', () => {
         const page = renderEditor();
 

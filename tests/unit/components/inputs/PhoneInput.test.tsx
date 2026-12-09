@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import FormScope from '@/components/form/FormScope';
 import PhoneInput from '@/components/inputs/PhoneInput';
 
@@ -31,5 +31,18 @@ describe('PhoneInput', () => {
         await userEvent.type(screen.getByLabelText('phone'), '9012345678');
 
         expect(screen.getByLabelText('phone')).toHaveValue('90 123 45 67');
+    });
+
+    it('puts the cursor at the end when the browser does not give its position', () => {
+        render(<PhoneInput name="phone" />);
+
+        const input = screen.getByLabelText<HTMLInputElement>('phone');
+        const setSelectionRange = vi.spyOn(input, 'setSelectionRange');
+        Object.defineProperty(input, 'selectionEnd', { get: () => null });
+
+        fireEvent.change(input, { target: { value: '901234567' } });
+
+        expect(input).toHaveValue('90 123 45 67');
+        expect(setSelectionRange).toHaveBeenCalledWith(12, 12);
     });
 });

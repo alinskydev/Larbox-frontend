@@ -63,6 +63,16 @@ describe('RecordInput', () => {
         expect(document.querySelector('input[type="hidden"][name="company_id"]')).toHaveValue('5');
     });
 
+    it('shows the connection error when the search fails', async () => {
+        vi.mocked(searchRecords).mockRejectedValue(new Error('fetch failed'));
+
+        render(<RecordInput name="company_id" url="admin/company/company" urlField="name" />);
+
+        await userEvent.click(screen.getByLabelText('company_id'));
+
+        expect(await screen.findByText('Нет связи с сервером')).toBeInTheDocument();
+    });
+
     it('shows the error of the selected records loading in the toast', async () => {
         vi.mocked(searchRecords).mockResolvedValue({ ok: false, status: 403, data: { message: 'Forbidden' } });
 
