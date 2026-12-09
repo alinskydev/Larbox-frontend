@@ -8,7 +8,7 @@ const users = {
 
 for (const [role, [username = '', password = '']] of Object.entries(users)) {
     setup(`Sign in: ${role}`, async ({ page }) => {
-        const statePath = `e2e/.auth/${role}.json`;
+        const statePath = `tests/e2e/.auth/${role}.json`;
 
         if (existsSync(statePath)) await page.context().addCookies(JSON.parse(readFileSync(statePath, 'utf8')).cookies);
 

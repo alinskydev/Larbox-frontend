@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.use({ storageState: 'e2e/.auth/admin.json' });
+test.use({ storageState: 'tests/e2e/.auth/admin.json' });
 
 test('Filter choice is kept in the URL', async ({ page }) => {
     await page.goto('/admin/company/company');

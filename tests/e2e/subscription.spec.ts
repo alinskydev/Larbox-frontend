@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test.use({ storageState: 'e2e/.auth/admin.json' });
+test.use({ storageState: 'tests/e2e/.auth/admin.json' });
 
 test('Validation errors are shown at their fields', async ({ page }) => {
     await page.goto('/admin/company/subscription/create');

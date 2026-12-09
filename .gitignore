@@ -4,6 +4,6 @@
 *.tsbuildinfo
 
 TASK.md
-/e2e/.auth
+/tests/e2e/.auth
 /test-results
 /playwright-report

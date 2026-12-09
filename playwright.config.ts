@@ -5,7 +5,7 @@ process.loadEnvFile();
 const baseURL = 'http://localhost:3000';
 
 const config: PlaywrightTestConfig = defineConfig({
-    testDir: 'e2e',
+    testDir: 'tests/e2e',
     fullyParallel: true,
     maxFailures: 1,
     reporter: [['list'], ['html', { open: 'never' }]],

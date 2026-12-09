@@ -10,15 +10,19 @@ Next.js (App Router, SSR) client for the Larbox 2 API: authentication and the Co
 
 Production: `npm run build`, then `npm run start`.
 
+## Unit tests
+
+Vitest, tests are in `tests/unit/` and repeat the structure of the project: `utils/query.ts` → `tests/unit/utils/query.test.ts`. `npm test` runs them once, `npx vitest` watches the changes.
+
 ## E2E tests
 
-Playwright against the real backend, tests are in `e2e/`.
+Playwright against the real backend, tests are in `tests/e2e/`.
 
 1. `npx playwright install chromium` once.
 2. Set the `E2E_*` variables in `.env`: the seeded users of the backend (see `.env.example`).
 3. `npm run e2e`. The report is in `playwright-report/`.
 
-The tests open `http://localhost:3000`, the running `npm run dev` is used, otherwise it is started. They need the seeded data of the backend and do not depend on what else is in its database. The sessions are kept in `e2e/.auth/`, a user signs in again only when the session has expired.
+The tests open `http://localhost:3000`, the running `npm run dev` is used, otherwise it is started. They need the seeded data of the backend and do not depend on what else is in its database. The sessions are kept in `tests/e2e/.auth/`, a user signs in again only when the session has expired.
 
 ## Backend → frontend
 
