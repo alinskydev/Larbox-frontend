@@ -4,8 +4,6 @@ import { createContext, type ReactNode, use } from 'react';
 import type { ApiError } from '@/types/response';
 import { dataGet } from '@/utils/data';
 
-const ScopeContext = createContext<Scope>({ record: {}, errors: {}, prefix: '', locale: '' });
-
 interface Scope {
     record: object;
     errors: ApiError['errors'];
@@ -24,6 +22,8 @@ interface InputState<T> {
 interface Props extends Partial<Scope> {
     children: ReactNode;
 }
+
+const ScopeContext = createContext<Scope>({ record: {}, errors: {}, prefix: '', locale: '' });
 
 export function useInput<T>(name: string): InputState<T> {
     const { record, errors, prefix, locale } = use(ScopeContext);

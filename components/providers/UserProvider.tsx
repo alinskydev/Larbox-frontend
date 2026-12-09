@@ -3,8 +3,6 @@
 import { createContext, type ReactNode, use } from 'react';
 import type { CurrentUser } from '@/models/user';
 
-const UserContext = createContext<UserState>({ username: '', isSuperadmin: false, can: () => false });
-
 interface UserState {
     username: string;
     isSuperadmin: boolean;
@@ -15,6 +13,8 @@ interface Props {
     user: CurrentUser;
     children: ReactNode;
 }
+
+const UserContext = createContext<UserState>({ username: '', isSuperadmin: false, can: () => false });
 
 export function useUser(): UserState {
     return use(UserContext);
