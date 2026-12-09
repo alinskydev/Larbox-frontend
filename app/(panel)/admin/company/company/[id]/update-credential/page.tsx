@@ -12,19 +12,20 @@ import { get } from '@/utils/api';
 import { getTranslator } from '@/utils/locale';
 
 export default async function CompanyUpdateCredentialPage({ params }: PageProps): Promise<ReactNode> {
-    const { id } = await params;
     const __ = await getTranslator();
-    const url = `admin/company/company/${id}`;
-    const company = await get<Company>(url, { 'with[]': ['credential'] });
+
+    const url = 'admin/company/company';
+    const { id } = await params;
+    const company = await get<Company>(`${url}/${id}`, { 'with[]': ['credential'] });
 
     return (
         <>
-            <PageHeader title={company.name} backUrl={`/${url}/show`} />
+            <PageHeader title={company.name} backUrl={`/${url}/${id}/show`} />
 
             <Form
                 key={company.updated_at}
-                action={sendRequest.bind(null, 'PATCH', `${url}/update-credential`)}
-                redirectUrl={`/${url}/show`}
+                action={sendRequest.bind(null, 'PATCH', `${url}/${id}/update-credential`)}
+                redirectUrl={`/${url}/${id}/show`}
                 record={company}
             >
                 <FormSection title="Доступ к Store">
