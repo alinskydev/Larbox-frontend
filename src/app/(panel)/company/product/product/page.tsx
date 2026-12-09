@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import ThumbsValue from '@/app/(panel)/company/product/_components/ThumbsValue';
 import Can from '@/components/access/Can';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
@@ -16,6 +15,7 @@ import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import ImageValue from '@/components/values/ImageValue';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
 import type { Product } from '@/lib/models/product';
@@ -72,7 +72,9 @@ export default async function ProductIndexPage({ searchParams }: PageProps): Pro
             <ResourceTable
                 records={products.data}
                 columns={{
-                    'image_list': (product) => <ThumbsValue value={product.image_list_thumbs[0]} />,
+                    'image_list': (product) => (
+                        <ImageValue value={product.image_list_thumbs[0]} path="scaleDown_100.raw" />
+                    ),
                     'name': (product) => <TextValue value={product.full_name} />,
                     'category_id': (product) => <TextValue value={product.category?.full_localized_name} />,
                     'brand_id': (product) => <TextValue value={product.brand?.name} />,

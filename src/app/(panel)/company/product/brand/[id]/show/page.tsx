@@ -1,15 +1,16 @@
 import type { ReactNode } from 'react';
-import ThumbsValue from '@/app/(panel)/company/product/_components/ThumbsValue';
 import Can from '@/components/access/Can';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import FormSection from '@/components/form/FormSection';
 import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import ImagesValue from '@/components/values/ImagesValue';
 import TextValue from '@/components/values/TextValue';
 import type { Brand } from '@/lib/models/product';
 import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
+import { toArray } from '@/lib/utils/data';
 import { getTranslator } from '@/lib/utils/locale';
 
 export default async function BrandShowPage({ params }: PageProps): Promise<ReactNode> {
@@ -34,7 +35,7 @@ export default async function BrandShowPage({ params }: PageProps): Promise<Reac
                     <TextValue value={brand.name} />
                 </ResourceField>
                 <ResourceField name="image">
-                    <ThumbsValue value={brand.image_thumbs} hasZoom />
+                    <ImagesValue value={toArray(brand.image_thumbs)} path="scaleDown_100.raw" hasZoom />
                 </ResourceField>
                 <ResourceField name="created_at">
                     <DateTimeValue value={brand.created_at} />

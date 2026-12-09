@@ -11,7 +11,7 @@ Canonical: `src/lib/models/company.ts`, `src/lib/utils/actions.ts`, `src/lib/uti
 ## Models (`src/lib/models/<module>.ts`)
 - One file per backend module (`company.ts`, `user.ts`), hand-written. Don't propose types generated from an OpenAPI schema (declined by the user).
 - `export interface <Entity> extends Model` with the fields the backend Resource returns, in the order: `id`, foreign keys (`parent_id`, `creator_id`, `company_id`, ...), own fields, `created_at`, `updated_at`; a blank line; relations as optional fields (`parent?: Company | null`, `roles?: Role[]`).
-- Types: nullable columns `T | null`; images `Image` from `@/lib/types/image`; enum values `string`; JSON columns as an interface in the same file (`Credential`) or inline; `record_limits: Record<string, number>`.
+- Types: nullable columns `T | null`; images `Image` from `@/lib/types/image` for both storages (local `scaleDown_100.webp`, external `*_thumbs` with `scaleDown_100.raw`: show them with `path` / `previewName` + `previewPath`); enum values `string`; JSON columns as an interface in the same file (`Credential`) or inline; `record_limits: Record<string, number>`.
 - `Model` (`base.ts`) keeps `id`, `created_at`, `updated_at`, `is_deleted` optional, don't make them required.
 
 ## Types (`src/lib/types/`)

@@ -7,10 +7,12 @@ import InputWrapper, { type InputProps } from '@/components/inputs/particles/Inp
 import { useLocale } from '@/components/providers/LocaleProvider';
 import FileValue from '@/components/values/FileValue';
 import type { Image } from '@/lib/types/image';
-import { toArray } from '@/lib/utils/data';
+import { dataGetText, toArray } from '@/lib/utils/data';
 
 export interface FileInputProps extends InputProps {
     accept?: string;
+    previewName?: string;
+    previewPath?: string;
 }
 
 interface Props extends FileInputProps {
@@ -24,14 +26,17 @@ export default function FileInput({
     hint,
     className,
     accept,
+    previewName = name,
+    previewPath = 'scaleDown_100.webp',
     isMultiple = false,
     isImage = false,
 }: Props): ReactNode {
     const rowClass = 'flex w-full items-center gap-3';
     const imageClass = 'size-20 rounded-lg border border-gray-200 bg-white object-contain';
     const { __ } = useLocale();
-    const input = useInput<Image | string | (Image | string)[]>(name);
-    const [oldFiles, setOldFiles] = useState(toArray(input.value).map((file, key) => ({ key, file })));
+    const input = useInput<unknown>(name);
+    const preview = useInput<Image | string | (Image | string)[]>(previewName);
+    const [oldFiles, setOldFiles] = useState(toArray(preview.value).map((file, key) => ({ key, file })));
     const [newFiles, setNewFiles] = useState<{ name: string; url: string }[]>([]);
 
     const inputName = isMultiple ? `${input.name}[]` : input.name;
@@ -72,7 +77,7 @@ export default function FileInput({
                             <FileValue value={file} number={isMultiple ? key + 1 : undefined} />
                         ) : (
                             <a href={file.original.raw} target="_blank">
-                                <img src={file.scaleDown_100.webp} alt="" className={imageClass} />
+                                <img src={dataGetText(file, previewPath)} alt="" className={imageClass} />
                             </a>
                         )}
                         <Button type="button" onClick={() => remove(key)}>

@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import SeoMetaInput from '@/app/(panel)/company/product/_components/SeoMetaInput';
-import ThumbsInput from '@/app/(panel)/company/product/_components/ThumbsInput';
 import OptionsInput from '@/app/(panel)/company/product/product/_components/OptionsInput';
 import FormSection from '@/components/form/FormSection';
+import ImagesInput from '@/components/inputs/ImagesInput';
 import RecordInput from '@/components/inputs/RecordInput';
 import TextareaInput from '@/components/inputs/TextareaInput';
 import TextInput from '@/components/inputs/TextInput';
@@ -41,7 +41,7 @@ export default function ProductInputs({ isParentDisabled = false }: { isParentDi
             </FormSection>
 
             <FormSection title="Изображения">
-                <ThumbsInput name="image_list" thumbsName="image_list_thumbs" isMultiple />
+                <ImagesInput name="image_list" previewName="image_list_thumbs" previewPath="scaleDown_100.raw" />
             </FormSection>
 
             <FormSection title="Опции">

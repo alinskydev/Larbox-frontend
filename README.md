@@ -113,7 +113,7 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 | Choice from `options` | `SelectInput`, `SearchSelectInput` (with search and `isMultiple`) |
 | Choice from an enum of `common/system` | `EnumSelectInput` (`module`, `enumName`, `values` to offer only some of them) |
 | Records of the API | `RecordInput` (`isMultiple` only with `common/record/*`) |
-| Files | `FileInput`, `FilesInput`, `ImageInput`, `ImagesInput` |
+| Files | `FileInput`, `FilesInput`, `ImageInput`, `ImagesInput`: `previewName` takes the old files from another field, `previewPath` is the size of an image to show, `scaleDown_100.webp` by default |
 | Arrays | `TagsInput` for strings, `RowsInput` for objects |
 | Permissions of a role | `RoutesInput` (`routes`: the tree of `available-routes`) |
 | `localizedRules()` | `LocalizedInput` around any input |
@@ -147,7 +147,7 @@ columns={{
 | Number, date | `NumberValue` (`decimals`: digits after the point, 0 by default), `DateValue`, `DateTimeValue` |
 | Status | `BooleanValue`, `EnumValue` (the label of an enum of `common/system`, `colors` by value), `particles/BadgeValue` (a colored label, `color`) |
 | Link | `LinkValue` (an email too: ``href={`mailto:${email}`}``), `FileValue`, `FilesValue` |
-| Image | `ImageValue`, `ImagesValue`: `path` is the size to show, `scaleDown_100.webp` by default, `hasZoom` opens the original on click |
+| Image | `ImageValue`, `ImagesValue`: `path` is the size to show, `scaleDown_100.webp` by default (the external storage gives `scaleDown_100.raw`), `hasZoom` opens the original on click |
 | Array, object | `ListValue`, `RowsValue` (a table, `columns` as in `ResourceTable`), `JsonValue` |
 | Changed right in the table | `HttpSelectValue`, `HttpSwitchValue`: the new value is sent as `PATCH {url}/{value}`, a switch sends `1` or `0` |
 

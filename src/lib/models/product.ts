@@ -1,12 +1,7 @@
 import type { Model } from '@/lib/models/base';
 import type { Company } from '@/lib/models/company';
 import type { User } from '@/lib/models/user';
-
-export interface Thumbs {
-    original: { raw: string };
-    scaleDown_100: { raw: string };
-    scaleDown_500: { raw: string };
-}
+import type { Image } from '@/lib/types/image';
 
 export type SeoMeta = Record<string, Record<string, string>[]>;
 
@@ -17,7 +12,7 @@ export interface Brand extends Model {
     name: string;
     slug: string;
     image: string | null;
-    image_thumbs: Thumbs | [];
+    image_thumbs: Image | [];
     seo_meta_as_array?: SeoMeta;
     created_at: string;
     updated_at: string;
@@ -96,7 +91,7 @@ export interface Product extends Model {
     description: string | null;
     barcode: string;
     image_list: string[];
-    image_list_thumbs: Thumbs[];
+    image_list_thumbs: Image[];
     stock_quantity?: number;
     seo_meta_as_array?: SeoMeta;
     created_at: string;

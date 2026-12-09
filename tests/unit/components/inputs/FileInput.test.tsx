@@ -50,4 +50,33 @@ describe('FileInput', () => {
         expect(screen.getByRole('link', { name: 'Ссылка №2' })).toBeInTheDocument();
         expect(document.querySelector('input[name="files_old_keys"]')).toHaveValue('[1]');
     });
+
+    it('shows the old images from the preview field by the preview path', () => {
+        const record = {
+            image_list: ['products/a.png'],
+            image_list_thumbs: [
+                {
+                    original: { raw: 'https://example.com/a.png' },
+                    scaleDown_100: { raw: 'https://example.com/100/a.png' },
+                },
+            ],
+        };
+
+        render(
+            <FormScope record={record}>
+                <FileInput
+                    name="image_list"
+                    previewName="image_list_thumbs"
+                    previewPath="scaleDown_100.raw"
+                    isMultiple
+                    isImage
+                />
+            </FormScope>,
+        );
+
+        expect(document.querySelector('img')).toHaveAttribute('src', 'https://example.com/100/a.png');
+        expect(document.querySelector('img')?.closest('a')).toHaveAttribute('href', 'https://example.com/a.png');
+        expect(screen.getByLabelText('image_list')).toHaveAttribute('name', 'image_list[]');
+        expect(document.querySelector('input[name="image_list_old_keys"]')).toHaveValue('[0]');
+    });
 });

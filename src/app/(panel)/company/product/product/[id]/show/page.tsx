@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import ThumbsValue from '@/app/(panel)/company/product/_components/ThumbsValue';
 import Can from '@/components/access/Can';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
@@ -7,6 +6,7 @@ import FormSection from '@/components/form/FormSection';
 import ResourceDownloadButton from '@/components/resource/buttons/ResourceDownloadButton';
 import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import ImagesValue from '@/components/values/ImagesValue';
 import LinkValue from '@/components/values/LinkValue';
 import ListValue from '@/components/values/ListValue';
 import NumberValue from '@/components/values/NumberValue';
@@ -68,7 +68,7 @@ export default async function ProductShowPage({ params }: PageProps): Promise<Re
                     <TextValue value={product.description} />
                 </ResourceField>
                 <ResourceField name="image_list" className="col-span-full">
-                    <ThumbsValue value={product.image_list_thumbs} hasZoom />
+                    <ImagesValue value={product.image_list_thumbs} path="scaleDown_100.raw" hasZoom />
                 </ResourceField>
             </FormSection>
         </>
