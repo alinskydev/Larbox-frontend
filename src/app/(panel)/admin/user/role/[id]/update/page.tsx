@@ -14,8 +14,7 @@ export default async function RoleUpdatePage({ params }: PageProps): Promise<Rea
 
     const url = 'admin/user/role';
     const { id } = await params;
-    const role = await get<Role>(`${url}/${id}`);
-    const routes = await get<RouteTree>(`${url}/available-routes`);
+    const [role, routes] = await Promise.all([get<Role>(`${url}/${id}`), get<RouteTree>(`${url}/available-routes`)]);
 
     return (
         <>

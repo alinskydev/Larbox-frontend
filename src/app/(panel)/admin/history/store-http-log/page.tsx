@@ -23,10 +23,10 @@ export default async function StoreHttpLogIndexPage({ searchParams }: PageProps)
 
     const url = 'admin/history/store-http-log';
     const params = await searchParams;
-    const logs = await get<Paginated<StoreHttpLog>>(url, params);
-    const dictionary = await get<{ enums: { request_paths: { store: Record<string, string> } } }>(
-        'admin/history/dictionary',
-    );
+    const [logs, dictionary] = await Promise.all([
+        get<Paginated<StoreHttpLog>>(url, params),
+        get<{ enums: { request_paths: { store: Record<string, string> } } }>('admin/history/dictionary'),
+    ]);
 
     return (
         <>

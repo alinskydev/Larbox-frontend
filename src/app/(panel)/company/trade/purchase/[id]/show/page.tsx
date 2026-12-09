@@ -25,12 +25,14 @@ export default async function PurchaseShowPage({ params, searchParams }: PagePro
     const productUrl = 'company/trade/purchase-product';
     const { id } = await params;
     const productParams = await searchParams;
-    const purchase = await get<Purchase>(`${url}/${id}`, { 'with[]': ['stock', 'creator.profile'] });
-    const products = await get<Paginated<PurchaseProduct>>(productUrl, {
-        ...productParams,
-        'filter.purchase_id': id,
-        'with[]': ['product'],
-    });
+    const [purchase, products] = await Promise.all([
+        get<Purchase>(`${url}/${id}`, { 'with[]': ['stock', 'creator.profile'] }),
+        get<Paginated<PurchaseProduct>>(productUrl, {
+            ...productParams,
+            'filter.purchase_id': id,
+            'with[]': ['product'],
+        }),
+    ]);
 
     const isPending = purchase.status === 'pending';
 

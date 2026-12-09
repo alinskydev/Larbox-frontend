@@ -24,8 +24,10 @@ export default async function SaleShowPage({ params, searchParams }: PageProps):
     const productUrl = 'company/trade/sale-product';
     const { id } = await params;
     const productParams = await searchParams;
-    const sale = await get<Sale>(`${url}/${id}`, { 'with[]': ['stock', 'creator.profile'] });
-    const products = await get<Paginated<SaleProduct>>(productUrl, { ...productParams, 'filter.sale_id': id });
+    const [sale, products] = await Promise.all([
+        get<Sale>(`${url}/${id}`, { 'with[]': ['stock', 'creator.profile'] }),
+        get<Paginated<SaleProduct>>(productUrl, { ...productParams, 'filter.sale_id': id }),
+    ]);
 
     return (
         <>

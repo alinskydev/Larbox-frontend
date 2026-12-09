@@ -17,12 +17,14 @@ export default async function SpecificationUpdatePage({ params }: PageProps): Pr
 
     const url = 'company/product/specification';
     const { id } = await params;
-    const specification = await get<Specification>(`${url}/${id}`);
-    const options = await get<Paginated<Option>>('company/product/option', {
-        'filter.specification_id': id,
-        'sort[]': ['id'],
-        'page_size': '20',
-    });
+    const [specification, options] = await Promise.all([
+        get<Specification>(`${url}/${id}`),
+        get<Paginated<Option>>('company/product/option', {
+            'filter.specification_id': id,
+            'sort[]': ['id'],
+            'page_size': '20',
+        }),
+    ]);
 
     return (
         <Can permission={`${url}/update`} redirectUrl="/common/forbidden">
