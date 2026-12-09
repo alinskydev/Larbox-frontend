@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import EnumSelectInput from '@/app/(panel)/company/trade/_components/EnumSelectInput';
 import Can from '@/components/access/Can';
 import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import FormSection from '@/components/form/FormSection';
 import SubmitButton from '@/components/form/SubmitButton';
+import EnumSelectInput from '@/components/inputs/EnumSelectInput';
 import RecordInput from '@/components/inputs/RecordInput';
 import RowsInput from '@/components/inputs/RowsInput';
 import TextInput from '@/components/inputs/TextInput';

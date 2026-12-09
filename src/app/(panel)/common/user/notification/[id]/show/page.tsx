@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import NotificationTypeValue from '@/app/(panel)/common/user/notification/_components/NotificationTypeValue';
 import PageHeader from '@/components/elements/PageHeader';
 import FormSection from '@/components/form/FormSection';
 import ResourceDownloadButton from '@/components/resource/buttons/ResourceDownloadButton';
 import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import EnumValue from '@/components/values/EnumValue';
 import TextValue from '@/components/values/TextValue';
 import type { Notification } from '@/lib/models/user';
 import type { PageProps } from '@/lib/types/props';
@@ -30,7 +30,7 @@ export default async function NotificationShowPage({ params }: PageProps): Promi
 
             <FormSection title="Основное">
                 <ResourceField name="type">
-                    <NotificationTypeValue value={notification.type} />
+                    <EnumValue value={notification.type} module="User" enumName="NotificationType" />
                 </ResourceField>
                 <ResourceField name="created_at">
                     <DateTimeValue value={notification.created_at} />

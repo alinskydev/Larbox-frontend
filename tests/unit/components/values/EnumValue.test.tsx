@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import EnumValue from '@/app/(panel)/company/trade/_components/EnumValue';
+import EnumValue from '@/components/values/EnumValue';
 import LocaleProvider from '@/components/providers/LocaleProvider';
 
 const enums = { Trade: { PurchaseStatus: { pending: 'Ожидает', completed: 'Завершено' } } };

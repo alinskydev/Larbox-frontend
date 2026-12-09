@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import NotificationTypeValue from '@/app/(panel)/common/user/notification/_components/NotificationTypeValue';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import SelectInput from '@/components/inputs/SelectInput';
@@ -9,6 +8,7 @@ import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import BooleanValue from '@/components/values/BooleanValue';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import EnumValue from '@/components/values/EnumValue';
 import LongTextValue from '@/components/values/LongTextValue';
 import type { Notification } from '@/lib/models/user';
 import type { PageProps } from '@/lib/types/props';
@@ -43,7 +43,9 @@ export default async function NotificationIndexPage({ searchParams }: PageProps)
                 records={notifications.data}
                 columns={{
                     'created_at': (notification) => <DateTimeValue value={notification.created_at} />,
-                    'type': (notification) => <NotificationTypeValue value={notification.type} />,
+                    'type': (notification) => (
+                        <EnumValue value={notification.type} module="User" enumName="NotificationType" />
+                    ),
                     'text': (notification) => <LongTextValue value={notification.text} />,
                     'is_seen': (notification) => <BooleanValue value={notification.is_seen} />,
                 }}

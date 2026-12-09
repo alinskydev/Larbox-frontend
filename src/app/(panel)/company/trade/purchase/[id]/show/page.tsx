@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import EnumValue from '@/app/(panel)/company/trade/_components/EnumValue';
 import RemoveProductButton from '@/app/(panel)/company/trade/purchase/_components/RemoveProductButton';
 import Can from '@/components/access/Can';
 import Button from '@/components/elements/Button';
@@ -11,6 +10,7 @@ import ResourceField from '@/components/resource/ResourceField';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import EnumValue from '@/components/values/EnumValue';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
 import type { Purchase, PurchaseProduct } from '@/lib/models/trade';

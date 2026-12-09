@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
-import RecordActionTypeInput from '@/app/(panel)/company/audit/record-action/_components/RecordActionTypeInput';
-import RecordActionTypeValue from '@/app/(panel)/company/audit/record-action/_components/RecordActionTypeValue';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import DateInput from '@/components/inputs/DateInput';
+import EnumSelectInput from '@/components/inputs/EnumSelectInput';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
@@ -11,6 +10,7 @@ import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import EnumValue from '@/components/values/EnumValue';
 import TextValue from '@/components/values/TextValue';
 import type { RecordAction } from '@/lib/models/audit';
 import type { PageProps } from '@/lib/types/props';
@@ -36,7 +36,7 @@ export default async function RecordActionIndexPage({ searchParams }: PageProps)
                     options={{ 'product': 'Товар', 'product_specification': 'Характеристика', 'user': 'Пользователь' }}
                 />
                 <TextInput name="filter.auditable_id" type="number" />
-                <RecordActionTypeInput name="filter.type" />
+                <EnumSelectInput name="filter.type" module="Audit" enumName="RecordActionType" emptyText="Все" />
                 <DateInput name="filter.created_at.0" label="Дата от" />
                 <DateInput name="filter.created_at.1" label="Дата до" />
                 <Button>{__('Найти')}</Button>
@@ -48,7 +48,9 @@ export default async function RecordActionIndexPage({ searchParams }: PageProps)
             <ResourceTable
                 records={recordActions.data}
                 columns={{
-                    'type': (recordAction) => <RecordActionTypeValue value={recordAction.type} />,
+                    'type': (recordAction) => (
+                        <EnumValue value={recordAction.type} module="Audit" enumName="RecordActionType" />
+                    ),
                     'auditable_id': (recordAction) => <TextValue value={recordAction.auditable_id} />,
                     'creator_id': (recordAction) => <TextValue value={recordAction.creator?.profile?.full_name} />,
                     'created_at': (recordAction) => <DateTimeValue value={recordAction.created_at} />,

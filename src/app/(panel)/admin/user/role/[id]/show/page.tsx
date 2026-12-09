@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
-import UserTypeValue from '@/app/(panel)/admin/user/_components/UserTypeValue';
 import SuperadminOnly from '@/components/access/SuperadminOnly';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import FormSection from '@/components/form/FormSection';
 import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import EnumValue from '@/components/values/EnumValue';
 import ListValue from '@/components/values/ListValue';
 import TextValue from '@/components/values/TextValue';
 import type { Role } from '@/lib/models/user';
@@ -35,7 +35,7 @@ export default async function RoleShowPage({ params }: PageProps): Promise<React
                     <TextValue value={role.name} />
                 </ResourceField>
                 <ResourceField name="type">
-                    <UserTypeValue value={role.type} />
+                    <EnumValue value={role.type} module="User" enumName="UserType" />
                 </ResourceField>
                 <ResourceField name="created_at">
                     <DateTimeValue value={role.created_at} />

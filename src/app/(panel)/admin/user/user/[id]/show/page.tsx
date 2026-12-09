@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import UserTypeValue from '@/app/(panel)/admin/user/_components/UserTypeValue';
 import AuthAsButton from '@/app/(panel)/admin/user/user/_components/AuthAsButton';
 import SuperadminOnly from '@/components/access/SuperadminOnly';
 import Button from '@/components/elements/Button';
@@ -7,6 +6,7 @@ import PageHeader from '@/components/elements/PageHeader';
 import FormSection from '@/components/form/FormSection';
 import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import EnumValue from '@/components/values/EnumValue';
 import LinkValue from '@/components/values/LinkValue';
 import ListValue from '@/components/values/ListValue';
 import TextValue from '@/components/values/TextValue';
@@ -45,7 +45,7 @@ export default async function UserShowPage({ params }: PageProps): Promise<React
                     <LinkValue value={user.phone} href={`tel:+${user.phone}`} />
                 </ResourceField>
                 <ResourceField name="type">
-                    <UserTypeValue value={user.type} />
+                    <EnumValue value={user.type} module="User" enumName="UserType" />
                 </ResourceField>
                 <ResourceField name="company_id">
                     <TextValue value={user.company?.name} />

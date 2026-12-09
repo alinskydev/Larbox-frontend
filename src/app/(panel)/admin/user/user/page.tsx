@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
-import UserTypeInput from '@/app/(panel)/admin/user/_components/UserTypeInput';
-import UserTypeValue from '@/app/(panel)/admin/user/_components/UserTypeValue';
 import SuperadminOnly from '@/components/access/SuperadminOnly';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
+import EnumSelectInput from '@/components/inputs/EnumSelectInput';
 import RecordInput from '@/components/inputs/RecordInput';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
@@ -12,6 +11,7 @@ import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import EnumValue from '@/components/values/EnumValue';
 import LinkValue from '@/components/values/LinkValue';
 import TextValue from '@/components/values/TextValue';
 import type { User } from '@/lib/models/user';
@@ -41,7 +41,7 @@ export default async function UserIndexPage({ searchParams }: PageProps): Promis
             <ResourceFilters params={params}>
                 <TextInput name="filter.username_or_phone" />
                 <TextInput name="filter.full_name" />
-                <UserTypeInput name="filter.type" emptyText="Все" />
+                <EnumSelectInput module="User" enumName="UserType" name="filter.type" emptyText="Все" />
                 <RecordInput name="filter.company_id" url="common/record/company" urlField="value" />
                 <SuperadminOnly>
                     <SelectInput
@@ -63,7 +63,7 @@ export default async function UserIndexPage({ searchParams }: PageProps): Promis
                     'username': (user) => <LinkValue value={user.username} href={`mailto:${user.username}`} />,
                     'profile.full_name': (user) => <TextValue value={user.profile?.full_name.trim()} />,
                     'phone': (user) => <TextValue value={user.phone} />,
-                    'type': (user) => <UserTypeValue value={user.type} />,
+                    'type': (user) => <EnumValue value={user.type} module="User" enumName="UserType" />,
                     'company_id': (user) => <TextValue value={user.company?.name} />,
                     'created_at': (user) => <DateTimeValue value={user.created_at} />,
                 }}

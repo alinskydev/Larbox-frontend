@@ -1,15 +1,15 @@
 import type { ReactNode } from 'react';
-import EnumSelectInput from '@/app/(panel)/company/trade/_components/EnumSelectInput';
-import EnumValue from '@/app/(panel)/company/trade/_components/EnumValue';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import DateInput from '@/components/inputs/DateInput';
+import EnumSelectInput from '@/components/inputs/EnumSelectInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import EnumValue from '@/components/values/EnumValue';
 import LinkValue from '@/components/values/LinkValue';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';

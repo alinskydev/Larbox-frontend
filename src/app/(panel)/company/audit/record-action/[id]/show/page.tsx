@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import RecordActionTypeValue from '@/app/(panel)/company/audit/record-action/_components/RecordActionTypeValue';
 import PageHeader from '@/components/elements/PageHeader';
 import FormSection from '@/components/form/FormSection';
 import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import EnumValue from '@/components/values/EnumValue';
 import JsonValue from '@/components/values/JsonValue';
 import TextValue from '@/components/values/TextValue';
 import type { RecordAction } from '@/lib/models/audit';
@@ -24,7 +24,7 @@ export default async function RecordActionShowPage({ params }: PageProps): Promi
 
             <FormSection title="Основное">
                 <ResourceField name="type">
-                    <RecordActionTypeValue value={recordAction.type} />
+                    <EnumValue value={recordAction.type} module="Audit" enumName="RecordActionType" />
                 </ResourceField>
                 <ResourceField name="auditable_id">
                     <TextValue value={recordAction.auditable_id} />

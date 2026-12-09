@@ -111,6 +111,7 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 | Date, time | `DateInput`, `DateTimeInput`, `TimeInput` |
 | Yes / no, not for filters | `CheckboxInput`, `SwitchInput` |
 | Choice from `options` | `SelectInput`, `SearchSelectInput` (with search and `isMultiple`) |
+| Choice from an enum of `common/system` | `EnumSelectInput` (`module`, `enumName`, `values` to offer only some of them) |
 | Records of the API | `RecordInput` (`isMultiple` only with `common/record/*`) |
 | Files | `FileInput`, `FilesInput`, `ImageInput`, `ImagesInput` |
 | Arrays | `TagsInput` for strings, `RowsInput` for objects |
@@ -144,7 +145,7 @@ columns={{
 | --- | --- |
 | Text | `TextValue`, `LongTextValue`, `LocalizedValue`, `HtmlValue` |
 | Number, date | `NumberValue` (`decimals`: digits after the point, 0 by default), `DateValue`, `DateTimeValue` |
-| Status | `BooleanValue`, `particles/BadgeValue` (a colored label, `color`) |
+| Status | `BooleanValue`, `EnumValue` (the label of an enum of `common/system`, `colors` by value), `particles/BadgeValue` (a colored label, `color`) |
 | Link | `LinkValue` (an email too: ``href={`mailto:${email}`}``), `FileValue`, `FilesValue` |
 | Image | `ImageValue`, `ImagesValue`: `path` is the size to show, `scaleDown_100.webp` by default, `hasZoom` opens the original on click |
 | Array, object | `ListValue`, `RowsValue` (a table, `columns` as in `ResourceTable`), `JsonValue` |
