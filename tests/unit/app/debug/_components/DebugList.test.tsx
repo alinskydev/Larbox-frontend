@@ -28,6 +28,15 @@ describe('DebugList', () => {
         expect(screen.queryByRole('button', { name: 'Показать ещё' })).not.toBeInTheDocument();
     });
 
+    it('highlights the system request', async () => {
+        const systemEntry = { ...entry, id: '2', path: 'common/system' };
+
+        render(<DebugList loadEntries={vi.fn().mockResolvedValue([entry, systemEntry])} clearEntries={vi.fn()} />);
+
+        expect((await screen.findByText('common/system')).closest('summary')).toHaveClass('bg-teal-50');
+        expect(screen.getByText('admin/company/company').closest('summary')).not.toHaveClass('bg-teal-50');
+    });
+
     it('loads more requests when the page is full', async () => {
         const entries = Array.from({ length: 50 }, (_, index) => ({ ...entry, id: String(index) }));
         const loadEntries = vi.fn().mockResolvedValue(entries);

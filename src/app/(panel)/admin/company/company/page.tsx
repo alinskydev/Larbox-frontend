@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Can from '@/components/access/Can';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
+import RecordInput from '@/components/inputs/RecordInput';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
@@ -50,6 +51,7 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
                     emptyText="Все"
                     options={{ '1': 'Только головные', '0': 'Только дочерние' }}
                 />
+                <RecordInput name="filter.subscription_id" url="admin/company/subscription" urlField="name" />
                 <ResourceDeletedFilter url={url} />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">

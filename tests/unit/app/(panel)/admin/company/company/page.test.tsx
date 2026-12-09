@@ -1,9 +1,10 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import CompanyIndexPage from '@/app/(panel)/admin/company/company/page';
 import UserProvider from '@/components/providers/UserProvider';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
+import { searchRecords } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 
 const companies = {
@@ -23,19 +24,29 @@ const companies = {
 describe('Admin company index page', () => {
     it('requests the companies by the filters and shows them', async () => {
         vi.mocked(get).mockResolvedValue(companies);
+        vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [{ id: 2, name: 'Premium' }] });
 
         await renderServer(
             <CompanyIndexPage
                 params={Promise.resolve({ id: '' })}
-                searchParams={Promise.resolve({ 'filter.name': 'Lar' })}
+                searchParams={Promise.resolve({ 'filter.name': 'Lar', 'filter.subscription_id': '2' })}
             />,
         );
 
         expect(get).toHaveBeenCalledWith('admin/company/company', {
             'filter.name': 'Lar',
+            'filter.subscription_id': '2',
             'with[]': ['parent', 'subscription', 'director.profile'],
         });
         expect(screen.getByLabelText('name')).toHaveValue('Lar');
+        await waitFor(() => expect(screen.getByLabelText('subscription_id')).toHaveAttribute('placeholder', 'Premium'));
+        expect(searchRecords).toHaveBeenCalledWith(
+            'admin/company/subscription',
+            'name',
+            { 'filter.id': ['2'] },
+            undefined,
+            undefined,
+        );
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/admin/company/company');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent(
             'LarboxHoldingPremiumdirector@local.host09.12.2026 10:00:00',

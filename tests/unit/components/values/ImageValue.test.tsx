@@ -12,6 +12,7 @@ describe('ImageValue', () => {
         const { container } = render(<ImageValue value={image} path="original.raw" />);
 
         expect(container.querySelector('img')).toHaveAttribute('src', 'https://example.com/original.jpg');
+        expect(container.querySelector('img')).toHaveAttribute('loading', 'lazy');
         expect(screen.queryByRole('button')).not.toBeInTheDocument();
     });
 

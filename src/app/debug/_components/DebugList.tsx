@@ -22,6 +22,7 @@ const methodColors: Record<string, BadgeColor> = {
 export default function DebugList({ loadEntries, clearEntries }: Props): ReactNode {
     const pageSize = 50;
     const rowClass = 'grid grid-cols-[4rem_3rem_4.5rem_1fr_auto] items-center justify-items-start gap-3 px-4 py-3';
+    const systemClass = 'bg-teal-50 font-medium';
     const [entries, setEntries] = useState<DebugEntry[]>([]);
     const [count, setCount] = useState(pageSize);
 
@@ -51,7 +52,9 @@ export default function DebugList({ loadEntries, clearEntries }: Props): ReactNo
             <div className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white shadow-xs">
                 {entries.map((entry) => (
                     <details key={entry.id}>
-                        <summary className={`${rowClass} cursor-pointer hover:bg-gray-50`}>
+                        <summary
+                            className={`${rowClass} cursor-pointer hover:bg-gray-50 ${entry.path === 'common/system' ? systemClass : ''}`}
+                        >
                             <span className="text-gray-600">{entry.time}</span>
                             <BadgeValue value={entry.status} color={entry.status < 400 ? 'green' : 'red'} />
                             <BadgeValue value={entry.method} color={methodColors[entry.method]} />

@@ -21,7 +21,7 @@ export default function ImageValue({
 
     if (!value) return null;
 
-    const image = <img src={dataGetText(value, path)} alt="" className="size-9 object-contain" />;
+    const image = <img loading="lazy" src={dataGetText(value, path)} alt="" className="size-9 object-contain" />;
 
     if (!hasZoom) return image;
 
