@@ -1,23 +1,45 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import NotificationCreatePage from '@/app/(panel)/admin/user/notification/create/page';
+import LocaleProvider from '@/components/providers/LocaleProvider';
 import { renderServer } from '@tests/unit/server';
 import { sendRequest } from '@/lib/utils/actions';
+
+const enums = {
+    User: {
+        NotificationType: {
+            announcement: 'Объявление',
+            message: 'Сообщение',
+            excel_export_completed: 'Экспорт завершён',
+        },
+    },
+};
 
 describe('Admin notification create page', () => {
     it('sends the notification to the filtered users and returns to the users', async () => {
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
-        await renderServer(<NotificationCreatePage />);
+        await renderServer(
+            <LocaleProvider locale="ru" translations={{}} enums={enums}>
+                <NotificationCreatePage />
+            </LocaleProvider>,
+        );
+
+        const typeInput = screen.getByLabelText('type', { selector: 'select[name="type"]' });
 
         expect(screen.getByRole('heading', { name: 'Новое уведомление' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Назад/ })).toHaveAttribute('href', '/admin/user/user');
         expect(screen.getByText('Получатели')).toBeInTheDocument();
         expect(screen.getByLabelText('company_id')).toBeInTheDocument();
+        expect(
+            within(typeInput)
+                .getAllByRole('option')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['Не выбрано', 'Объявление', 'Сообщение']);
 
-        await userEvent.selectOptions(screen.getByLabelText('type', { selector: 'select[name="type"]' }), 'message');
+        await userEvent.selectOptions(typeInput, 'message');
         await userEvent.type(screen.getByLabelText('text'), 'Hello');
         await userEvent.click(screen.getByRole('button', { name: 'Отправить' }));
 
