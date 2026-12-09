@@ -6,6 +6,12 @@ const config: ViteUserConfig = defineConfig({
     },
     test: {
         dir: 'tests/unit',
+        bail: 1,
+        clearMocks: true,
+        restoreMocks: true,
+        unstubEnvs: true,
+        environment: 'jsdom',
+        setupFiles: ['tests/unit/setup.ts'],
     },
 });
 

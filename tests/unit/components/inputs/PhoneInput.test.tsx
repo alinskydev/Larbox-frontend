@@ -1,0 +1,35 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import FormScope from '@/components/form/FormScope';
+import PhoneInput from '@/components/inputs/PhoneInput';
+
+describe('PhoneInput', () => {
+    it('shows the API phone without the country code', () => {
+        render(
+            <FormScope record={{ phone: '123' }}>
+                <PhoneInput name="phone" />
+            </FormScope>,
+        );
+
+        expect(screen.getByLabelText('phone')).toHaveValue('90 123 45 67');
+        expect(document.querySelector('input[type="hidden"][name="phone"]')).toHaveValue('998901234567');
+    });
+
+    it('puts the spaces while typing and sends the phone with the country code', async () => {
+        render(<PhoneInput name="phone" />);
+
+        await userEvent.type(screen.getByLabelText('phone'), '901234567');
+
+        expect(screen.getByLabelText('phone')).toHaveValue('90 123 45 67');
+        expect(document.querySelector('input[type="hidden"][name="phone"]')).toHaveValue('998901234567');
+    });
+
+    it('ignores the digits after the ninth one', async () => {
+        render(<PhoneInput name="phone" />);
+
+        await userEvent.type(screen.getByLabelText('phone'), '9012345678');
+
+        expect(screen.getByLabelText('phone')).toHaveValue('90 123 45 67');
+    });
+});

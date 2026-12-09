@@ -1,0 +1,48 @@
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { afterEach, vi } from 'vitest';
+
+const cookieValues = vi.hoisted(() => new Map<string, string>());
+
+vi.mock('next/headers', () => {
+    const cookieStore = {
+        get: (name: string) => (cookieValues.has(name) ? { name, value: cookieValues.get(name) } : undefined),
+        set: vi.fn((name: string, value: string) => cookieValues.set(name, value)),
+        delete: vi.fn((name: string) => cookieValues.delete(name)),
+    };
+
+    return { cookies: async () => cookieStore, headers: vi.fn(async () => new Headers()) };
+});
+
+vi.mock('next/navigation', () => {
+    const router = { replace: vi.fn() };
+
+    return { notFound: vi.fn(), redirect: vi.fn(), usePathname: vi.fn(() => '/'), useRouter: () => router };
+});
+
+vi.mock('@/utils/api', () => ({
+    get: vi.fn(),
+    request: vi.fn(),
+}));
+
+vi.mock('@/utils/actions', () => ({
+    logout: vi.fn(),
+    searchRecords: vi.fn(),
+    sendRequest: vi.fn(),
+    setLocale: vi.fn(),
+}));
+
+vi.mock('@/utils/locale', () => ({
+    getLocale: async () => 'en',
+    getTranslations: async () => ({}),
+    getTranslator: async () => (text: string) => text,
+}));
+
+Element.prototype.scrollIntoView = vi.fn();
+URL.createObjectURL = vi.fn((file: File) => `blob:${file.name}`);
+URL.revokeObjectURL = vi.fn();
+
+afterEach(() => {
+    cleanup();
+    cookieValues.clear();
+});

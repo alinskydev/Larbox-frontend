@@ -1,0 +1,46 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import CompanyIndexPage from '@/app/(panel)/company/company/company/page';
+import UserProvider from '@/components/providers/UserProvider';
+import { renderServer } from '@/tests/unit/server';
+import { createUser } from '@/tests/unit/user';
+import { get } from '@/utils/api';
+
+const companies = {
+    data: [{ id: 1, name: 'Larbox', address: 'Tashkent', director: { username: 'director@local.host' } }],
+    meta: { current_page: 1, last_page: 1, total: 1 },
+};
+
+describe('Company index page', () => {
+    it('requests the companies by the filters and shows them', async () => {
+        vi.mocked(get).mockResolvedValue(companies);
+
+        await renderServer(
+            <CompanyIndexPage
+                params={Promise.resolve({ id: '' })}
+                searchParams={Promise.resolve({ 'filter.is_root': '0' })}
+            />,
+        );
+
+        expect(get).toHaveBeenCalledWith('company/company/company', {
+            'filter.is_root': '0',
+            'with[]': ['parent', 'subscription', 'director.profile'],
+        });
+        expect(screen.getByLabelText('Головные и дочерние')).toHaveValue('0');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('LarboxTashkentdirector@local.host');
+        expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
+    });
+
+    it('shows the row actions by the permissions', async () => {
+        vi.mocked(get).mockResolvedValue(companies);
+
+        await renderServer(
+            <UserProvider user={createUser(['company.company.company.show', 'company.company.company.update'])}>
+                <CompanyIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/company/company/company/1/show');
+        expect(screen.getByTitle('Изменить')).toHaveAttribute('href', '/company/company/company/1/update');
+    });
+});

@@ -1,0 +1,48 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { entries, recordRequest } from '@/utils/debug';
+
+beforeEach(() => {
+    entries.splice(0);
+});
+
+describe('recordRequest', () => {
+    it('records the request with the method from the form and the formatted response', async () => {
+        const body = new FormData();
+        body.append('_method', 'PUT');
+        body.append('name', 'Larbox');
+
+        await recordRequest(
+            'POST',
+            'admin/company/company/1?with[]=credential',
+            { 'Accept-Language': 'en' },
+            Response.json({ id: 1 }),
+            120,
+            body,
+        );
+
+        expect(entries[0]).toMatchObject({
+            method: 'PUT',
+            path: 'admin/company/company/1',
+            requestHeaders: 'Accept-Language: en',
+            params: 'with[]: credential\n_method: PUT\nname: Larbox',
+            status: 200,
+            duration: 120,
+            response: '{\n    "id": 1\n}',
+        });
+    });
+
+    it('keeps the response that is not JSON as it is', async () => {
+        await recordRequest('GET', 'common/system', {}, new Response('<h1>Error</h1>', { status: 500 }), 5);
+
+        expect(entries[0]).toMatchObject({ method: 'GET', status: 500, response: '<h1>Error</h1>' });
+    });
+
+    it('keeps the last 500 requests with the newest first', async () => {
+        for (let index = 0; index <= 500; index++) {
+            await recordRequest('GET', `common/system/${index}`, {}, new Response(''), 0);
+        }
+
+        expect(entries).toHaveLength(500);
+        expect(entries[0]?.path).toBe('common/system/500');
+    });
+});

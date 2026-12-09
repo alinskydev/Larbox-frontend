@@ -1,0 +1,35 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import UserProvider from '@/components/providers/UserProvider';
+import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
+import { createUser } from '@/tests/unit/user';
+
+const user = createUser(['admin.company.company.show']);
+
+describe('ResourceShowButton', () => {
+    it('links to the record page with the permission', async () => {
+        render(
+            <UserProvider user={user}>
+                {await ResourceShowButton({ url: 'admin/company/company', record: { id: 1 } })}
+            </UserProvider>,
+        );
+
+        expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/admin/company/company/1/show');
+    });
+
+    it('is hidden for the deleted record', async () => {
+        render(
+            <UserProvider user={user}>
+                {await ResourceShowButton({ url: 'admin/company/company', record: { id: 1, is_deleted: true } })}
+            </UserProvider>,
+        );
+
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+    });
+
+    it('is hidden without the permission', async () => {
+        render(await ResourceShowButton({ url: 'admin/company/company', record: { id: 1 } }));
+
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+    });
+});

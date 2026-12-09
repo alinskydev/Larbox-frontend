@@ -1,0 +1,26 @@
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useRouter } from 'next/navigation';
+import { describe, expect, it, vi } from 'vitest';
+import ResetPasswordCompletePage from '@/app/common/auth/reset-password/complete/page';
+import { apiUrl } from '@/config/app';
+import { renderServer } from '@/tests/unit/server';
+import { saveToken } from '@/utils/actions';
+
+describe('Reset password complete page', () => {
+    it('changes the password, signs in and opens the home page', async () => {
+        const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ token: '1|token' }));
+
+        await renderServer(<ResetPasswordCompletePage />);
+
+        await userEvent.type(screen.getByLabelText('username'), 'admin@local.host');
+        await userEvent.type(screen.getByLabelText('code'), '123456');
+        await userEvent.type(screen.getByLabelText('password'), 'secret');
+        await userEvent.type(screen.getByLabelText('password_confirmation'), 'secret');
+        await userEvent.click(screen.getByRole('button', { name: 'Изменить пароль' }));
+
+        await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/'));
+        expect(fetch.mock.calls[0]?.[0]).toBe(`${apiUrl}/common/auth/reset-password/complete`);
+        expect(saveToken).toHaveBeenCalledWith('1|token');
+    });
+});
