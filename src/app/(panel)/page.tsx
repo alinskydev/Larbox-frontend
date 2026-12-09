@@ -1,19 +1,17 @@
-'use client';
+import type { ReactNode } from 'react';
+import PageHeader from '@/components/elements/PageHeader';
+import { getTranslator } from '@/lib/utils/locale';
 
-import { useRouter } from 'next/navigation';
-import { type ReactNode, useEffect } from 'react';
-import { useUser } from '@/components/providers/UserProvider';
-import { menu } from '@/lib/config/menu';
+export default async function HomePage(): Promise<ReactNode> {
+    const __ = await getTranslator();
 
-export default function HomePage(): ReactNode {
-    const { can } = useUser();
-    const router = useRouter();
+    return (
+        <>
+            <PageHeader title={__('Добро пожаловать')} />
 
-    useEffect(() => {
-        const url = Object.keys(menu).find((url) => can(`${url}/index`));
-
-        router.replace(url ? `/${url}` : '/common/forbidden');
-    }, []);
-
-    return null;
+            <div className="rounded-xl border border-gray-200 bg-white p-5 text-gray-600 shadow-xs md:p-6">
+                {__('Выберите раздел в меню, чтобы начать работу')}
+            </div>
+        </>
+    );
 }

@@ -13,7 +13,6 @@ for (const [role, [username = '', password = '']] of Object.entries(users)) {
         if (existsSync(statePath)) await page.context().addCookies(JSON.parse(readFileSync(statePath, 'utf8')).cookies);
 
         await page.goto('/');
-        await page.waitForURL((url) => url.pathname !== '/');
 
         if (page.url().includes('/common/auth/login')) {
             await page.getByLabel('username', { exact: true }).fill(username);
