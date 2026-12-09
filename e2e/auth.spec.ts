@@ -8,7 +8,7 @@ test('Guest is redirected to the sign-in page', async ({ page }) => {
 
 test('Sign-in error is shown at the field', async ({ page }) => {
     await page.goto('/common/auth/login');
-    await page.getByLabel('username', { exact: true }).fill(process.env.E2E_ADMIN_USERNAME ?? '');
+    await page.getByLabel('username', { exact: true }).fill(`unknown-${Date.now()}@local.host`);
     await page.getByLabel('password', { exact: true }).fill('wrong-password');
     await page.getByRole('button', { name: 'Войти' }).click();
 

@@ -1,4 +1,5 @@
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { request } from '@/utils/api';
 
 export type Enums = Record<string, Record<string, Record<string, string>>>;
@@ -14,7 +15,7 @@ interface System {
 export async function getSystem(): Promise<System> {
     const emptySystem: System = { enums: {}, translations: { fields: {} } };
     const cookieStore = await cookies();
-    const isGuest = !cookieStore.has('token');
+    const isGuest = !cookieStore.get('token')?.value;
 
     if (isGuest) return emptySystem;
 
@@ -22,5 +23,7 @@ export async function getSystem(): Promise<System> {
 
     if (ok) return data;
 
-    return { ...emptySystem, isFailed: status !== 401 };
+    if (status === 401) redirect('/common/auth/login');
+
+    return { ...emptySystem, isFailed: true };
 }

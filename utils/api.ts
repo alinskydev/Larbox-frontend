@@ -37,6 +37,11 @@ export async function request<T>(
 }
 
 export async function get<T>(url: string, params: Params = {}): Promise<T> {
+    const cookieStore = await cookies();
+    const isGuest = !cookieStore.get('token')?.value;
+
+    if (isGuest) redirect('/common/auth/login');
+
     const { ok, status, data } = await request<T>('GET', `${url}?${toApiQuery(params)}`);
 
     if (ok) return data;
