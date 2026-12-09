@@ -24,4 +24,11 @@ describe('Error page', () => {
         expect(screen.queryByText('1234567890')).not.toBeInTheDocument();
         expect(screen.getByRole('heading', { name: 'Не удалось загрузить страницу' })).toBeInTheDocument();
     });
+
+    it('shows the page for the error without the digest', () => {
+        render(<ErrorPage error={new Error('Client error')} retry={vi.fn()} />);
+
+        expect(screen.getByRole('heading', { name: 'Не удалось загрузить страницу' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Попробовать снова' })).toBeInTheDocument();
+    });
 });

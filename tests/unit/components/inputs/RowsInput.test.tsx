@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import FormScope from '@/components/form/FormScope';
 import RowsInput from '@/components/inputs/RowsInput';
 import TextInput from '@/components/inputs/TextInput';
@@ -53,5 +53,47 @@ describe('RowsInput', () => {
 
         expect(getTitles().map(({ value }) => value)).toEqual(['Second', 'First']);
         expect(getTitles().map(({ name }) => name)).toEqual(['rows.0.title', 'rows.1.title']);
+    });
+
+    it('does not move a row beyond the list or by other keys', async () => {
+        renderRows();
+
+        screen.getAllByTitle('Перетащите или нажмите ↑ ↓')[0]!.focus();
+        await userEvent.keyboard('{ArrowUp}{ArrowLeft}');
+
+        expect(getTitles().map(({ value }) => value)).toEqual(['First', 'Second']);
+    });
+
+    it('moves a row by dragging until the pointer is released', () => {
+        renderRows();
+
+        const handle = screen.getAllByTitle('Перетащите или нажмите ↑ ↓')[0]!;
+        const list = handle.parentElement!.parentElement!;
+        list.setPointerCapture = vi.fn();
+
+        fireEvent.pointerDown(handle, { button: 0, pointerId: 1 });
+        fireEvent.pointerMove(list, { clientY: 100 });
+
+        expect(list.setPointerCapture).toHaveBeenCalledWith(1);
+        expect(getTitles().map(({ value }) => value)).toEqual(['Second', 'First']);
+
+        fireEvent.lostPointerCapture(list);
+        fireEvent.pointerMove(list, { clientY: -100 });
+
+        expect(getTitles().map(({ value }) => value)).toEqual(['Second', 'First']);
+    });
+
+    it('does not drag a row by a button other than the main one', () => {
+        renderRows();
+
+        const handle = screen.getAllByTitle('Перетащите или нажмите ↑ ↓')[0]!;
+        const list = handle.parentElement!.parentElement!;
+        list.setPointerCapture = vi.fn();
+
+        fireEvent.pointerDown(handle, { button: 2, pointerId: 1 });
+        fireEvent.pointerMove(list, { clientY: 100 });
+
+        expect(list.setPointerCapture).not.toHaveBeenCalled();
+        expect(getTitles().map(({ value }) => value)).toEqual(['First', 'Second']);
     });
 });

@@ -8,4 +8,10 @@ describe('LongTextValue', () => {
 
         expect(screen.getByText('Long description')).toHaveAttribute('title', 'Long description');
     });
+
+    it('shows nothing without the value', () => {
+        const { container } = render(<LongTextValue value="" />);
+
+        expect(container).toBeEmptyDOMElement();
+    });
 });

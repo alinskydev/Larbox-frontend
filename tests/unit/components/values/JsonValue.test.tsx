@@ -8,4 +8,10 @@ describe('JsonValue', () => {
 
         expect(container.querySelector('pre')?.textContent).toBe('{\n    "id": 1\n}');
     });
+
+    it('shows nothing without the value', () => {
+        const { container } = render(<JsonValue value={null} />);
+
+        expect(container).toBeEmptyDOMElement();
+    });
 });

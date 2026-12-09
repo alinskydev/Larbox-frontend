@@ -25,6 +25,21 @@ describe('ResourceTable', () => {
         expect(screen.queryByText('Ничего не найдено')).not.toBeInTheDocument();
     });
 
+    it('strikes through only the deleted records', async () => {
+        render(
+            await ResourceTable({
+                records: [
+                    { id: 1, name: 'Larbox', is_deleted: true },
+                    { id: 2, name: 'Uzbekistan', is_deleted: false },
+                ],
+                columns: { name: (record) => record.name },
+            }),
+        );
+
+        expect(screen.getByRole('row', { name: 'Larbox' })).toHaveClass('line-through');
+        expect(screen.getByRole('row', { name: 'Uzbekistan' })).not.toHaveClass('line-through');
+    });
+
     it('shows the empty result', async () => {
         render(await ResourceTable({ records: [], columns: { name: () => null } }));
 

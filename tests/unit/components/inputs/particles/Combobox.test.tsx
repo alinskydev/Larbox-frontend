@@ -46,6 +46,20 @@ describe('Combobox', () => {
         expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
     });
 
+    it('removes the chosen option of the multiple select by its chip', async () => {
+        const onChange = vi.fn();
+        const selected = [
+            { id: 1, name: 'Tashkent' },
+            { id: 2, name: 'Samarkand' },
+        ];
+
+        render(<Combobox name="cities" selected={selected} load={vi.fn()} onChange={onChange} isMultiple />);
+
+        await userEvent.click(screen.getByRole('button', { name: 'Tashkent ×' }));
+
+        expect(onChange).toHaveBeenCalledWith([{ id: 2, name: 'Samarkand' }]);
+    });
+
     it('does not open when disabled', async () => {
         const load = vi.fn();
 

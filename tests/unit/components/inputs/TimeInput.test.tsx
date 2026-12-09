@@ -13,4 +13,10 @@ describe('TimeInput', () => {
 
         expect(screen.getByLabelText('time')).toHaveValue('15:30');
     });
+
+    it('takes the default value without the record value', () => {
+        render(<TimeInput name="time" defaultValue="09:00" />);
+
+        expect(screen.getByLabelText('time')).toHaveValue('09:00');
+    });
 });

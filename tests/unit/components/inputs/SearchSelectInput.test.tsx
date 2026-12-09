@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import FormScope from '@/components/form/FormScope';
@@ -24,6 +24,17 @@ describe('SearchSelectInput', () => {
         await userEvent.type(screen.getByLabelText('city'), 'sam');
 
         expect((await screen.findAllByRole('option')).map(({ textContent }) => textContent)).toEqual(['Samarkand']);
+    });
+
+    it('does not repeat the options at the end of the list', async () => {
+        render(<SearchSelectInput name="city" options={options} />);
+
+        await userEvent.click(screen.getByLabelText('city'));
+        await screen.findAllByRole('option');
+        fireEvent.scroll(screen.getByRole('listbox'));
+
+        await waitFor(() => expect(screen.queryByText('Загрузка…')).not.toBeInTheDocument());
+        expect(screen.getAllByRole('option')).toHaveLength(3);
     });
 
     it('chooses an option by a click and clears it', async () => {

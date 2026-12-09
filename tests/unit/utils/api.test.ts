@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { apiUrl } from '@/config/app';
 import { get, request } from '@/utils/api';
+import { entries } from '@/utils/debug';
 
 vi.unmock('@/utils/api');
 
@@ -34,6 +35,21 @@ describe('request', () => {
             },
         });
         expect(response).toEqual({ ok: true, status: 200, data: { id: 1 } });
+    });
+
+    it('records the request for the debug page only in development', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ id: 1 }));
+        entries.splice(0);
+
+        vi.stubEnv('NODE_ENV', 'production');
+        await request('GET', 'common/system');
+
+        expect(entries).toHaveLength(0);
+
+        vi.stubEnv('NODE_ENV', 'development');
+        await request('GET', 'common/system');
+
+        expect(entries[0]).toMatchObject({ method: 'GET', path: 'common/system', status: 200 });
     });
 
     it('returns the connection error when the server is not reachable', async () => {

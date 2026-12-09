@@ -1,16 +1,31 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import FormScope from '@/components/form/FormScope';
 import TextEditorInput from '@/components/inputs/TextEditorInput';
 
+function renderEditor(): Document {
+    render(
+        <FormScope record={{ content: '<p>Text</p>' }}>
+            <TextEditorInput name="content" />
+        </FormScope>,
+    );
+
+    const page = screen.getByTitle<HTMLIFrameElement>('content').contentDocument!;
+    Object.defineProperty(page.body, 'innerText', { get: () => page.body.textContent });
+    page.execCommand = vi.fn(() => true);
+
+    return page;
+}
+
+function edit(page: Document, html: string): void {
+    page.body.innerHTML = html;
+    fireEvent.input(page.body);
+}
+
 describe('TextEditorInput', () => {
     it('switches between the editor and the source code', async () => {
-        render(
-            <FormScope record={{ content: '<p>Text</p>' }}>
-                <TextEditorInput name="content" />
-            </FormScope>,
-        );
+        renderEditor();
 
         expect(screen.getByTitle('content')).toBeVisible();
         expect(screen.getByLabelText('content')).not.toBeVisible();
@@ -25,5 +40,53 @@ describe('TextEditorInput', () => {
 
         expect(screen.getByTitle('content')).toBeVisible();
         expect(screen.getByTitle('Жирный')).toBeInTheDocument();
+    });
+
+    it('shows the HTML in the editor and saves the edited HTML to the form', () => {
+        const page = renderEditor();
+
+        expect(page.body.innerHTML).toBe('<p>Text</p>');
+
+        edit(page, '<p>New</p>');
+
+        expect(screen.getByLabelText('content')).toHaveValue('<p>New</p>');
+    });
+
+    it('saves the editor without text as empty unless it has media', () => {
+        const page = renderEditor();
+
+        edit(page, '<p> <br></p>');
+
+        expect(screen.getByLabelText('content')).toHaveValue('');
+
+        edit(page, '<p><img src="photo.png"></p>');
+
+        expect(screen.getByLabelText('content')).toHaveValue('<p><img src="photo.png"></p>');
+    });
+
+    it('runs the commands of the toolbar, the styles and the colors', async () => {
+        const page = renderEditor();
+
+        await userEvent.click(screen.getByTitle('Жирный'));
+        await userEvent.selectOptions(screen.getByTitle('Стиль'), 'h2');
+        fireEvent.change(screen.getByTitle('Цвет текста'), { target: { value: '#ff0000' } });
+
+        expect(vi.mocked(page.execCommand).mock.calls).toEqual([
+            ['bold', false, undefined],
+            ['formatBlock', false, 'h2'],
+            ['foreColor', false, '#ff0000'],
+        ]);
+    });
+
+    it('asks the address of the link and does nothing when it is cancelled', async () => {
+        const page = renderEditor();
+        vi.spyOn(globalThis, 'prompt').mockReturnValueOnce('https://larbox.uz').mockReturnValueOnce(null);
+
+        await userEvent.click(screen.getByTitle('Ссылка'));
+        await userEvent.click(screen.getByTitle('Изображение'));
+
+        expect(prompt).toHaveBeenCalledWith('Адрес ссылки', 'https://');
+        expect(prompt).toHaveBeenCalledWith('Адрес изображения', 'https://');
+        expect(vi.mocked(page.execCommand).mock.calls).toEqual([['createLink', false, 'https://larbox.uz']]);
     });
 });

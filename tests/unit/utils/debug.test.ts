@@ -31,6 +31,15 @@ describe('recordRequest', () => {
         });
     });
 
+    it('shows the names of the sent files', async () => {
+        const body = new FormData();
+        body.append('logo', new File(['image'], 'logo.png'));
+
+        await recordRequest('POST', 'admin/company/company', {}, Response.json({}), 10, body);
+
+        expect(entries[0]?.params).toBe('logo: logo.png');
+    });
+
     it('keeps the response that is not JSON as it is', async () => {
         await recordRequest('GET', 'common/system', {}, new Response('<h1>Error</h1>', { status: 500 }), 5);
 

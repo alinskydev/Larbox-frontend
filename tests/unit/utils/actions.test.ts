@@ -51,6 +51,25 @@ describe('sendRequest', () => {
         expect(otherData).not.toBe(first);
     });
 
+    it('sends the files and makes the idempotency key from their content', async () => {
+        vi.mocked(request).mockResolvedValue({ ok: true, status: 200, data: {} });
+
+        for (const content of ['first', 'first', 'second']) {
+            const data = new FormData();
+            data.append('logo', new File([content], 'logo.png'));
+
+            await sendRequest('POST', 'admin/company/company', data, 'submission');
+        }
+
+        const [first, repeated, otherContent] = vi.mocked(request).mock.calls.map(([, , , key]) => key);
+        const logo = vi.mocked(request).mock.calls[0]![2]!.get('logo') as File;
+
+        expect(logo.name).toBe('logo.png');
+        expect(await logo.text()).toBe('first');
+        expect(repeated).toBe(first);
+        expect(otherContent).not.toBe(first);
+    });
+
     it('refreshes the layout when the session has expired', async () => {
         vi.mocked(request).mockResolvedValue({ ok: false, status: 401, data: { message: 'Unauthenticated' } });
 
