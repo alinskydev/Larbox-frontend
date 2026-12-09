@@ -1,0 +1,72 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import StoreHttpLogIndexPage from '@/app/(panel)/admin/history/store-http-log/page';
+import UserProvider from '@/components/providers/UserProvider';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
+import { get } from '@/lib/utils/api';
+
+const logs = {
+    data: [
+        {
+            id: 1,
+            request_path: 'product/create',
+            response_status: 200,
+            company_id: 1,
+            creator_id: 2,
+            ip: '127.0.0.1',
+            created_at: '2026-12-09 10:00:00',
+        },
+    ],
+    meta: { current_page: 1, last_page: 1, total: 1 },
+};
+
+const dictionary = {
+    enums: { request_paths: { store: { 'product/list': 'product_list', 'product/create': 'product_create' } } },
+};
+
+describe('Admin store http log index page', () => {
+    it('requests the logs by the filters and shows them with the request paths of the dictionary', async () => {
+        vi.mocked(get).mockResolvedValueOnce(logs).mockResolvedValueOnce(dictionary);
+
+        await renderServer(
+            <StoreHttpLogIndexPage
+                params={Promise.resolve({ id: '' })}
+                searchParams={Promise.resolve({ 'filter.request_path': 'product/create' })}
+            />,
+        );
+
+        expect(get).toHaveBeenCalledWith('admin/history/store-http-log', { 'filter.request_path': 'product/create' });
+        expect(get).toHaveBeenCalledWith('admin/history/dictionary');
+        expect(screen.getByRole('option', { name: 'product_list' })).toHaveValue('product/list');
+        expect(screen.getByLabelText('request_path')).toHaveValue('product/create');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('product/create20012127.0.0.109.12.2026 10:00:00');
+    });
+
+    it('shows the link to the log with its date to the superadmin', async () => {
+        vi.mocked(get).mockResolvedValueOnce(logs).mockResolvedValueOnce(dictionary);
+
+        await renderServer(
+            <UserProvider user={createUser([], 1)}>
+                <StoreHttpLogIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByTitle('Открыть')).toHaveAttribute(
+            'href',
+            '/admin/history/store-http-log/1/show?filter.created_at.0=2026-12-09+10%3A00%3A00&filter.created_at.1=2026-12-09+10%3A00%3A00',
+        );
+    });
+
+    it('hides the link from other users', async () => {
+        vi.mocked(get).mockResolvedValueOnce(logs).mockResolvedValueOnce(dictionary);
+
+        await renderServer(
+            <UserProvider user={createUser(['admin.history.store-http-log.show'])}>
+                <StoreHttpLogIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+    });
+});

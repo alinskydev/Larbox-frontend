@@ -1,0 +1,55 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import SpecificationIndexPage from '@/app/(panel)/company/product/specification/page';
+import UserProvider from '@/components/providers/UserProvider';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
+import { get } from '@/lib/utils/api';
+
+const specifications = {
+    data: [
+        {
+            id: 1,
+            name: { ru: 'Размер', en: 'Size' },
+            description: { ru: null, en: 'Size of the product' },
+            created_at: '2026-12-09 10:00:00',
+        },
+    ],
+    meta: { current_page: 1, last_page: 1, total: 1 },
+};
+
+describe('Company specification index page', () => {
+    it('requests the specifications by the filters and shows them in the current language', async () => {
+        vi.mocked(get).mockResolvedValue(specifications);
+
+        await renderServer(
+            <SpecificationIndexPage
+                params={Promise.resolve({ id: '' })}
+                searchParams={Promise.resolve({ 'filter.name': 'Si' })}
+            />,
+        );
+
+        expect(get).toHaveBeenCalledWith('company/product/specification', { 'filter.name': 'Si' });
+        expect(screen.getByLabelText('name')).toHaveValue('Si');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('SizeSize of the product09.12.2026 10:00:00');
+    });
+
+    it('shows the create button and the row actions by the permissions', async () => {
+        vi.mocked(get).mockResolvedValue(specifications);
+
+        await renderServer(
+            <UserProvider
+                user={createUser(['company.product.specification.create', 'company.product.specification.delete'])}
+            >
+                <SpecificationIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByRole('link', { name: 'Добавить' })).toHaveAttribute(
+            'href',
+            '/company/product/specification/create',
+        );
+        expect(screen.getByTitle('Удалить')).toBeInTheDocument();
+        expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
+    });
+});

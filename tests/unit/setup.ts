@@ -15,7 +15,7 @@ vi.mock('next/headers', () => {
 });
 
 vi.mock('next/navigation', () => {
-    const router = { replace: vi.fn() };
+    const router = { replace: vi.fn(), refresh: vi.fn() };
 
     return { notFound: vi.fn(), redirect: vi.fn(), usePathname: vi.fn(() => '/'), useRouter: () => router };
 });
@@ -26,6 +26,7 @@ vi.mock('@/lib/utils/api', () => ({
 }));
 
 vi.mock('@/lib/utils/actions', () => ({
+    downloadFile: vi.fn(),
     logout: vi.fn(),
     saveToken: vi.fn(),
     searchRecords: vi.fn(),

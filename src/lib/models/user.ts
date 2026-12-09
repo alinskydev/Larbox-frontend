@@ -1,4 +1,5 @@
 import type { Model } from '@/lib/models/base';
+import type { Company } from '@/lib/models/company';
 
 export interface User extends Model {
     id: number;
@@ -13,6 +14,8 @@ export interface User extends Model {
 
     profile?: Profile;
     roles?: Role[];
+    company?: Company | null;
+    responsible_companies?: Company[];
 }
 
 export interface Profile extends Model {
@@ -29,8 +32,22 @@ export interface Role extends Model {
     type: string;
     name: string;
     description: string | null;
+    routes: string[];
     created_at: string;
     updated_at: string;
+}
+
+export interface RouteTree {
+    [name: string]: string | RouteTree;
+}
+
+export interface Notification extends Model {
+    id: number;
+    type: string;
+    params: Record<string, unknown>;
+    is_seen: boolean;
+    text: string;
+    created_at: string;
 }
 
 export interface CurrentUser extends User {

@@ -52,6 +52,23 @@ describe('request', () => {
         expect(entries[0]).toMatchObject({ method: 'GET', path: 'common/system', status: 200 });
     });
 
+    it('returns an attachment as a file in base64', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+            new Response('PDF', {
+                headers: {
+                    'Content-Disposition': 'attachment; filename=product.pdf',
+                    'Content-Type': 'application/pdf',
+                },
+            }),
+        );
+
+        expect(await request('GET', 'company/product/product/1?format=pdf')).toEqual({
+            ok: true,
+            status: 200,
+            data: { name: 'product.pdf', type: 'application/pdf', content: 'UERG' },
+        });
+    });
+
     it('returns the connection error when the server is not reachable', async () => {
         vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('fetch failed'));
 

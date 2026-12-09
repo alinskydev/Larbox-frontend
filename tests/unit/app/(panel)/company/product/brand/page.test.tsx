@@ -1,0 +1,51 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import BrandIndexPage from '@/app/(panel)/company/product/brand/page';
+import UserProvider from '@/components/providers/UserProvider';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
+import { get } from '@/lib/utils/api';
+
+const brands = {
+    data: [{ id: 1, name: 'Brand 1', image_thumbs: [], created_at: '2026-12-09 10:00:00', is_deleted: false }],
+    meta: { current_page: 1, last_page: 1, total: 1 },
+};
+
+describe('Company brand index page', () => {
+    it('requests the brands by the filters and shows them', async () => {
+        vi.mocked(get).mockResolvedValue(brands);
+
+        await renderServer(
+            <BrandIndexPage
+                params={Promise.resolve({ id: '' })}
+                searchParams={Promise.resolve({ 'filter.name': 'Bra' })}
+            />,
+        );
+
+        expect(get).toHaveBeenCalledWith('company/product/brand', { 'filter.name': 'Bra' });
+        expect(screen.getByLabelText('name')).toHaveValue('Bra');
+        expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/product/brand');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Brand 109.12.2026 10:00:00');
+    });
+
+    it('shows the create button, the name input and the row actions by the permissions', async () => {
+        vi.mocked(get).mockResolvedValue(brands);
+
+        await renderServer(
+            <UserProvider
+                user={createUser([
+                    'company.product.brand.create',
+                    'company.product.brand.update',
+                    'company.product.brand.set-name',
+                ])}
+            >
+                <BrandIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByRole('link', { name: 'Добавить' })).toHaveAttribute('href', '/company/product/brand/create');
+        expect(screen.getAllByLabelText('name')[1]).toHaveValue('Brand 1');
+        expect(screen.getByTitle('Изменить')).toHaveAttribute('href', '/company/product/brand/1/update');
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+    });
+});

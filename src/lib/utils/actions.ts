@@ -6,7 +6,7 @@ import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import type { Option } from '@/lib/types/option';
 import type { HttpMethod } from '@/lib/types/request';
-import type { ApiResponse, Paginated } from '@/lib/types/response';
+import type { ApiError, ApiFile, ApiResponse, Paginated } from '@/lib/types/response';
 import { request } from '@/lib/utils/api';
 import { dataGetText } from '@/lib/utils/data';
 import { type Params, toApiQuery } from '@/lib/utils/query';
@@ -57,6 +57,10 @@ export async function searchRecords(
     const options = response.data.data.map((record) => ({ id: record.id, name: dataGetText(record, field) }));
 
     return { ...response, data: options };
+}
+
+export async function downloadFile(url: string, params: Params = {}): Promise<ApiResponse<ApiFile | ApiError>> {
+    return request<ApiFile | ApiError>('GET', `${url}?${toApiQuery(params)}`);
 }
 
 export async function saveToken(token: string): Promise<void> {

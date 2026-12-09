@@ -1,0 +1,69 @@
+import type { ReactNode } from 'react';
+import Can from '@/components/access/Can';
+import Button from '@/components/elements/Button';
+import PageHeader from '@/components/elements/PageHeader';
+import TextInput from '@/components/inputs/TextInput';
+import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
+import ResourceRestoreButton from '@/components/resource/buttons/ResourceRestoreButton';
+import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
+import ResourceUpdateButton from '@/components/resource/buttons/ResourceUpdateButton';
+import ResourceDeletedFilter from '@/components/resource/filters/ResourceDeletedFilter';
+import ResourceFilters from '@/components/resource/filters/ResourceFilters';
+import ResourcePagination from '@/components/resource/ResourcePagination';
+import ResourceTable from '@/components/resource/ResourceTable';
+import DateTimeValue from '@/components/values/DateTimeValue';
+import NumberValue from '@/components/values/NumberValue';
+import TextValue from '@/components/values/TextValue';
+import type { Stock } from '@/lib/models/stock';
+import type { PageProps } from '@/lib/types/props';
+import type { Paginated } from '@/lib/types/response';
+import { get } from '@/lib/utils/api';
+import { getTranslator } from '@/lib/utils/locale';
+
+export default async function StockIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+    const __ = await getTranslator();
+
+    const url = 'company/stock/stock';
+    const params = await searchParams;
+    const stocks = await get<Paginated<Stock>>(url, { ...params, 'show[]': ['product_quantity'] });
+
+    return (
+        <>
+            <PageHeader title={__('Склады')}>
+                <Can permission={`${url}/create`}>
+                    <Button href={`/${url}/create`} color="primary">
+                        {__('Добавить')}
+                    </Button>
+                </Can>
+            </PageHeader>
+
+            <ResourceFilters params={params}>
+                <TextInput name="filter.name" />
+                <ResourceDeletedFilter url={url} />
+                <Button>{__('Найти')}</Button>
+                <Button href={`/${url}`} color="link">
+                    {__('Сбросить')}
+                </Button>
+            </ResourceFilters>
+
+            <ResourceTable
+                records={stocks.data}
+                columns={{
+                    'name': (stock) => <TextValue value={stock.name} />,
+                    'product_quantity': (stock) => <NumberValue value={stock.product_quantity} decimals={2} />,
+                    'created_at': (stock) => <DateTimeValue value={stock.created_at} />,
+                }}
+                actions={(stock) => (
+                    <>
+                        <ResourceShowButton url={url} record={stock} />
+                        <ResourceUpdateButton url={url} record={stock} />
+                        <ResourceDeleteButton url={url} record={stock} />
+                        <ResourceRestoreButton url={url} record={stock} />
+                    </>
+                )}
+            />
+
+            <ResourcePagination params={params} meta={stocks.meta} />
+        </>
+    );
+}

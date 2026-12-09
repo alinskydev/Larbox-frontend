@@ -1,0 +1,101 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import PurchaseShowPage from '@/app/(panel)/company/trade/purchase/[id]/show/page';
+import UserProvider from '@/components/providers/UserProvider';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
+import { get } from '@/lib/utils/api';
+
+const purchase = {
+    id: 1,
+    batch_id: null,
+    status: 'pending',
+    stock: { name: 'Main' },
+    creator: { username: 'director@local.host' },
+    created_at: '2026-12-09 10:00:00',
+    updated_at: '2026-12-09 11:00:00',
+};
+
+const products = {
+    data: [
+        { id: 3, product_id: 5, quantity: 2, purchase_price: 1000, sale_price: 1500, product: { full_name: 'Milk' } },
+    ],
+    meta: { current_page: 2, last_page: 2, total: 21 },
+};
+
+const permissions = [
+    'company.trade.purchase.add-products',
+    'company.trade.purchase.complete',
+    'company.trade.purchase.cancel',
+    'company.trade.purchase.update',
+    'company.trade.purchase.remove-products',
+    'company.trade.purchase-product.show',
+];
+
+describe('Company purchase show page', () => {
+    it('requests the purchase with its products and shows them', async () => {
+        vi.mocked(get).mockResolvedValueOnce(purchase).mockResolvedValueOnce(products);
+
+        await renderServer(
+            <PurchaseShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({ page: '2' })} />,
+        );
+
+        expect(get).toHaveBeenNthCalledWith(1, 'company/trade/purchase/1', { 'with[]': ['stock', 'creator.profile'] });
+        expect(get).toHaveBeenNthCalledWith(2, 'company/trade/purchase-product', {
+            'page': '2',
+            'filter.purchase_id': '1',
+            'with[]': ['product'],
+        });
+        expect(screen.getByRole('heading', { name: 'Оприходование №:id' })).toBeInTheDocument();
+        expect(screen.getByText('pending')).toBeInTheDocument();
+        expect(screen.getByText('Main')).toBeInTheDocument();
+        expect(screen.getByText('director@local.host')).toBeInTheDocument();
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Milk2.001,000.001,500.00');
+        expect(screen.getByRole('link', { name: '←' })).toHaveAttribute('href', '?page=1');
+        expect(screen.queryByRole('button', { name: 'Завершить оприходование' })).not.toBeInTheDocument();
+        expect(screen.queryByTitle('Убрать')).not.toBeInTheDocument();
+    });
+
+    it('shows the actions of a pending purchase by the permissions', async () => {
+        vi.mocked(get).mockResolvedValueOnce(purchase).mockResolvedValueOnce(products);
+
+        await renderServer(
+            <UserProvider user={createUser(permissions)}>
+                <PurchaseShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByRole('link', { name: 'Добавить товары' })).toHaveAttribute(
+            'href',
+            '/company/trade/purchase/1/add-products',
+        );
+        expect(screen.getByRole('button', { name: 'Завершить оприходование' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Отменить оприходование' })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Изменить' })).toHaveAttribute(
+            'href',
+            '/company/trade/purchase/1/update',
+        );
+        expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/company/trade/purchase-product/3/show');
+        expect(screen.getByTitle('Убрать')).toBeInTheDocument();
+    });
+
+    it('hides the actions of a completed purchase', async () => {
+        vi.mocked(get)
+            .mockResolvedValueOnce({ ...purchase, status: 'completed', batch_id: 4 })
+            .mockResolvedValueOnce(products);
+
+        await renderServer(
+            <UserProvider user={createUser(permissions)}>
+                <PurchaseShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByText('4')).toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Добавить товары' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Завершить оприходование' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Отменить оприходование' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Изменить' })).not.toBeInTheDocument();
+        expect(screen.queryByTitle('Убрать')).not.toBeInTheDocument();
+        expect(screen.getByTitle('Открыть')).toBeInTheDocument();
+    });
+});

@@ -59,7 +59,7 @@ Everything in `src/app` that is not a page or a layout is in `_components` next 
 1. Copy the `subscription` folder.
 2. Describe the model in the file of its module in `src/lib/models/`.
 3. Change `url`, columns and inputs.
-4. Add the section to `src/lib/config/menu.ts`.
+4. Add the section to `menu` in `src/lib/config/menu.ts`, a superadmin-only section (`UserSuperadminMiddleware`, not a permission of a role) to `superadminMenu`.
 
 ## Pages
 
@@ -78,6 +78,7 @@ A page requests its data with `get()` and builds itself from independent parts. 
 | `FormSection` | A card with a title for inputs or for `ResourceField`, `className` adds classes to its grid |
 | `SubmitButton` | Sends the form it is in, blocked while the request is being sent |
 | `ResourceAction` | A button that sends a request without a form, give `title` if it has only an icon |
+| `ResourceDownloadButton` | A button that downloads a file of the API (`params` such as `format: 'excel'`), a queued export shows the message of the backend |
 
 `ResourceDeletedFilter` and the buttons of a row check the permission themselves. Wrap everything else in `Can`, `ResourceAction` too. `Can` around a whole page needs `redirectUrl`.
 
@@ -113,6 +114,7 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 | Records of the API | `RecordInput` (`isMultiple` only with `common/record/*`) |
 | Files | `FileInput`, `FilesInput`, `ImageInput`, `ImagesInput` |
 | Arrays | `TagsInput` for strings, `RowsInput` for objects |
+| Permissions of a role | `RoutesInput` (`routes`: the tree of `available-routes`) |
 | `localizedRules()` | `LocalizedInput` around any input |
 
 `DateInput` and `DateTimeInput` show `DD.MM.YYYY` and `DD.MM.YYYY HH:mm`, but take and send `YYYY-MM-DD` and `YYYY-MM-DD HH:mm`. `DateValue` shows the same date, `DateTimeValue` adds seconds: `DD.MM.YYYY HH:mm:ss`. `PhoneInput` shows `+998 90 123 45 67` and sends `998901234567`.

@@ -1,0 +1,52 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import PurchaseProductIndexPage from '@/app/(panel)/company/trade/purchase-product/page';
+import UserProvider from '@/components/providers/UserProvider';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
+import { get } from '@/lib/utils/api';
+
+const products = {
+    data: [
+        { id: 3, purchase_id: 1, quantity: 2, purchase_price: 1000, sale_price: 1500, product: { full_name: 'Milk' } },
+    ],
+    meta: { current_page: 1, last_page: 1, total: 1 },
+};
+
+describe('Company purchase product index page', () => {
+    it('requests the products of the purchases by the filters and shows them', async () => {
+        vi.mocked(get).mockResolvedValue(products);
+
+        await renderServer(
+            <PurchaseProductIndexPage
+                params={Promise.resolve({ id: '' })}
+                searchParams={Promise.resolve({ 'filter.purchase_id': '1' })}
+            />,
+        );
+
+        expect(get).toHaveBeenCalledWith('company/trade/purchase-product', {
+            'filter.purchase_id': '1',
+            'with[]': ['product'],
+        });
+        expect(screen.getByLabelText('purchase_id')).toHaveValue(1);
+        expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute(
+            'href',
+            '/company/trade/purchase-product',
+        );
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Milk2.001,000.001,500.00');
+        expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/purchase/1/show');
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+    });
+
+    it('shows the row action by the permission', async () => {
+        vi.mocked(get).mockResolvedValue(products);
+
+        await renderServer(
+            <UserProvider user={createUser(['company.trade.purchase-product.show'])}>
+                <PurchaseProductIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/company/trade/purchase-product/3/show');
+    });
+});

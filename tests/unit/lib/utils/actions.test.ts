@@ -2,7 +2,7 @@ import { revalidatePath } from 'next/cache';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
-import { logout, saveToken, searchRecords, sendRequest, setLocale } from '@/lib/utils/actions';
+import { downloadFile, logout, saveToken, searchRecords, sendRequest, setLocale } from '@/lib/utils/actions';
 import { request } from '@/lib/utils/api';
 
 vi.unmock('@/lib/utils/actions');
@@ -101,6 +101,18 @@ describe('searchRecords', () => {
         vi.mocked(request).mockResolvedValue(failedResponse);
 
         expect(await searchRecords('admin/company/company', 'name', {})).toEqual(failedResponse);
+    });
+});
+
+describe('downloadFile', () => {
+    it('requests the file with the API query', async () => {
+        const file = { name: 'products.xlsx', type: 'application/xlsx', content: 'UERG' };
+        vi.mocked(request).mockResolvedValue({ ok: true, status: 200, data: file });
+
+        const response = await downloadFile('company/product/product', { 'filter.name': 'Pen', 'format': 'excel' });
+
+        expect(response.data).toEqual(file);
+        expect(request).toHaveBeenCalledWith('GET', 'company/product/product?filter%5Bname%5D=Pen&format=excel');
     });
 });
 

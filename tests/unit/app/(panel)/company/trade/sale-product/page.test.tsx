@@ -1,0 +1,54 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import SaleProductIndexPage from '@/app/(panel)/company/trade/sale-product/page';
+import UserProvider from '@/components/providers/UserProvider';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
+import { get } from '@/lib/utils/api';
+
+const products = {
+    data: [
+        {
+            id: 7,
+            sale_id: 1,
+            purchase_price: 1000,
+            sale_price: 1400,
+            sold_quantity: 2,
+            returned_quantity: 0,
+            product_snapshot: { id: 5, name: 'Milk', barcode: '0000000000001' },
+        },
+    ],
+    meta: { current_page: 1, last_page: 1, total: 1 },
+};
+
+describe('Company sale product index page', () => {
+    it('requests the products of the sales by the filters and shows them', async () => {
+        vi.mocked(get).mockResolvedValue(products);
+
+        await renderServer(
+            <SaleProductIndexPage
+                params={Promise.resolve({ id: '' })}
+                searchParams={Promise.resolve({ 'filter.sale_id': '1' })}
+            />,
+        );
+
+        expect(get).toHaveBeenCalledWith('company/trade/sale-product', { 'filter.sale_id': '1' });
+        expect(screen.getByLabelText('sale_id')).toHaveValue(1);
+        expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/trade/sale-product');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Milk1,000.001,400.002.000.00');
+        expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/sale/1/show');
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+    });
+
+    it('shows the row action by the permission', async () => {
+        vi.mocked(get).mockResolvedValue(products);
+
+        await renderServer(
+            <UserProvider user={createUser(['company.trade.sale-product.show'])}>
+                <SaleProductIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/company/trade/sale-product/7/show');
+    });
+});

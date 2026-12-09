@@ -1,0 +1,31 @@
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useRouter } from 'next/navigation';
+import type { ReactNode } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import RoleCreatePage from '@/app/(panel)/admin/user/role/create/page';
+import { renderServer } from '@tests/unit/server';
+import { sendRequest } from '@/lib/utils/actions';
+import { get } from '@/lib/utils/api';
+
+vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { children: ReactNode }) => children }));
+
+describe('Admin role create page', () => {
+    it('shows the available routes and creates the role with the checked ones', async () => {
+        vi.mocked(get).mockResolvedValue({ admin: { company: { company: { index: 'admin.company.company.index' } } } });
+        vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 201, data: {} });
+
+        await renderServer(<RoleCreatePage />);
+
+        expect(get).toHaveBeenCalledWith('admin/user/role/available-routes');
+        expect(screen.getByRole('heading', { name: 'Новая роль' })).toBeInTheDocument();
+        expect(screen.getByLabelText('type')).toBeInTheDocument();
+
+        await userEvent.click(screen.getByRole('checkbox', { name: 'index' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+
+        await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/user/role'));
+        expect(sendRequest).toHaveBeenCalledWith('POST', 'admin/user/role', expect.any(FormData), expect.any(String));
+        expect(vi.mocked(sendRequest).mock.calls[0]?.[2].getAll('routes[]')).toEqual(['admin.company.company.index']);
+    });
+});

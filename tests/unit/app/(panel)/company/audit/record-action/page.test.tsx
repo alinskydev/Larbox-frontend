@@ -1,0 +1,71 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import RecordActionIndexPage from '@/app/(panel)/company/audit/record-action/page';
+import LocaleProvider from '@/components/providers/LocaleProvider';
+import UserProvider from '@/components/providers/UserProvider';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
+import { get } from '@/lib/utils/api';
+
+const recordActions = {
+    data: [
+        {
+            id: 1,
+            auditable_id: 5,
+            type: 'create',
+            creator: { profile: { full_name: 'John Smith' } },
+            created_at: '2026-12-09 10:00:00',
+        },
+    ],
+    meta: { current_page: 1, last_page: 1, total: 1 },
+};
+
+describe('Company record action index page', () => {
+    it('requests the record actions by the filters and shows them', async () => {
+        vi.mocked(get).mockResolvedValue(recordActions);
+
+        await renderServer(
+            <LocaleProvider
+                locale="ru"
+                translations={{}}
+                enums={{ Audit: { RecordActionType: { create: 'Создание' } } }}
+            >
+                <RecordActionIndexPage
+                    params={Promise.resolve({ id: '' })}
+                    searchParams={Promise.resolve({ 'filter.auditable_type': 'product', 'filter.type': 'create' })}
+                />
+            </LocaleProvider>,
+        );
+
+        expect(get).toHaveBeenCalledWith('company/audit/record-action', {
+            'filter.auditable_type': 'product',
+            'filter.type': 'create',
+            'with[]': ['creator.profile'],
+        });
+        expect(screen.getByLabelText('auditable_type')).toHaveValue('product');
+        expect(screen.getByLabelText('type')).toHaveValue('create');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Создание5John Smith09.12.2026 10:00:00');
+    });
+
+    it('shows the row action by the permission', async () => {
+        vi.mocked(get).mockResolvedValue(recordActions);
+
+        await renderServer(
+            <UserProvider user={createUser(['company.audit.record-action.show'])}>
+                <RecordActionIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/company/audit/record-action/1/show');
+    });
+
+    it('hides the row action from the user without the permission', async () => {
+        vi.mocked(get).mockResolvedValue(recordActions);
+
+        await renderServer(
+            <RecordActionIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />,
+        );
+
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+    });
+});

@@ -7,15 +7,18 @@ import LocaleSwitcher from '@/components/layout/LocaleSwitcher';
 import Logo from '@/components/layout/Logo';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { useUser } from '@/components/providers/UserProvider';
-import { menu } from '@/lib/config/menu';
+import { menu, superadminMenu } from '@/lib/config/menu';
 import { logout } from '@/lib/utils/actions';
 
 export default function Sidebar(): ReactNode {
     const { __ } = useLocale();
-    const { username, can } = useUser();
+    const { username, isSuperadmin, can } = useUser();
     const pathname = usePathname();
 
-    const availableMenu = Object.entries(menu).filter(([url]) => can(`${url}/index`));
+    const availableMenu = [
+        ...Object.entries(menu).filter(([url]) => can(`${url}/index`)),
+        ...Object.entries(isSuperadmin ? superadminMenu : {}),
+    ];
 
     function isActive(url: string): boolean {
         return `${pathname}/`.startsWith(`/${url}/`);
@@ -40,7 +43,18 @@ export default function Sidebar(): ReactNode {
 
             <form action={logout} className="absolute top-4 right-4 flex gap-3 md:static md:flex-col md:items-start">
                 <LocaleSwitcher />
-                <span className="px-2 wrap-anywhere max-md:hidden">{username}</span>
+                <Link
+                    href="/common/user/notification"
+                    title={__('Уведомления')}
+                    className="rounded-md px-2 py-1 hover:bg-teal-900"
+                >
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" className="size-5">
+                        <path d="M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11zM6.5 14h3" />
+                    </svg>
+                </Link>
+                <Link href="/common/user/profile" className="px-2 wrap-anywhere hover:underline max-md:hidden">
+                    {username}
+                </Link>
                 <button className="rounded-md px-2 py-1 font-medium hover:bg-teal-900">{__('Выйти')}</button>
             </form>
         </aside>

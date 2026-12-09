@@ -3,6 +3,12 @@ export interface ApiError {
     errors?: Record<string, [string, ...string[]]>;
 }
 
+export interface ApiFile {
+    name: string;
+    type: string;
+    content: string;
+}
+
 export type ApiResponse<T = unknown> =
     { ok: true; status: number; data: T } | { ok: false; status: number; data: ApiError };
 

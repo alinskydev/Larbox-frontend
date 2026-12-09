@@ -1,0 +1,57 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import CategoryIndexPage from '@/app/(panel)/company/product/category/page';
+import UserProvider from '@/components/providers/UserProvider';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
+import { get } from '@/lib/utils/api';
+
+const categories = {
+    data: [{ id: 3, full_localized_name: 'Shoes | Boots', created_at: '2026-12-09 10:00:00' }],
+    meta: { current_page: 1, last_page: 1, total: 1 },
+};
+
+describe('Company category index page', () => {
+    it('requests the categories by the filters and shows them with their path', async () => {
+        vi.mocked(get).mockResolvedValue(categories);
+
+        await renderServer(
+            <CategoryIndexPage
+                params={Promise.resolve({ id: '' })}
+                searchParams={Promise.resolve({ 'filter.name': 'Boo' })}
+            />,
+        );
+
+        expect(get).toHaveBeenCalledWith('company/product/category', { 'filter.name': 'Boo' });
+        expect(screen.getByLabelText('name')).toHaveValue('Boo');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Shoes | Boots09.12.2026 10:00:00');
+        expect(screen.queryByRole('link', { name: 'Дерево категорий' })).not.toBeInTheDocument();
+    });
+
+    it('shows the tree and create buttons and the row actions by the permissions', async () => {
+        vi.mocked(get).mockResolvedValue(categories);
+
+        await renderServer(
+            <UserProvider
+                user={createUser([
+                    'company.product.category.tree',
+                    'company.product.category.create',
+                    'company.product.category.show',
+                ])}
+            >
+                <CategoryIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.getByRole('link', { name: 'Дерево категорий' })).toHaveAttribute(
+            'href',
+            '/company/product/category/tree',
+        );
+        expect(screen.getByRole('link', { name: 'Добавить' })).toHaveAttribute(
+            'href',
+            '/company/product/category/create',
+        );
+        expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/company/product/category/3/show');
+        expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
+    });
+});

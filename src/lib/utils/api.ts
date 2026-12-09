@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { apiUrl } from '@/lib/config/app';
 import type { HttpMethod } from '@/lib/types/request';
-import type { ApiResponse } from '@/lib/types/response';
+import type { ApiFile, ApiResponse } from '@/lib/types/response';
 import { recordRequest } from '@/lib/utils/debug';
 import { getLocale, getTranslator } from '@/lib/utils/locale';
 import { type Params, toApiQuery } from '@/lib/utils/query';
@@ -31,6 +31,18 @@ export async function request<T>(
 
     if (process.env.NODE_ENV === 'development') {
         await recordRequest(method, url, headers, response, Date.now() - startedAt, body);
+    }
+
+    const disposition = response.headers.get('Content-Disposition') ?? '';
+
+    if (response.ok && disposition.startsWith('attachment')) {
+        const file: ApiFile = {
+            name: disposition.match(/filename="?([^";]+)"?/)?.[1] ?? 'file',
+            type: response.headers.get('Content-Type') ?? 'application/octet-stream',
+            content: Buffer.from(await response.arrayBuffer()).toString('base64'),
+        };
+
+        return { ok: true, status: response.status, data: file as T };
     }
 
     return parseResponse(response, locale, __);

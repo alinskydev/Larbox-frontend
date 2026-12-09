@@ -1,0 +1,46 @@
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { redirect, useRouter } from 'next/navigation';
+import { describe, expect, it, vi } from 'vitest';
+import CategoryMovePage from '@/app/(panel)/company/product/category/move/page';
+import UserProvider from '@/components/providers/UserProvider';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
+import { searchRecords, sendRequest } from '@/lib/utils/actions';
+
+describe('Company category move page', () => {
+    it('moves the chosen category and returns to the tree', async () => {
+        vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [{ id: 3, name: 'Boots' }] });
+        vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
+
+        await renderServer(
+            <UserProvider user={createUser(['company.product.category.move'])}>
+                <CategoryMovePage />
+            </UserProvider>,
+        );
+
+        await userEvent.click(screen.getByLabelText('source_id'));
+        await userEvent.click(await screen.findByRole('option', { name: 'Boots' }));
+        await userEvent.selectOptions(screen.getByLabelText('position'), 'Внутрь категории');
+        await userEvent.click(screen.getByRole('button', { name: 'Переместить' }));
+
+        await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/product/category/tree'));
+        expect(searchRecords).toHaveBeenCalledWith('common/record/product_category_list', 'value', {}, '', 1);
+        expect(sendRequest).toHaveBeenCalledWith(
+            'PATCH',
+            'company/product/category/move',
+            expect.any(FormData),
+            expect.any(String),
+        );
+        expect(Object.fromEntries(vi.mocked(sendRequest).mock.calls[0]![2])).toMatchObject({
+            'source_id': '3',
+            'position': 'into',
+        });
+    });
+
+    it('redirects the user without the permission to the forbidden page', async () => {
+        await renderServer(<CategoryMovePage />);
+
+        expect(redirect).toHaveBeenCalledWith('/common/forbidden');
+    });
+});
