@@ -41,8 +41,8 @@ describe('Admin company index page', () => {
         expect(screen.getByLabelText('name')).toHaveValue('Lar');
         await waitFor(() => expect(screen.getByLabelText('subscription_id')).toHaveAttribute('placeholder', 'Premium'));
         expect(searchRecords).toHaveBeenCalledWith(
-            'admin/company/subscription',
-            'name',
+            'common/record/company_subscription',
+            'value',
             { 'filter.id': ['2'] },
             undefined,
             undefined,

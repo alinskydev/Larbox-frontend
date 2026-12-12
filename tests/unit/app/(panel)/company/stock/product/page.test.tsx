@@ -38,6 +38,13 @@ describe('Company stock product index page', () => {
             'with[]': ['stock', 'product'],
         });
         await waitFor(() => expect(screen.getByLabelText('stock_id')).toHaveAttribute('placeholder', 'Main'));
+        expect(searchRecords).toHaveBeenCalledWith(
+            'common/record/stock',
+            'value',
+            { 'filter.id': ['1'] },
+            undefined,
+            undefined,
+        );
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/stock/product');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('MainMilk31,000.001.20');
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();

@@ -16,9 +16,10 @@ export default function CompanyInputs({ isParentDisabled = false }: { isParentDi
                 <TextInput name="address" />
                 <RecordInput
                     name="subscription_id"
-                    url="admin/company/subscription"
-                    urlField="name"
+                    url="common/record/company_subscription"
+                    urlField="value"
                     relation="subscription"
+                    relationField="name"
                 />
                 <RecordInput
                     name="parent_id"

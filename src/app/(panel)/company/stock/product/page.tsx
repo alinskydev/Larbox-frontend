@@ -26,7 +26,7 @@ export default async function StockProductIndexPage({ searchParams }: PageProps)
             <PageHeader title={__('Остатки на складах')} />
 
             <ResourceFilters params={params}>
-                <RecordInput name="filter.stock_id" url="company/stock/stock" urlField="name" />
+                <RecordInput name="filter.stock_id" url="common/record/stock" urlField="value" />
                 <RecordInput name="filter.product_id" url="common/record/product" urlField="value" />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">

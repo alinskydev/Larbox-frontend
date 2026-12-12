@@ -26,7 +26,7 @@ export default async function SaleCreatePage(): Promise<ReactNode> {
                 record={{ products: [{}], transactions: [{}] }}
             >
                 <FormSection title="Основное">
-                    <RecordInput name="stock_id" url="company/stock/stock" urlField="name" />
+                    <RecordInput name="stock_id" url="common/record/stock" urlField="value" />
                 </FormSection>
 
                 <FormSection title="Товары">

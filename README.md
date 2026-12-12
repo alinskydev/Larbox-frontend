@@ -112,7 +112,7 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 | Yes / no, not for filters | `CheckboxInput`, `SwitchInput` |
 | Choice from `options` | `SelectInput`, `SearchSelectInput` (with search and `isMultiple`) |
 | Choice from an enum of `common/system` | `EnumSelectInput` (`module`, `enumName`, `values` to offer only some of them) |
-| Records of the API | `RecordInput` (`isMultiple` only with `common/record/*`) |
+| Records of the API | `RecordInput`, always through `common/record/<table>`, so that a select needs no permission of the entity |
 | Files | `FileInput`, `FilesInput`, `ImageInput`, `ImagesInput`: `previewName` takes the old files from another field, `previewPath` is the size of an image to show, `scaleDown_100.webp` by default, `isRemovable={false}` hides «Убрать» for a file the backend only replaces |
 | Arrays | `TagsInput` for strings, `RowsInput` for objects |
 | Permissions of a role | `RoutesInput` (`routes`: the tree of `available-routes`) |

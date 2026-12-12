@@ -37,7 +37,7 @@ export default async function PurchaseIndexPage({ searchParams }: PageProps): Pr
             </PageHeader>
 
             <ResourceFilters params={params}>
-                <RecordInput name="filter.stock_id" url="company/stock/stock" urlField="name" />
+                <RecordInput name="filter.stock_id" url="common/record/stock" urlField="value" />
                 <EnumSelectInput name="filter.status" module="Trade" enumName="PurchaseStatus" emptyText="Все" />
                 <DateInput name="filter.created_at.0" label="Дата создания с" />
                 <DateInput name="filter.created_at.1" label="Дата создания по" />

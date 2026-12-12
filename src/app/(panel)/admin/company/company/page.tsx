@@ -51,7 +51,7 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
                     emptyText="Все"
                     options={{ '1': 'Только головные', '0': 'Только дочерние' }}
                 />
-                <RecordInput name="filter.subscription_id" url="admin/company/subscription" urlField="name" />
+                <RecordInput name="filter.subscription_id" url="common/record/company_subscription" urlField="value" />
                 <ResourceDeletedFilter url={url} />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
