@@ -12,5 +12,7 @@ export default function HiddenInput({ name, defaultValue }: Props): ReactNode {
     const input = useInput<string | number>(name);
     const value = input.value ?? defaultValue;
 
-    return value !== undefined && <input type="hidden" name={input.name} value={value} />;
+    if (value === undefined) return null;
+
+    return <input type="hidden" name={input.name} value={value} />;
 }

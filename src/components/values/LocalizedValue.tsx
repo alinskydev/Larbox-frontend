@@ -5,5 +5,7 @@ import { getLocale } from '@/lib/utils/locale';
 export default async function LocalizedValue({ value }: ValueProps<Record<string, string | null>>): Promise<ReactNode> {
     const locale = await getLocale();
 
-    return value?.[locale];
+    if (!value?.[locale]) return null;
+
+    return value[locale];
 }

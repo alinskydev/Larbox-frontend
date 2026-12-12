@@ -13,5 +13,7 @@ export default function FileValue({ value, number }: Props): ReactNode {
     const { __ } = useLocale();
     const text = number ? __('Ссылка №:number', { number }) : __('Ссылка');
 
-    return value && <LinkValue value={text} href={value} target="_blank" />;
+    if (!value) return null;
+
+    return <LinkValue value={text} href={value} target="_blank" />;
 }
