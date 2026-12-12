@@ -95,7 +95,7 @@ describe('useRequest', () => {
         expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
     });
 
-    it('keeps the field errors, toasts the errors of the missing fields and scrolls to the first field', async () => {
+    it('keeps the field errors, toasts the errors of the missing fields, scrolls to and focuses the first field', async () => {
         render(
             <>
                 <input id="name" />
@@ -121,5 +121,6 @@ describe('useRequest', () => {
         expect(result.current.errors).toEqual(errors);
         expect(screen.queryByText('Name error')).not.toBeInTheDocument();
         expect(vi.mocked(Element.prototype.scrollIntoView).mock.contexts).toEqual([document.getElementById('name')]);
+        expect(document.getElementById('name')).toHaveFocus();
     });
 });

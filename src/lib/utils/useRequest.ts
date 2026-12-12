@@ -54,7 +54,10 @@ export function useRequest(): RequestState {
 
         const fieldsSelector = fieldErrors.map(([field]) => `#${CSS.escape(field)}`).join(',');
 
-        document.querySelector(fieldsSelector)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const firstField = document.querySelector<HTMLElement>(fieldsSelector);
+
+        firstField?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstField?.focus({ preventScroll: true });
     }
 
     return { errors, isPending, send };
