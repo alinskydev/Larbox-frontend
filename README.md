@@ -125,6 +125,8 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 
 A range in `ResourceFilters` is two inputs: `<DateInput name="filter.created_at.0" label="..." />` and `<DateInput name="filter.created_at.1" label="..." />`.
 
+An empty array is not sent: `TagsInput`, `RecordInput isMultiple` and `SearchSelectInput isMultiple` send nothing without values, the backend takes `?? []`. Only `RoutesInput` adds a hidden empty `routes`, because `RoleRequest` requires it to be `present`.
+
 All files of one form must fit into `maxFilesSizeMb` of `src/lib/config/app.ts`, a bigger form is not sent.
 
 ## Values
