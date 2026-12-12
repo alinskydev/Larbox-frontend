@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
+import DateInput from '@/components/inputs/DateInput';
+import RecordInput from '@/components/inputs/RecordInput';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
@@ -32,6 +34,7 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
             <PageHeader title={__('Компании')} />
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <TextInput name="filter.name" />
                 <SelectInput
                     name="filter.is_root"
@@ -39,6 +42,14 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
                     emptyText="Все"
                     options={{ '0': 'Только дочерние', '1': 'Только головные' }}
                 />
+                <RecordInput
+                    name="filter.creator_id"
+                    url="common/record/user"
+                    urlField="value"
+                    urlFallbackField="username"
+                />
+                <DateInput name="filter.created_at.0" label="Дата создания с" />
+                <DateInput name="filter.created_at.1" label="Дата создания по" />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}

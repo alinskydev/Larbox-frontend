@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import RecordInput from '@/components/inputs/RecordInput';
+import TextInput from '@/components/inputs/TextInput';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
@@ -26,8 +27,14 @@ export default async function StockProductIndexPage({ searchParams }: PageProps)
             <PageHeader title={__('Остатки на складах')} />
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <RecordInput name="filter.stock_id" url="common/record/stock" urlField="value" />
+                <TextInput name="filter.batch_id" type="number" />
                 <RecordInput name="filter.product_id" url="common/record/product" urlField="value" />
+                <TextInput name="filter.purchase_price.0" label="Цена закупки от" type="number" />
+                <TextInput name="filter.purchase_price.1" label="Цена закупки до" type="number" />
+                <TextInput name="filter.quantity.0" label="Количество от" type="number" />
+                <TextInput name="filter.quantity.1" label="Количество до" type="number" />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}

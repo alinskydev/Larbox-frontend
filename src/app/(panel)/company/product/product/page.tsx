@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Can from '@/components/access/Can';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
+import DateInput from '@/components/inputs/DateInput';
 import RecordInput from '@/components/inputs/RecordInput';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
@@ -51,6 +52,7 @@ export default async function ProductIndexPage({ searchParams }: PageProps): Pro
             </PageHeader>
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <TextInput name="filter.search" label="Название или штрихкод" />
                 <RecordInput name="filter.category_id" url="common/record/product_category_list" urlField="value" />
                 <RecordInput name="filter.brand_id" url="common/record/product_brand" urlField="value" />
@@ -62,6 +64,14 @@ export default async function ProductIndexPage({ searchParams }: PageProps): Pro
                 />
                 <TextInput name="filter.price.price.0" label="Цена от" type="number" />
                 <TextInput name="filter.price.price.1" label="Цена до" type="number" />
+                <RecordInput
+                    name="filter.creator_id"
+                    url="common/record/user"
+                    urlField="value"
+                    urlFallbackField="username"
+                />
+                <DateInput name="filter.created_at.0" label="Дата создания с" />
+                <DateInput name="filter.created_at.1" label="Дата создания по" />
                 <ResourceDeletedFilter url={url} />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">

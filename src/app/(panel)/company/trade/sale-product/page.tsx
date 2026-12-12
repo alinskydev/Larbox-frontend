@@ -28,8 +28,18 @@ export default async function SaleProductIndexPage({ searchParams }: PageProps):
             <PageHeader title={__('Товары продаж')} />
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <TextInput name="filter.sale_id" type="number" />
+                <TextInput name="filter.batch_id" type="number" />
                 <RecordInput name="filter.product_id" url="common/record/product" urlField="value" />
+                <TextInput name="filter.purchase_price.0" label="Цена закупки от" type="number" />
+                <TextInput name="filter.purchase_price.1" label="Цена закупки до" type="number" />
+                <TextInput name="filter.sale_price.0" label="Цена продажи от" type="number" />
+                <TextInput name="filter.sale_price.1" label="Цена продажи до" type="number" />
+                <TextInput name="filter.sold_quantity.0" label="Продано от" type="number" />
+                <TextInput name="filter.sold_quantity.1" label="Продано до" type="number" />
+                <TextInput name="filter.returned_quantity.0" label="Возвращено от" type="number" />
+                <TextInput name="filter.returned_quantity.1" label="Возвращено до" type="number" />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}

@@ -96,6 +96,27 @@ describe('searchRecords', () => {
         expect(response.data).toEqual([{ id: 1, name: 'Larbox' }]);
     });
 
+    it('names a record by the fallback field when its field is blank', async () => {
+        vi.mocked(request).mockResolvedValue({
+            ok: true,
+            status: 200,
+            data: {
+                data: [
+                    { id: 1, value: ' ', username: 'admin' },
+                    { id: 2, value: 'Petrov Ivan', username: 'ivan' },
+                ],
+                meta: { current_page: 1, last_page: 1, total: 2 },
+            },
+        });
+
+        const response = await searchRecords('common/record/user', 'value', {}, '', 1, 'username');
+
+        expect(response.data).toEqual([
+            { id: 1, name: 'admin' },
+            { id: 2, name: 'Petrov Ivan' },
+        ]);
+    });
+
     it('returns the failed response as it is', async () => {
         const failedResponse = { ok: false, status: 403, data: { message: 'Forbidden' } } as const;
         vi.mocked(request).mockResolvedValue(failedResponse);

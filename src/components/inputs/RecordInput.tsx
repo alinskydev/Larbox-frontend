@@ -14,6 +14,7 @@ type Value = { id: number } | string | number;
 interface Props extends ComboboxProps {
     url: string;
     urlField: string;
+    urlFallbackField?: string;
     relation?: string;
     relationField?: string;
     params?: Params;
@@ -22,6 +23,7 @@ interface Props extends ComboboxProps {
 export default function RecordInput({
     url,
     urlField,
+    urlFallbackField = urlField,
     relation,
     relationField = urlField,
     params = {},
@@ -39,7 +41,9 @@ export default function RecordInput({
     const [selected, setSelected] = useState(records);
 
     useEffect(() => {
-        const ids = toArray(input.value).map(String);
+        const ids = toArray(input.value)
+            .map(String)
+            .filter((id) => id !== '');
         const idParam = isMultiple ? 'filter.id[]' : 'filter.id';
 
         if (records.length === 0 && ids.length > 0) {
@@ -50,7 +54,7 @@ export default function RecordInput({
     }, []);
 
     async function load(params: Params, search?: string, page?: number): Promise<Option[]> {
-        const response = await searchRecords(url, urlField, params, search, page).catch(() => null);
+        const response = await searchRecords(url, urlField, params, search, page, urlFallbackField).catch(() => null);
 
         if (!response) throw new Error('Нет связи с сервером');
         if (!response.ok) throw new Error(response.data.message);

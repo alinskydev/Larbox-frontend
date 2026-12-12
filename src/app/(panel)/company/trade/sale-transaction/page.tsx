@@ -31,6 +31,7 @@ export default async function SaleTransactionIndexPage({ searchParams }: PagePro
             <PageHeader title={__('Транзакции продаж')} />
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <TextInput name="filter.sale_id" type="number" />
                 <EnumSelectInput name="filter.type" module="Trade" enumName="SaleTransactionType" emptyText="Все" />
                 <EnumSelectInput
@@ -39,6 +40,8 @@ export default async function SaleTransactionIndexPage({ searchParams }: PagePro
                     enumName="SaleTransactionPaymentType"
                     emptyText="Все"
                 />
+                <TextInput name="filter.amount.0" label="Сумма от" type="number" />
+                <TextInput name="filter.amount.1" label="Сумма до" type="number" />
                 <DateInput name="filter.created_at.0" label="Дата создания с" />
                 <DateInput name="filter.created_at.1" label="Дата создания по" />
                 <Button>{__('Найти')}</Button>

@@ -51,6 +51,7 @@ describe('RecordInput', () => {
             { 'filter.id': ['5'] },
             undefined,
             undefined,
+            'name',
         );
     });
 
@@ -70,7 +71,31 @@ describe('RecordInput', () => {
             { 'filter.id[]': ['5'] },
             undefined,
             undefined,
+            'name',
         );
+    });
+
+    it('searches with the fallback field for an empty name', async () => {
+        vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [{ id: 5, name: 'admin' }] });
+
+        render(<RecordInput name="user_id" url="common/record/user" urlField="value" urlFallbackField="username" />);
+
+        await userEvent.click(screen.getByLabelText('user_id'));
+
+        expect(await screen.findByRole('option', { name: 'admin' })).toBeInTheDocument();
+        expect(searchRecords).toHaveBeenCalledWith('common/record/user', 'value', {}, '', 1, 'username');
+    });
+
+    it('does not load a record for an empty value of the filters', () => {
+        render(
+            <FormScope record={{ 'filter.creator_id': '' }}>
+                <RecordInput name="filter.creator_id" url="common/record/user" urlField="value" />
+            </FormScope>,
+        );
+
+        expect(searchRecords).not.toHaveBeenCalled();
+        expect(screen.getByLabelText('creator_id')).toHaveAttribute('placeholder', 'Начните вводить название');
+        expect(document.querySelector('input[type="hidden"][name="filter.creator_id"]')).toHaveValue('');
     });
 
     it('searches with the search text and the params', async () => {
@@ -94,6 +119,7 @@ describe('RecordInput', () => {
             { 'filter.is_root': '0' },
             'Lar',
             1,
+            'name',
         );
         expect(vi.mocked(searchRecords).mock.calls.map((call) => call[3])).not.toContain('La');
         expect(document.querySelector('input[type="hidden"][name="company_id"]')).toHaveValue('5');

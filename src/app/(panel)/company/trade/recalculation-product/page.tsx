@@ -4,6 +4,7 @@ import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import DateInput from '@/components/inputs/DateInput';
 import RecordInput from '@/components/inputs/RecordInput';
+import TextInput from '@/components/inputs/TextInput';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
@@ -38,7 +39,16 @@ export default async function RecalculationProductIndexPage({ searchParams }: Pa
             </PageHeader>
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <RecordInput name="filter.product_id" url="common/record/product" urlField="value" />
+                <TextInput name="filter.price.0" label="Цена от" type="number" />
+                <TextInput name="filter.price.1" label="Цена до" type="number" />
+                <RecordInput
+                    name="filter.creator_id"
+                    url="common/record/user"
+                    urlField="value"
+                    urlFallbackField="username"
+                />
                 <DateInput name="filter.created_at.0" label="Дата создания с" />
                 <DateInput name="filter.created_at.1" label="Дата создания по" />
                 <Button>{__('Найти')}</Button>

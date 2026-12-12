@@ -28,8 +28,15 @@ export default async function PurchaseProductIndexPage({ searchParams }: PagePro
             <PageHeader title={__('Товары оприходований')} />
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <TextInput name="filter.purchase_id" type="number" />
                 <RecordInput name="filter.product_id" url="common/record/product" urlField="value" />
+                <TextInput name="filter.purchase_price.0" label="Цена закупки от" type="number" />
+                <TextInput name="filter.purchase_price.1" label="Цена закупки до" type="number" />
+                <TextInput name="filter.sale_price.0" label="Цена продажи от" type="number" />
+                <TextInput name="filter.sale_price.1" label="Цена продажи до" type="number" />
+                <TextInput name="filter.quantity.0" label="Количество от" type="number" />
+                <TextInput name="filter.quantity.1" label="Количество до" type="number" />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}

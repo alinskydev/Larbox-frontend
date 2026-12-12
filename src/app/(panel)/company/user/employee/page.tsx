@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Can from '@/components/access/Can';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
+import RecordInput from '@/components/inputs/RecordInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
 import ResourceRestoreButton from '@/components/resource/buttons/ResourceRestoreButton';
@@ -38,8 +39,23 @@ export default async function EmployeeIndexPage({ searchParams }: PageProps): Pr
             </PageHeader>
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <TextInput name="filter.username_or_phone" />
                 <TextInput name="filter.full_name" />
+                <RecordInput name="filter.company_id" url="common/record/company" urlField="value" />
+                <RecordInput
+                    name="filter.roles.id"
+                    url="common/record/user_role"
+                    urlField="value"
+                    params={{ 'filter.type': 'company_employee' }}
+                    isMultiple
+                />
+                <RecordInput
+                    name="filter.creator_id"
+                    url="common/record/user"
+                    urlField="value"
+                    urlFallbackField="username"
+                />
                 <ResourceDeletedFilter url={url} />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">

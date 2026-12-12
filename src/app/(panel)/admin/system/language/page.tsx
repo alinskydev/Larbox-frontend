@@ -30,6 +30,7 @@ export default async function LanguageIndexPage({ searchParams }: PageProps): Pr
             <PageHeader title={__('Языки')} />
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <TextInput name="filter.search" label="Название или код" />
                 <SelectInput name="filter.is_active" emptyText="Все" options={{ '0': 'Нет', '1': 'Да' }} />
                 <SelectInput name="filter.is_main" emptyText="Все" options={{ '0': 'Нет', '1': 'Да' }} />

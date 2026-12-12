@@ -30,6 +30,7 @@ export default async function RecordActionIndexPage({ searchParams }: PageProps)
             <PageHeader title={__('Журнал действий')} />
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <SelectInput
                     name="filter.auditable_type"
                     emptyText="Все"

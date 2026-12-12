@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Can from '@/components/access/Can';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
+import RecordInput from '@/components/inputs/RecordInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
@@ -36,7 +37,14 @@ export default async function RoleIndexPage({ searchParams }: PageProps): Promis
             </PageHeader>
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <TextInput name="filter.name" />
+                <RecordInput
+                    name="filter.creator_id"
+                    url="common/record/user"
+                    urlField="value"
+                    urlFallbackField="username"
+                />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}

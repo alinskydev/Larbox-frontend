@@ -5,6 +5,7 @@ import PageHeader from '@/components/elements/PageHeader';
 import DateInput from '@/components/inputs/DateInput';
 import EnumSelectInput from '@/components/inputs/EnumSelectInput';
 import RecordInput from '@/components/inputs/RecordInput';
+import TextInput from '@/components/inputs/TextInput';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
@@ -36,8 +37,15 @@ export default async function SaleIndexPage({ searchParams }: PageProps): Promis
             </PageHeader>
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <RecordInput name="filter.stock_id" url="common/record/stock" urlField="value" />
                 <EnumSelectInput name="filter.status" module="Trade" enumName="SaleStatus" emptyText="Все" />
+                <RecordInput
+                    name="filter.creator_id"
+                    url="common/record/user"
+                    urlField="value"
+                    urlFallbackField="username"
+                />
                 <DateInput name="filter.created_at.0" label="Дата создания с" />
                 <DateInput name="filter.created_at.1" label="Дата создания по" />
                 <Button>{__('Найти')}</Button>

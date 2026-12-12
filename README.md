@@ -88,7 +88,7 @@ A page requests its data with `get()` and builds itself from independent parts. 
 
 `src/components/inputs/`: one component per input type, the same ones are used in forms and in `ResourceFilters`. The label, value and error are found by `name`, `label` replaces the label, `hint` adds a text under the input, `className` adds classes to its wrapper. Simple inputs also take native attributes: `required`, `disabled`, `defaultValue`, `type="number"`.
 
-`RecordInput` takes `urlField`, the field of `url` to search by and to show, and `relation` with `relationField`, the loaded relation and its field with the text of the current value. The list is loaded by pages while it is scrolled.
+`RecordInput` takes `urlField`, the field of `url` to search by and to show, `urlFallbackField`, the field to show when `urlField` is empty (`username` of a user without a name), and `relation` with `relationField`, the loaded relation and its field with the text of the current value. The list is loaded by pages while it is scrolled.
 
 `LocalizedInput` repeats the inputs inside it for every language, `name` becomes `name.ru`, `name.en`, `name.uz`. They are placed one under another, `className` puts them in a row:
 

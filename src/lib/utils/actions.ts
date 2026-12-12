@@ -48,6 +48,7 @@ export async function searchRecords(
     params: Params,
     search: string = '',
     page: number = 1,
+    fallbackField: string = field,
 ): Promise<ApiResponse<Option[]>> {
     const query = toApiQuery({ ...params, [`filter.${field}`]: search, page: String(page) });
     const response = await request<Paginated<{ id: number }>>('GET', `${url}?${query}`);
@@ -55,7 +56,10 @@ export async function searchRecords(
     if (response.status === 401) revalidatePath('/', 'layout');
     if (!response.ok) return response;
 
-    const options = response.data.data.map((record) => ({ id: record.id, name: dataGetText(record, field) }));
+    const options = response.data.data.map((record) => ({
+        id: record.id,
+        name: dataGetText(record, field).trim() || dataGetText(record, fallbackField),
+    }));
 
     return { ...response, data: options };
 }

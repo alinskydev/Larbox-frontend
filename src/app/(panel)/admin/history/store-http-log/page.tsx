@@ -33,6 +33,7 @@ export default async function StoreHttpLogIndexPage({ searchParams }: PageProps)
             <PageHeader title={__('Запросы к Store')} />
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <SelectInput
                     name="filter.request_path"
                     emptyText="Все"
@@ -40,7 +41,12 @@ export default async function StoreHttpLogIndexPage({ searchParams }: PageProps)
                 />
                 <TextInput name="filter.response_status" type="number" />
                 <RecordInput name="filter.company_id" url="common/record/company" urlField="value" />
-                <RecordInput name="filter.creator_id" url="common/record/user" urlField="value" />
+                <RecordInput
+                    name="filter.creator_id"
+                    url="common/record/user"
+                    urlField="value"
+                    urlFallbackField="username"
+                />
                 <DateTimeInput name="filter.created_at.0" label="Дата от" />
                 <DateTimeInput name="filter.created_at.1" label="Дата до" />
                 <TextInput name="filter.product_create___name" label="Название товара" />

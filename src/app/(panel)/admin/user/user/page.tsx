@@ -42,10 +42,24 @@ export default async function UserIndexPage({ searchParams }: PageProps): Promis
             </PageHeader>
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <TextInput name="filter.username_or_phone" />
                 <TextInput name="filter.full_name" />
                 <EnumSelectInput module="User" enumName="UserType" name="filter.type" emptyText="Все" />
                 <RecordInput name="filter.company_id" url="common/record/company" urlField="value" />
+                <RecordInput name="filter.roles.id" url="common/record/user_role" urlField="value" isMultiple />
+                <RecordInput
+                    name="filter.responsible_companies.id"
+                    url="common/record/company"
+                    urlField="value"
+                    isMultiple
+                />
+                <RecordInput
+                    name="filter.creator_id"
+                    url="common/record/user"
+                    urlField="value"
+                    urlFallbackField="username"
+                />
                 <ResourceDeletedFilter url={url} isSuperadminOnly />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">

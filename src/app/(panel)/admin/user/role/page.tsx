@@ -3,6 +3,7 @@ import SuperadminOnly from '@/components/access/SuperadminOnly';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import EnumSelectInput from '@/components/inputs/EnumSelectInput';
+import RecordInput from '@/components/inputs/RecordInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
@@ -38,6 +39,7 @@ export default async function RoleIndexPage({ searchParams }: PageProps): Promis
             </PageHeader>
 
             <ResourceFilters params={params}>
+                <TextInput name="filter.id" type="number" />
                 <TextInput name="filter.name" />
                 <EnumSelectInput
                     module="User"
@@ -45,6 +47,12 @@ export default async function RoleIndexPage({ searchParams }: PageProps): Promis
                     name="filter.type"
                     values={['admin', 'company_director']}
                     emptyText="Все"
+                />
+                <RecordInput
+                    name="filter.creator_id"
+                    url="common/record/user"
+                    urlField="value"
+                    urlFallbackField="username"
                 />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
