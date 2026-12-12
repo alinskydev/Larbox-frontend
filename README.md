@@ -80,7 +80,7 @@ A page requests its data with `get()` and builds itself from independent parts. 
 | `ResourceAction` | A button that sends a request without a form, `data` adds fields to it, give `title` if it has only an icon |
 | `ResourceDownloadButton` | A button that downloads a file of the API (`params` such as `format: 'excel'`), a queued export shows the message of the backend |
 
-`ResourceDeletedFilter` and the buttons of a row check the permission themselves, with `isSuperadminOnly` they are shown only to the superadmin. Wrap everything else in `Can`, `ResourceAction` too. `Can` around a whole page needs `redirectUrl`.
+`ResourceDeletedFilter` and the buttons of a row check the permission themselves, with `isSuperadminOnly` they are shown only to the superadmin. Wrap everything else in `Can`, `ResourceAction` too. `Can` around a whole page needs `redirectUrl`. `common/*` routes are open to every signed-in user and are not role permissions: never wrap them in `Can` and never add them to `menu`.
 
 ## Inputs
 
@@ -161,7 +161,7 @@ A field without a translation is shown by its name. `common/system` is closed fo
 
 ## Profile and system data
 
-`common/user/profile` and `common/system` are requested only by the layouts: when the site is opened, after login and when the language is changed. Components take them from `useUser()` and `useLocale()`, pages must not request them.
+`common/user/profile` and `common/system` are requested only by the layouts: when the site is opened, after login and when the language is changed. Components take them from `useUser()` and `useLocale()`, pages must not request them. The only exception is the profile page `(panel)/common/user/profile`: it needs the whole record, which `useUser()` does not give.
 
 After changing the user's own profile call `router.refresh()`, it reloads the layouts too.
 
