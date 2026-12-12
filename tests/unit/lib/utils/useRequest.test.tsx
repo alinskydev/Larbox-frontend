@@ -118,7 +118,7 @@ describe('useRequest', () => {
         );
 
         expect(await screen.findByText('Company error')).toBeInTheDocument();
-        expect(result.current.errors).toEqual(errors);
+        await waitFor(() => expect(result.current.errors).toEqual(errors));
         expect(screen.queryByText('Name error')).not.toBeInTheDocument();
         expect(vi.mocked(Element.prototype.scrollIntoView).mock.contexts).toEqual([document.getElementById('name')]);
         expect(document.getElementById('name')).toHaveFocus();
