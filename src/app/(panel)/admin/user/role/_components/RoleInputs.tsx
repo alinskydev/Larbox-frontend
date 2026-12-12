@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
+import RoleRoutesInput from '@/app/(panel)/admin/user/role/_components/RoleRoutesInput';
 import FormSection from '@/components/form/FormSection';
 import CheckboxInput from '@/components/inputs/CheckboxInput';
-import EnumSelectInput from '@/components/inputs/EnumSelectInput';
-import RoutesInput from '@/components/inputs/RoutesInput';
 import TextareaInput from '@/components/inputs/TextareaInput';
 import TextInput from '@/components/inputs/TextInput';
 import type { RouteTree } from '@/lib/models/user';
@@ -17,19 +16,11 @@ export default function RoleInputs({ routes, hasType = false }: Props): ReactNod
         <>
             <FormSection title="Основное">
                 <TextInput name="name" />
-                {hasType && (
-                    <EnumSelectInput
-                        module="User"
-                        enumName="UserType"
-                        name="type"
-                        values={['admin', 'company_director']}
-                    />
-                )}
                 <TextareaInput name="description" className="col-span-full" />
             </FormSection>
 
             <FormSection title="Права">
-                <RoutesInput name="routes" routes={routes} className="col-span-full" />
+                <RoleRoutesInput routes={routes} hasType={hasType} />
             </FormSection>
 
             <CheckboxInput name="is_confirmed" />

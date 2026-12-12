@@ -12,7 +12,14 @@ const routes = { admin: { company: { company: { index: 'admin.company.company.in
 describe('RoleInputs', () => {
     it('fills the fields and the routes from the role', () => {
         render(
-            <FormScope record={{ name: 'Admin 1', description: 'Main', routes: ['admin.company.company.index'] }}>
+            <FormScope
+                record={{
+                    name: 'Admin 1',
+                    type: 'admin',
+                    description: 'Main',
+                    routes: ['admin.company.company.index'],
+                }}
+            >
                 <RoleInputs routes={routes} />
             </FormScope>,
         );
