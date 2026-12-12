@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import FormScope, { useInput } from '@/components/form/FormScope';
 import LocalizedInput from '@/components/inputs/LocalizedInput';
 import TextareaInput from '@/components/inputs/TextareaInput';
-import type { SeoMeta } from '@/lib/models/product';
+import type { SeoMeta } from '@/lib/models/seo';
 
 export default function SeoMetaInput(): ReactNode {
     const input = useInput<SeoMeta>('seo_meta_as_array');

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import SeoMetaInput from '@/app/(panel)/company/product/_components/SeoMetaInput';
 import FormScope from '@/components/form/FormScope';
+import SeoMetaInput from '@/components/inputs/SeoMetaInput';
 
 describe('SeoMetaInput', () => {
     it('fills the tags of every language from the parsed meta', () => {

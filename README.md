@@ -119,6 +119,7 @@ An input of your own is any markup inside `InputWrapper`, its name and value com
 | Arrays | `TagsInput` for strings, `RowsInput` for objects |
 | Permissions of a role | `RoutesInput` (`routes`: the tree of `available-routes`) |
 | `localizedRules()` | `LocalizedInput` around any input |
+| SEO meta tags (`SeoMetaFormRequestTrait`) | `SeoMetaInput`: reads `seo_meta_as_array`, sends `seo_meta` for every language |
 
 `DateInput` and `DateTimeInput` show `DD.MM.YYYY` and `DD.MM.YYYY HH:mm`, but take and send `YYYY-MM-DD` and `YYYY-MM-DD HH:mm`. `DateValue` shows the same date, `DateTimeValue` adds seconds: `DD.MM.YYYY HH:mm:ss`. `PhoneInput` shows `+998 90 123 45 67` and sends `998901234567`.
 

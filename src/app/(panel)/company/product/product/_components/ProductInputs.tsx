@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import SeoMetaInput from '@/app/(panel)/company/product/_components/SeoMetaInput';
 import OptionsInput from '@/app/(panel)/company/product/product/_components/OptionsInput';
 import FormSection from '@/components/form/FormSection';
 import ImagesInput from '@/components/inputs/ImagesInput';
 import LocalizedInput from '@/components/inputs/LocalizedInput';
 import RecordInput from '@/components/inputs/RecordInput';
+import SeoMetaInput from '@/components/inputs/SeoMetaInput';
 import TextEditorInput from '@/components/inputs/TextEditorInput';
 import TextInput from '@/components/inputs/TextInput';
 

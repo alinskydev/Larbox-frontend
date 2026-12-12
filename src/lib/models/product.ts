@@ -1,9 +1,8 @@
 import type { Model } from '@/lib/models/base';
 import type { Company } from '@/lib/models/company';
+import type { SeoMeta } from '@/lib/models/seo';
 import type { User } from '@/lib/models/user';
 import type { Image } from '@/lib/types/image';
-
-export type SeoMeta = Record<string, Record<string, string>[]>;
 
 export interface Brand extends Model {
     id: number;
