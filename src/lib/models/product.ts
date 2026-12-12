@@ -91,7 +91,7 @@ export interface Product extends Model {
     description: Record<string, string | null>;
     image_list: string[];
     image_list_thumbs: Image[];
-    stock_quantity?: number;
+    stock_quantity?: string;
     seo_meta_as_array?: SeoMeta;
     created_at: string;
     updated_at: string;
