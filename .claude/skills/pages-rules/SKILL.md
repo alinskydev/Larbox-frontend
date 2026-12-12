@@ -5,7 +5,7 @@ description: Mandatory standards for pages, layouts and page-only components in 
 
 # Pages Rules
 
-Location: `src/app/`. `(panel)/` is the layout of signed-in users (not a part of the URL): `(panel)/<area>/<module>/<entity>/`, the URL is the same as in the API. `common/auth/` are guest pages, their requests go from the browser through `AuthForm`. `debug/` lists API requests in dev. Root `layout.tsx` (locale, translations, enums, toasts), `(panel)/layout.tsx` (profile, `Sidebar`), `error.tsx`, `not-found.tsx`, `(panel)/common/forbidden/page.tsx`.
+Location: `src/app/`. `(panel)/` is the layout of signed-in users (not a part of the URL): `(panel)/<area>/<module>/<entity>/`, the URL is the same as in the API. `common/auth/` are guest pages, their requests go from the browser through `AuthForm`. `debug/` lists API requests in dev. Root `layout.tsx` (locale, translations, enums, toasts), `(panel)/layout.tsx` (profile, `Sidebar`), `error.tsx` and `not-found.tsx` (guest pages, unknown URLs, errors of the panel layout), `(panel)/error.tsx` and `(panel)/not-found.tsx` (pages of the panel, inside it), `global-error.tsx` (errors of the root layout, own `<html>`), `(panel)/common/forbidden/page.tsx`.
 Canonical: `src/app/(panel)/admin/company/subscription/` (plain entity), `src/app/(panel)/admin/company/company/` (relations, restore, files, rows, an extra form page, an action button), `src/app/(panel)/company/company/company/` (the same entity in another area).
 
 ## Backend → frontend
