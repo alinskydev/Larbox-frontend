@@ -8,12 +8,13 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import ImagesValue from '@/components/values/ImagesValue';
 import TextValue from '@/components/values/TextValue';
 import type { Brand } from '@/lib/models/product';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { toArray } from '@/lib/utils/data';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function BrandShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function BrandShowPage({
+    params,
+}: PageProps<'/company/product/brand/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/product/brand';

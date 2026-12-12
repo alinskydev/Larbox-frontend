@@ -7,11 +7,12 @@ import SubmitButton from '@/components/form/SubmitButton';
 import RecordInput from '@/components/inputs/RecordInput';
 import RowsInput from '@/components/inputs/RowsInput';
 import TextInput from '@/components/inputs/TextInput';
-import type { PageProps } from '@/lib/types/props';
 import { sendRequest } from '@/lib/utils/actions';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function PurchaseAddProductsPage({ params }: PageProps): Promise<ReactNode> {
+export default async function PurchaseAddProductsPage({
+    params,
+}: PageProps<'/company/trade/purchase/[id]/add-products'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/trade/purchase';

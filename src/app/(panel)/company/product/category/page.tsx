@@ -15,12 +15,13 @@ import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import TextValue from '@/components/values/TextValue';
 import type { Category } from '@/lib/models/product';
-import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function CategoryIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+export default async function CategoryIndexPage({
+    searchParams,
+}: PageProps<'/company/product/category'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/product/category';

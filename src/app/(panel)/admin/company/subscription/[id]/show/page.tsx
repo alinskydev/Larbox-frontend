@@ -8,11 +8,12 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
 import type { Subscription } from '@/lib/models/company';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function SubscriptionShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function SubscriptionShowPage({
+    params,
+}: PageProps<'/admin/company/subscription/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'admin/company/subscription';

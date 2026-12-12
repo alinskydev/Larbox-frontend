@@ -6,11 +6,12 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
 import type { RecalculationProduct } from '@/lib/models/trade';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function RecalculationProductShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function RecalculationProductShowPage({
+    params,
+}: PageProps<'/company/trade/recalculation-product/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/trade/recalculation-product';

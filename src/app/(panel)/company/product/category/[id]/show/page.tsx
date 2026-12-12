@@ -8,11 +8,12 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import LocalizedValue from '@/components/values/LocalizedValue';
 import TextValue from '@/components/values/TextValue';
 import type { Category } from '@/lib/models/product';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function CategoryShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function CategoryShowPage({
+    params,
+}: PageProps<'/company/product/category/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/product/category';

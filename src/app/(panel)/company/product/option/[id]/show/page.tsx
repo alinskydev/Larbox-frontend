@@ -5,11 +5,12 @@ import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import LocalizedValue from '@/components/values/LocalizedValue';
 import type { Option } from '@/lib/models/product';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getLocale } from '@/lib/utils/locale';
 
-export default async function OptionShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function OptionShowPage({
+    params,
+}: PageProps<'/company/product/option/[id]/show'>): Promise<ReactNode> {
     const locale = await getLocale();
 
     const url = 'company/product/option';

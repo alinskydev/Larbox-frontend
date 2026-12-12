@@ -9,6 +9,10 @@ describe('toQuery', () => {
     it('skips empty values', () => {
         expect(toQuery({ 'filter.name': '', page: '2' })).toBe('page=2');
     });
+
+    it('skips the missing values of the search params', () => {
+        expect(toQuery({ 'filter.name': undefined, page: '2' })).toBe('page=2');
+    });
 });
 
 describe('toApiQuery', () => {

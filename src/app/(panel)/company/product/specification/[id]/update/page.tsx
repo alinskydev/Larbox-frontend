@@ -5,12 +5,13 @@ import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import SubmitButton from '@/components/form/SubmitButton';
 import type { Specification } from '@/lib/models/product';
-import type { PageProps } from '@/lib/types/props';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getLocale, getTranslator } from '@/lib/utils/locale';
 
-export default async function SpecificationUpdatePage({ params }: PageProps): Promise<ReactNode> {
+export default async function SpecificationUpdatePage({
+    params,
+}: PageProps<'/company/product/specification/[id]/update'>): Promise<ReactNode> {
     const __ = await getTranslator();
     const locale = await getLocale();
 

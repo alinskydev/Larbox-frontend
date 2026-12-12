@@ -9,11 +9,12 @@ import LinkValue from '@/components/values/LinkValue';
 import RowsValue from '@/components/values/RowsValue';
 import TextValue from '@/components/values/TextValue';
 import type { Company } from '@/lib/models/company';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function CompanyShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function CompanyShowPage({
+    params,
+}: PageProps<'/company/company/company/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/company/company';

@@ -14,12 +14,11 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import LongTextValue from '@/components/values/LongTextValue';
 import TextValue from '@/components/values/TextValue';
 import type { Role } from '@/lib/models/user';
-import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function RoleIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+export default async function RoleIndexPage({ searchParams }: PageProps<'/company/user/role'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/user/role';

@@ -13,12 +13,13 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import ImageValue from '@/components/values/ImageValue';
 import TextValue from '@/components/values/TextValue';
 import type { Language } from '@/lib/models/system';
-import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function LanguageIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+export default async function LanguageIndexPage({
+    searchParams,
+}: PageProps<'/admin/system/language'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'admin/system/language';

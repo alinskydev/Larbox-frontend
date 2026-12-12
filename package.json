@@ -9,6 +9,7 @@
         "build": "next build",
         "start": "next start",
         "e2e": "playwright test",
+        "typecheck": "next typegen && tsc --noEmit",
         "test": "vitest run",
         "coverage": "vitest run --coverage",
         "format": "prettier --write .",

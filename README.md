@@ -14,7 +14,7 @@ Production: `npm run build`, then `npm run start`.
 
 Formatting: Prettier from `devDependencies` with `.prettierrc`, `npm run format` formats the project, `npm run format:check` only checks it.
 
-CI: `.github/workflows/checks.yml` runs `tsc`, `format:check`, `coverage` and `build` on a push to `main` and on pull requests; E2E only locally, they need the backend. Node `>=20.12` (`engines`).
+CI: `.github/workflows/checks.yml` runs `typecheck` (`next typegen` and `tsc`), `format:check`, `coverage` and `build` on a push to `main` and on pull requests; E2E only locally, they need the backend. Node `>=20.12` (`engines`).
 
 ## Unit tests
 

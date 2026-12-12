@@ -1,6 +1,6 @@
 import { toArray } from '@/lib/utils/data';
 
-export type Params = Record<string, string | string[]>;
+export type Params = Record<string, string | string[] | undefined>;
 
 export function toQuery(params: Params): string {
     const query = new URLSearchParams();

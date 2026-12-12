@@ -10,12 +10,13 @@ import ResourceTable from '@/components/resource/ResourceTable';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
 import type { StockProduct } from '@/lib/models/stock';
-import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function StockProductIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+export default async function StockProductIndexPage({
+    searchParams,
+}: PageProps<'/company/stock/product'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/stock/product';

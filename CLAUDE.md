@@ -25,7 +25,7 @@ Code is in `src/` (alias `@/`): pages in `app/`, shared components in `component
 ```bash
 npm run dev          # dev server on http://localhost:3000
 npm run build        # production build
-npx tsc --noEmit     # type check
+npm run typecheck    # route types (next typegen) and type check
 npm test             # Vitest once
 npm run coverage     # Vitest with coverage, fails below 90 %
 npm run format       # Prettier over the project

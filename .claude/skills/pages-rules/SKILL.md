@@ -18,7 +18,7 @@ The backend is `../larbox-2.loc` (conventions in its `AGENTS.md` and `.claude/sk
 - Model and its Resource → the interface in `src/lib/models/<module>.ts` (see `lib-rules`). Field labels come from the backend `lang/*/fields.php`, pages use only field names.
 
 ## Rules
-- `export default async function <Entity><Action>Page({ params, searchParams }: PageProps): Promise<ReactNode>`, take only the props the page uses.
+- `export default async function <Entity><Action>Page({ params, searchParams }: PageProps<'<route>'>): Promise<ReactNode>`, take only the props the page uses. `PageProps` is the global helper of Next (no import): the route is the folder path without route groups (`src/app/(panel)/admin/company/subscription/[id]/update/page.tsx` → `PageProps<'/admin/company/subscription/[id]/update'>`), it types `params` exactly.
 - Start of every page: `const __ = await getTranslator();` (and `const locale = await getLocale();` when the page needs the locale), a blank line, then `const url = '<api url>';` → route input (`const { id } = await params;` / `const params = await searchParams;`) → data loading. Derived values after it (`const { director } = company;`). Links are `` `/${url}` ``, `` `/${url}/${id}/show` ``.
 - Data only with `get<T>(url, params)` from `@/lib/utils/api`: it redirects a guest and 401 to login, 403 to `/common/forbidden`, calls `notFound()` on 404 and throws other errors to `error.tsx`. No `try/catch` in pages. Never request `common/user/profile` or `common/system` in a page, the layouts do it; components take them from `useUser()` and `useLocale()`. The only exception is the profile page `(panel)/common/user/profile`: it needs the whole record, `useUser()` does not give it.
 - A page builds itself from independent parts, no component may assemble a whole page or a fixed set of blocks from settings (`title`, `filters`, `columns`, `links`, `submitLabel`). Prefer children over settings.
@@ -57,12 +57,11 @@ import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import SubmitButton from '@/components/form/SubmitButton';
 import type { <Entity> } from '@/lib/models/<module>';
-import type { PageProps } from '@/lib/types/props';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function <Entity>UpdatePage({ params }: PageProps): Promise<ReactNode> {
+export default async function <Entity>UpdatePage({ params }: PageProps<'/<area>/<module>/<entity>/[id]/update'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = '<area>/<module>/<entity>';

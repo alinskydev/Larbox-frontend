@@ -5,12 +5,13 @@ import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import SubmitButton from '@/components/form/SubmitButton';
 import type { Company } from '@/lib/models/company';
-import type { PageProps } from '@/lib/types/props';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function CompanyUpdatePage({ params }: PageProps): Promise<ReactNode> {
+export default async function CompanyUpdatePage({
+    params,
+}: PageProps<'/admin/company/company/[id]/update'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'admin/company/company';

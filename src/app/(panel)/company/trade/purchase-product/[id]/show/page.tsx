@@ -6,11 +6,12 @@ import LinkValue from '@/components/values/LinkValue';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
 import type { PurchaseProduct } from '@/lib/models/trade';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function PurchaseProductShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function PurchaseProductShowPage({
+    params,
+}: PageProps<'/company/trade/purchase-product/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/trade/purchase-product';

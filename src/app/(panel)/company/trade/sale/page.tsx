@@ -14,12 +14,11 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import EnumValue from '@/components/values/EnumValue';
 import TextValue from '@/components/values/TextValue';
 import type { Sale } from '@/lib/models/trade';
-import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function SaleIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+export default async function SaleIndexPage({ searchParams }: PageProps<'/company/trade/sale'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/trade/sale';

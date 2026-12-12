@@ -16,7 +16,7 @@ Canonical: `src/lib/models/company.ts`, `src/lib/utils/actions.ts`, `src/lib/uti
 - `Model` (`base.ts`) keeps `id`, `created_at`, `updated_at`, `is_deleted` optional, don't make them required.
 
 ## Types (`src/lib/types/`)
-- Only types shared by several files: `PageProps`, `ValueProps` (`props.ts`), `ApiResponse`, `ApiError`, `ApiFile`, `Paginated` (`response.ts`), `HttpMethod` (`request.ts`), `SelectOption` (`option.ts`), `Image`. A type of one file stays in that file, a type of a util stays in the util (`Params` in `query.ts`, `Enums` in `system.ts`, `Replacements` and `Translator` in `data.ts`).
+- Only types shared by several files: `ValueProps` (`props.ts`; page props are the global `PageProps<'/route'>` of Next), `ApiResponse`, `ApiError`, `ApiFile`, `Paginated` (`response.ts`), `HttpMethod` (`request.ts`), `SelectOption` (`option.ts`), `Image`. A type of one file stays in that file, a type of a util stays in the util (`Params` in `query.ts`, `Enums` in `system.ts`, `Replacements` and `Translator` in `data.ts`).
 
 ## Config (`src/lib/config/`)
 - `app.ts`: typed exported constants (`appName`, `apiUrl` from `MAIN_API_URL`, given to the browser code by `env` of `next.config.ts` at build, `maxFilesSizeMb`, `defaultLocale`, `languages`, type `Locale`). `menu.ts`: `menu` of the sidebar (see `pages-rules`).

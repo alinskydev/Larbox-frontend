@@ -11,11 +11,10 @@ import LinkValue from '@/components/values/LinkValue';
 import ListValue from '@/components/values/ListValue';
 import TextValue from '@/components/values/TextValue';
 import type { User } from '@/lib/models/user';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function UserShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function UserShowPage({ params }: PageProps<'/admin/user/user/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'admin/user/user';

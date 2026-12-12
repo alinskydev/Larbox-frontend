@@ -5,12 +5,13 @@ import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import SubmitButton from '@/components/form/SubmitButton';
 import type { Category } from '@/lib/models/product';
-import type { PageProps } from '@/lib/types/props';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function CategoryUpdatePage({ params }: PageProps): Promise<ReactNode> {
+export default async function CategoryUpdatePage({
+    params,
+}: PageProps<'/company/product/category/[id]/update'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/product/category';

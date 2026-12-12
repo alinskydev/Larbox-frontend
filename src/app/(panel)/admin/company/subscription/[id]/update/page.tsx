@@ -5,12 +5,13 @@ import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import SubmitButton from '@/components/form/SubmitButton';
 import type { Subscription } from '@/lib/models/company';
-import type { PageProps } from '@/lib/types/props';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function SubscriptionUpdatePage({ params }: PageProps): Promise<ReactNode> {
+export default async function SubscriptionUpdatePage({
+    params,
+}: PageProps<'/admin/company/subscription/[id]/update'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'admin/company/subscription';

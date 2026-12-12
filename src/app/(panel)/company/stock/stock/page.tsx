@@ -17,12 +17,11 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
 import type { Stock } from '@/lib/models/stock';
-import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function StockIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+export default async function StockIndexPage({ searchParams }: PageProps<'/company/stock/stock'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/stock/stock';

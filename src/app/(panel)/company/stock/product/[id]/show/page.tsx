@@ -5,11 +5,12 @@ import ResourceField from '@/components/resource/ResourceField';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
 import type { StockProduct } from '@/lib/models/stock';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function StockProductShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function StockProductShowPage({
+    params,
+}: PageProps<'/company/stock/product/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/stock/product';

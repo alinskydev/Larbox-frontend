@@ -7,11 +7,12 @@ import EnumValue from '@/components/values/EnumValue';
 import JsonValue from '@/components/values/JsonValue';
 import TextValue from '@/components/values/TextValue';
 import type { RecordAction } from '@/lib/models/audit';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function RecordActionShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function RecordActionShowPage({
+    params,
+}: PageProps<'/company/audit/record-action/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/audit/record-action';

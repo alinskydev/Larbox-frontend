@@ -18,12 +18,11 @@ import EnumValue from '@/components/values/EnumValue';
 import LinkValue from '@/components/values/LinkValue';
 import TextValue from '@/components/values/TextValue';
 import type { User } from '@/lib/models/user';
-import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function UserIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+export default async function UserIndexPage({ searchParams }: PageProps<'/admin/user/user'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'admin/user/user';

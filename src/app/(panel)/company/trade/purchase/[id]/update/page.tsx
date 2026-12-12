@@ -5,12 +5,13 @@ import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import SubmitButton from '@/components/form/SubmitButton';
 import type { Purchase } from '@/lib/models/trade';
-import type { PageProps } from '@/lib/types/props';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function PurchaseUpdatePage({ params }: PageProps): Promise<ReactNode> {
+export default async function PurchaseUpdatePage({
+    params,
+}: PageProps<'/company/trade/purchase/[id]/update'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/trade/purchase';

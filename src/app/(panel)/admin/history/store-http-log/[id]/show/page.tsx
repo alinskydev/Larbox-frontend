@@ -6,10 +6,12 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import JsonValue from '@/components/values/JsonValue';
 import TextValue from '@/components/values/TextValue';
 import type { StoreHttpLog } from '@/lib/models/history';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 
-export default async function StoreHttpLogShowPage({ params, searchParams }: PageProps): Promise<ReactNode> {
+export default async function StoreHttpLogShowPage({
+    params,
+    searchParams,
+}: PageProps<'/admin/history/store-http-log/[id]/show'>): Promise<ReactNode> {
     const url = 'admin/history/store-http-log';
     const { id } = await params;
     const log = await get<StoreHttpLog>(`${url}/${id}`, { ...(await searchParams), 'with[]': ['creator.profile'] });

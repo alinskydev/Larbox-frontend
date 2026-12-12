@@ -7,11 +7,12 @@ import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import TextValue from '@/components/values/TextValue';
 import type { Stock } from '@/lib/models/stock';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function StockShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function StockShowPage({
+    params,
+}: PageProps<'/company/stock/stock/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/stock/stock';

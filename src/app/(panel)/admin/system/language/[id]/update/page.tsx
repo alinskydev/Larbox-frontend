@@ -6,12 +6,13 @@ import SubmitButton from '@/components/form/SubmitButton';
 import ImageInput from '@/components/inputs/ImageInput';
 import TextInput from '@/components/inputs/TextInput';
 import type { Language } from '@/lib/models/system';
-import type { PageProps } from '@/lib/types/props';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function LanguageUpdatePage({ params }: PageProps): Promise<ReactNode> {
+export default async function LanguageUpdatePage({
+    params,
+}: PageProps<'/admin/system/language/[id]/update'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'admin/system/language';

@@ -15,12 +15,13 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import LongTextValue from '@/components/values/LongTextValue';
 import TextValue from '@/components/values/TextValue';
 import type { Subscription } from '@/lib/models/company';
-import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function SubscriptionIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+export default async function SubscriptionIndexPage({
+    searchParams,
+}: PageProps<'/admin/company/subscription'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'admin/company/subscription';

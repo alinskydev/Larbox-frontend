@@ -28,6 +28,6 @@ Canonical: `src/lib/utils/actions.ts`, `src/components/inputs/RowsInput.tsx`, `s
 - Before a renaming send a short "было → стало" list and wait for a clear "да"; a reply that only clarifies the scope is not an approval.
 
 ## Checks after a change
-- `npx tsc --noEmit`: `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `isolatedDeclarations`.
+- `npm run typecheck` (`next typegen` generates the route types of `PageProps<'/route'>`, then `tsc --noEmit`): `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `isolatedDeclarations`.
 - Prettier by `.prettierrc` (120 columns, 4 spaces, single quotes, trailing commas). It is a dev dependency with an exact version (the VS Code extension uses it too): `npx prettier --write <files>` after a change, `npm run format:check` for the whole project; `.prettierignore` skips `*.md` and `package-lock.json`.
 - Never run tests yourself (Vitest or Playwright, they take too long): tell the user which files to run and what to look at.

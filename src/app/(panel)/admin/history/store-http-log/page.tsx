@@ -12,12 +12,13 @@ import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import TextValue from '@/components/values/TextValue';
 import type { StoreHttpLog } from '@/lib/models/history';
-import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function StoreHttpLogIndexPage({ searchParams }: PageProps): Promise<ReactNode> {
+export default async function StoreHttpLogIndexPage({
+    searchParams,
+}: PageProps<'/admin/history/store-http-log'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'admin/history/store-http-log';

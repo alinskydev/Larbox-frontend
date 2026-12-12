@@ -7,11 +7,12 @@ import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import LocalizedValue from '@/components/values/LocalizedValue';
 import type { Specification } from '@/lib/models/product';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getLocale, getTranslator } from '@/lib/utils/locale';
 
-export default async function SpecificationShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function SpecificationShowPage({
+    params,
+}: PageProps<'/company/product/specification/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
     const locale = await getLocale();
 

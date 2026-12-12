@@ -13,11 +13,12 @@ import ListValue from '@/components/values/ListValue';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
 import type { Product } from '@/lib/models/product';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getLocale, getTranslator } from '@/lib/utils/locale';
 
-export default async function ProductShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function ProductShowPage({
+    params,
+}: PageProps<'/company/product/product/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
     const locale = await getLocale();
 

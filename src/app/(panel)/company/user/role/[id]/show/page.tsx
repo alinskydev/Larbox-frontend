@@ -8,11 +8,10 @@ import DateTimeValue from '@/components/values/DateTimeValue';
 import ListValue from '@/components/values/ListValue';
 import TextValue from '@/components/values/TextValue';
 import type { Role } from '@/lib/models/user';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function RoleShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function RoleShowPage({ params }: PageProps<'/company/user/role/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/user/role';

@@ -7,11 +7,12 @@ import EnumValue from '@/components/values/EnumValue';
 import LinkValue from '@/components/values/LinkValue';
 import NumberValue from '@/components/values/NumberValue';
 import type { SaleTransaction } from '@/lib/models/trade';
-import type { PageProps } from '@/lib/types/props';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function SaleTransactionShowPage({ params }: PageProps): Promise<ReactNode> {
+export default async function SaleTransactionShowPage({
+    params,
+}: PageProps<'/company/trade/sale-transaction/[id]/show'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/trade/sale-transaction';

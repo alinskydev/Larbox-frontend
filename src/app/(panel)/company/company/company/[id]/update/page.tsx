@@ -8,12 +8,13 @@ import ImageInput from '@/components/inputs/ImageInput';
 import RowsInput from '@/components/inputs/RowsInput';
 import TextInput from '@/components/inputs/TextInput';
 import type { Company } from '@/lib/models/company';
-import type { PageProps } from '@/lib/types/props';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function CompanyUpdatePage({ params }: PageProps): Promise<ReactNode> {
+export default async function CompanyUpdatePage({
+    params,
+}: PageProps<'/company/company/company/[id]/update'>): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/company/company';
