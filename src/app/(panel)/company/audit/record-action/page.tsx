@@ -53,9 +53,7 @@ export default async function RecordActionIndexPage({ searchParams }: PageProps)
                     ),
                     'auditable_id': (recordAction) => <TextValue value={recordAction.auditable_id} />,
                     'creator_id': (recordAction) => (
-                        <TextValue
-                            value={recordAction.creator?.profile?.full_name.trim() || recordAction.creator?.username}
-                        />
+                        <TextValue value={recordAction.creator?.profile?.full_name || recordAction.creator?.username} />
                     ),
                     'created_at': (recordAction) => <DateTimeValue value={recordAction.created_at} />,
                 }}

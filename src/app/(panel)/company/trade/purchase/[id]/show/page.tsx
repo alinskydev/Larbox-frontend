@@ -80,7 +80,7 @@ export default async function PurchaseShowPage({ params }: PageProps): Promise<R
                     <TextValue value={purchase.batch_id} />
                 </ResourceField>
                 <ResourceField name="creator_id">
-                    <TextValue value={purchase.creator?.profile?.full_name.trim() || purchase.creator?.username} />
+                    <TextValue value={purchase.creator?.profile?.full_name || purchase.creator?.username} />
                 </ResourceField>
                 <ResourceField name="created_at">
                     <DateTimeValue value={purchase.created_at} />

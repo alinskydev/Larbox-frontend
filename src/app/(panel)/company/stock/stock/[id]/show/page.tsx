@@ -36,7 +36,7 @@ export default async function StockShowPage({ params }: PageProps): Promise<Reac
                     <TextValue value={stock.name} />
                 </ResourceField>
                 <ResourceField name="creator_id">
-                    <TextValue value={stock.creator?.profile?.full_name.trim() || stock.creator?.username} />
+                    <TextValue value={stock.creator?.profile?.full_name || stock.creator?.username} />
                 </ResourceField>
                 <ResourceField name="created_at">
                     <DateTimeValue value={stock.created_at} />

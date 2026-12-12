@@ -17,7 +17,7 @@ const users = {
             company: { name: 'Larbox' },
             created_at: '2026-12-09 10:00:00',
         },
-        { id: 5, username: 'deleted@local.host', profile: { full_name: ' ' }, is_deleted: true },
+        { id: 5, username: 'deleted@local.host', profile: { full_name: '' }, is_deleted: true },
     ],
     meta: { current_page: 1, last_page: 1, total: 2 },
 };

@@ -61,7 +61,7 @@ export default async function PurchaseIndexPage({ searchParams }: PageProps): Pr
                     ),
                     'stock_id': (purchase) => <TextValue value={purchase.stock?.name} />,
                     'creator_id': (purchase) => (
-                        <TextValue value={purchase.creator?.profile?.full_name.trim() || purchase.creator?.username} />
+                        <TextValue value={purchase.creator?.profile?.full_name || purchase.creator?.username} />
                     ),
                     'created_at': (purchase) => <DateTimeValue value={purchase.created_at} />,
                 }}

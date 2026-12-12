@@ -30,9 +30,7 @@ export default async function RecordActionShowPage({ params }: PageProps): Promi
                     <TextValue value={recordAction.auditable_id} />
                 </ResourceField>
                 <ResourceField name="creator_id">
-                    <TextValue
-                        value={recordAction.creator?.profile?.full_name.trim() || recordAction.creator?.username}
-                    />
+                    <TextValue value={recordAction.creator?.profile?.full_name || recordAction.creator?.username} />
                 </ResourceField>
                 <ResourceField name="created_at">
                     <DateTimeValue value={recordAction.created_at} />

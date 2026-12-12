@@ -60,7 +60,7 @@ export default async function SaleIndexPage({ searchParams }: PageProps): Promis
                     ),
                     'stock_id': (sale) => <TextValue value={sale.stock?.name} />,
                     'creator_id': (sale) => (
-                        <TextValue value={sale.creator?.profile?.full_name.trim() || sale.creator?.username} />
+                        <TextValue value={sale.creator?.profile?.full_name || sale.creator?.username} />
                     ),
                     'created_at': (sale) => <DateTimeValue value={sale.created_at} />,
                 }}

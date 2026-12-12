@@ -55,7 +55,7 @@ export default async function RecalculationProductIndexPage({ searchParams }: Pa
                     'price': (recalculation) => <NumberValue value={recalculation.price} decimals={2} />,
                     'creator_id': (recalculation) => (
                         <TextValue
-                            value={recalculation.creator?.profile?.full_name.trim() || recalculation.creator?.username}
+                            value={recalculation.creator?.profile?.full_name || recalculation.creator?.username}
                         />
                     ),
                     'created_at': (recalculation) => <DateTimeValue value={recalculation.created_at} />,

@@ -57,7 +57,7 @@ export default async function UserIndexPage({ searchParams }: PageProps): Promis
                 records={users.data}
                 columns={{
                     'username': (user) => <LinkValue value={user.username} href={`mailto:${user.username}`} />,
-                    'profile.full_name': (user) => <TextValue value={user.profile?.full_name.trim()} />,
+                    'profile.full_name': (user) => <TextValue value={user.profile?.full_name} />,
                     'phone': (user) => <TextValue value={user.phone} />,
                     'type': (user) => <EnumValue value={user.type} module="User" enumName="UserType" />,
                     'company_id': (user) => <TextValue value={user.company?.name} />,

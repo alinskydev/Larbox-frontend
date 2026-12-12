@@ -11,7 +11,7 @@ const recordAction = {
     type: 'update',
     old_values: { 'Название': 'Old phone' },
     new_values: { 'Название': 'New phone' },
-    creator: { username: 'director', profile: { full_name: ' ' } },
+    creator: { username: 'director', profile: { full_name: '' } },
     created_at: '2026-12-09 10:00:00',
 };
 
