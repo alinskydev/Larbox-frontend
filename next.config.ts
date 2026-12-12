@@ -1,9 +1,12 @@
 import type { NextConfig } from 'next';
-import { maxFilesSizeMb } from './src/lib/config/app';
+import { apiUrl, maxFilesSizeMb } from './src/lib/config/app';
 
 const nextConfig: NextConfig = {
     agentRules: false,
     allowedDevOrigins: ['larbox-2.loc'],
+    env: {
+        MAIN_API_URL: apiUrl,
+    },
     experimental: {
         agentUpgrade: false,
         serverActions: {

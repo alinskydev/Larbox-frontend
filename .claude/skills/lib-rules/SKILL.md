@@ -19,7 +19,7 @@ Canonical: `src/lib/models/company.ts`, `src/lib/utils/actions.ts`, `src/lib/uti
 - Only types shared by several files: `PageProps`, `ValueProps` (`props.ts`), `ApiResponse`, `ApiError`, `ApiFile`, `Paginated` (`response.ts`), `HttpMethod` (`request.ts`), `SelectOption` (`option.ts`), `Image`. A type of one file stays in that file, a type of a util stays in the util (`Params` in `query.ts`, `Enums` in `system.ts`, `Replacements` and `Translator` in `data.ts`).
 
 ## Config (`src/lib/config/`)
-- `app.ts`: typed exported constants (`appName`, `apiUrl` from `NEXT_PUBLIC_API_URL`, `maxFilesSizeMb`, `defaultLocale`, `languages`, type `Locale`). `menu.ts`: `menu` of the sidebar (see `pages-rules`).
+- `app.ts`: typed exported constants (`appName`, `apiUrl` from `MAIN_API_URL`, given to the browser code by `env` of `next.config.ts` at build, `maxFilesSizeMb`, `defaultLocale`, `languages`, type `Locale`). `menu.ts`: `menu` of the sidebar (see `pages-rules`).
 - A new environment variable goes to `.env.example` too (empty for secrets). `.env` is never committed.
 
 ## Utils (`src/lib/utils/`)

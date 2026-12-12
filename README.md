@@ -7,7 +7,7 @@ The code is in `src/`: pages in `app/`, shared components in `components/`, `con
 ## Run
 
 1. `npm install`
-2. Set `NEXT_PUBLIC_API_URL` in `.env` (see `.env.example`).
+2. Set `MAIN_API_URL` in `.env` (see `.env.example`).
 3. `npm run dev`, then open the origin listed in `CORS_ALLOWED_ORIGINS` of the backend.
 
 Production: `npm run build`, then `npm run start`.
