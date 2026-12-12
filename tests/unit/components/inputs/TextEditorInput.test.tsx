@@ -52,6 +52,13 @@ describe('TextEditorInput', () => {
         expect(screen.getByLabelText('content')).toHaveValue('<p>New</p>');
     });
 
+    it('isolates the frame from scripts', () => {
+        renderEditor();
+
+        expect(screen.getByTitle('content')).toHaveAttribute('sandbox', 'allow-same-origin');
+        expect(screen.getByTitle('content').getAttribute('srcdoc')).toContain("default-src 'none'");
+    });
+
     it('starts empty without the value', () => {
         render(<TextEditorInput name="content" />);
 

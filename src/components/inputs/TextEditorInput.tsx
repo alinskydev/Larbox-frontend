@@ -144,6 +144,7 @@ export default function TextEditorInput({ name, label, hint, className = '' }: I
                     ref={frame}
                     title={__(label ?? input.label)}
                     srcDoc={frameHtml}
+                    sandbox="allow-same-origin"
                     hidden={isSource}
                     className="h-80 w-full"
                     onLoad={show}
