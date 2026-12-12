@@ -37,6 +37,7 @@ vi.mock('@/lib/utils/api', () => ({
 }));
 
 vi.mock('@/lib/utils/actions', () => ({
+    authAs: vi.fn(),
     downloadFile: vi.fn(),
     logout: vi.fn(),
     saveToken: vi.fn(),

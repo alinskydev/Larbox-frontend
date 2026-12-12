@@ -4,10 +4,10 @@ import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import AuthAsButton from '@/app/(panel)/admin/user/user/_components/AuthAsButton';
 import ToastProvider from '@/components/providers/ToastProvider';
-import { saveToken, sendRequest } from '@/lib/utils/actions';
+import { authAs, sendRequest } from '@/lib/utils/actions';
 
 describe('AuthAsButton', () => {
-    it('saves the token of the user and opens the home page', async () => {
+    it('signs in with the token of the user and opens the home page', async () => {
         const user = userEvent.setup();
         vi.spyOn(window, 'confirm').mockReturnValue(true);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: { token: 'Bearer 2|token' } });
@@ -24,7 +24,7 @@ describe('AuthAsButton', () => {
             expect.any(FormData),
             expect.any(String),
         );
-        expect(saveToken).toHaveBeenCalledWith('Bearer 2|token');
+        expect(authAs).toHaveBeenCalledWith('Bearer 2|token');
         expect(useRouter().replace).toHaveBeenCalledWith('/');
     });
 
@@ -57,7 +57,7 @@ describe('AuthAsButton', () => {
         await user.click(screen.getByRole('button', { name: 'Войти под пользователем' }));
 
         expect(await screen.findByText('Пользователь не относится к компании')).toBeInTheDocument();
-        expect(saveToken).not.toHaveBeenCalled();
+        expect(authAs).not.toHaveBeenCalled();
         expect(useRouter().replace).not.toHaveBeenCalled();
     });
 });

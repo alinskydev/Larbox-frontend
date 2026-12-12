@@ -2,8 +2,8 @@ import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
-import { tokenCookie } from '@/lib/config/app';
-import { downloadFile, logout, saveToken, searchRecords, sendRequest, setLocale } from '@/lib/utils/actions';
+import { adminTokenCookie, tokenCookie } from '@/lib/config/app';
+import { authAs, downloadFile, logout, saveToken, searchRecords, sendRequest, setLocale } from '@/lib/utils/actions';
 import { request } from '@/lib/utils/api';
 
 vi.unmock('@/lib/utils/actions');
@@ -168,7 +168,50 @@ describe('saveToken', () => {
     });
 });
 
+describe('authAs', () => {
+    it('keeps the token of the admin and saves the token of the user', async () => {
+        (await cookies()).set(tokenCookie.name, 'Bearer 1|admin');
+
+        await authAs('Bearer 2|user');
+
+        expect(request).not.toHaveBeenCalled();
+        expect((await cookies()).get(adminTokenCookie.name)?.value).toBe('Bearer 1|admin');
+        expect((await cookies()).get(tokenCookie.name)?.value).toBe('Bearer 2|user');
+        expect((await cookies()).set).toHaveBeenCalledWith(
+            adminTokenCookie.name,
+            'Bearer 1|admin',
+            expect.objectContaining({ httpOnly: true, secure: adminTokenCookie.secure }),
+        );
+    });
+
+    it('revokes the token of the previous user and keeps the first token of the admin', async () => {
+        vi.mocked(request).mockResolvedValue({ ok: true, status: 200, data: {} });
+        (await cookies()).set(adminTokenCookie.name, 'Bearer 1|admin');
+        (await cookies()).set(tokenCookie.name, 'Bearer 2|user');
+
+        await authAs('Bearer 3|user');
+
+        expect(request).toHaveBeenCalledWith('POST', 'common/auth/logout');
+        expect((await cookies()).get(adminTokenCookie.name)?.value).toBe('Bearer 1|admin');
+        expect((await cookies()).get(tokenCookie.name)?.value).toBe('Bearer 3|user');
+    });
+});
+
 describe('logout', () => {
+    it('returns the token of the admin and opens the users', async () => {
+        vi.mocked(request).mockResolvedValue({ ok: true, status: 200, data: {} });
+        (await cookies()).set(adminTokenCookie.name, 'Bearer 1|admin');
+        (await cookies()).set(tokenCookie.name, 'Bearer 2|user');
+
+        await expect(logout()).rejects.toThrow('NEXT_REDIRECT');
+
+        expect(request).toHaveBeenCalledWith('POST', 'common/auth/logout');
+        expect((await cookies()).get(tokenCookie.name)?.value).toBe('Bearer 1|admin');
+        expect((await cookies()).delete).toHaveBeenCalledWith(adminTokenCookie);
+        expect((await cookies()).get(adminTokenCookie.name)).toBeUndefined();
+        expect(redirect).toHaveBeenCalledWith('/admin/user/user');
+    });
+
     it('removes the token and redirects to the sign-in page even without the connection', async () => {
         vi.mocked(request).mockRejectedValue(new Error('fetch failed'));
         (await cookies()).set('token', '1|token');

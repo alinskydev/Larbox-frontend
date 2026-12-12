@@ -65,4 +65,19 @@ describe('Sidebar', () => {
 
         await waitFor(() => expect(logout).toHaveBeenCalledTimes(1));
     });
+
+    it('returns to the account of the admin under the mask', async () => {
+        const user = userEvent.setup();
+        render(
+            <UserProvider user={createUser([])} isMasked>
+                <Sidebar />
+            </UserProvider>,
+        );
+
+        expect(screen.queryByRole('button', { name: 'Выйти' })).not.toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: 'Вернуться в свою учётную запись' }));
+
+        await waitFor(() => expect(logout).toHaveBeenCalledTimes(1));
+    });
 });

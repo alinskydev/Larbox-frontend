@@ -13,7 +13,7 @@ import { logout } from '@/lib/utils/actions';
 
 export default function Sidebar(): ReactNode {
     const { __ } = useLocale();
-    const { username, isSuperadmin, can } = useUser();
+    const { username, isSuperadmin, isMasked, can } = useUser();
     const pathname = usePathname();
 
     const availableMenu = [
@@ -65,7 +65,7 @@ export default function Sidebar(): ReactNode {
                     <LinkStatus>{username}</LinkStatus>
                 </Link>
                 <button type="submit" className="rounded-md px-2 py-1 font-medium hover:bg-teal-900">
-                    {__('Выйти')}
+                    {__(isMasked ? 'Вернуться в свою учётную запись' : 'Выйти')}
                 </button>
             </form>
         </aside>

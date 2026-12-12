@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import Button from '@/components/elements/Button';
 import { useLocale } from '@/components/providers/LocaleProvider';
-import { saveToken, sendRequest } from '@/lib/utils/actions';
+import { authAs, sendRequest } from '@/lib/utils/actions';
 import { useRequest } from '@/lib/utils/useRequest';
 
 export default function AuthAsButton({ url }: { url: string }): ReactNode {
@@ -23,7 +23,7 @@ export default function AuthAsButton({ url }: { url: string }): ReactNode {
         send(async (submissionId) => {
             const response = await sendRequest('PATCH', url, new FormData(), submissionId);
 
-            if (response.ok) await saveToken((response.data as { token: string }).token);
+            if (response.ok) await authAs((response.data as { token: string }).token);
 
             return response;
         }, succeed);

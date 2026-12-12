@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { tokenCookie } from '@/lib/config/app';
+import { adminTokenCookie, tokenCookie } from '@/lib/config/app';
 import type { SelectOption } from '@/lib/types/option';
 import type { HttpMethod } from '@/lib/types/request';
 import type { ApiError, ApiFile, ApiResponse, Paginated } from '@/lib/types/response';
@@ -13,6 +13,7 @@ import { dataGetText } from '@/lib/utils/data';
 import { type Params, toApiQuery } from '@/lib/utils/query';
 
 const day = 60 * 60 * 24;
+const tokenOptions = { httpOnly: true, sameSite: 'lax', secure: tokenCookie.secure, maxAge: 365 * day } as const;
 
 export async function sendRequest(
     method: HttpMethod,
@@ -76,18 +77,32 @@ export async function downloadFile(url: string, params: Params = {}): Promise<Ap
 export async function saveToken(token: string): Promise<void> {
     const cookieStore = await cookies();
 
-    cookieStore.set(tokenCookie.name, token, {
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: tokenCookie.secure,
-        maxAge: 365 * day,
-    });
+    cookieStore.set(tokenCookie.name, token, tokenOptions);
+}
+
+export async function authAs(token: string): Promise<void> {
+    const cookieStore = await cookies();
+    const isMasked = Boolean(cookieStore.get(adminTokenCookie.name)?.value);
+    const currentToken = cookieStore.get(tokenCookie.name)?.value ?? '';
+
+    if (isMasked) await request<unknown>('POST', 'common/auth/logout').catch(() => null);
+    if (!isMasked) cookieStore.set(adminTokenCookie.name, currentToken, tokenOptions);
+
+    await saveToken(token);
 }
 
 export async function logout(): Promise<void> {
     await request<unknown>('POST', 'common/auth/logout').catch(() => null);
 
     const cookieStore = await cookies();
+    const adminToken = cookieStore.get(adminTokenCookie.name)?.value;
+
+    if (adminToken) {
+        cookieStore.set(tokenCookie.name, adminToken, tokenOptions);
+        cookieStore.delete(adminTokenCookie);
+        redirect('/admin/user/user');
+    }
+
     cookieStore.delete(tokenCookie);
 
     redirect('/common/auth/login');

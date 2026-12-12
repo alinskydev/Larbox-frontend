@@ -20,14 +20,20 @@ describe('app config', () => {
         vi.stubEnv('NODE_ENV', 'production');
         vi.resetModules();
 
-        expect((await import('@/lib/config/app')).tokenCookie).toEqual({ name: '__Host-token', secure: true });
+        const { tokenCookie, adminTokenCookie } = await import('@/lib/config/app');
+
+        expect(tokenCookie).toEqual({ name: '__Host-token', secure: true });
+        expect(adminTokenCookie).toEqual({ name: '__Host-admin-token', secure: true });
     });
 
     it('keeps the token in the plain cookie in development', async () => {
         vi.stubEnv('NODE_ENV', 'development');
         vi.resetModules();
 
-        expect((await import('@/lib/config/app')).tokenCookie).toEqual({ name: 'token', secure: false });
+        const { tokenCookie, adminTokenCookie } = await import('@/lib/config/app');
+
+        expect(tokenCookie).toEqual({ name: 'token', secure: false });
+        expect(adminTokenCookie).toEqual({ name: 'admin-token', secure: false });
     });
 
     it('has the default locale among the languages', () => {
