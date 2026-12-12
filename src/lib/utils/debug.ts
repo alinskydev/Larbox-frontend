@@ -48,12 +48,21 @@ export async function recordRequest(
 }
 
 function formatPairs(pairs: [string, FormDataEntryValue][]): string {
-    return pairs.map(([name, value]) => `${name}: ${value instanceof File ? value.name : value}`).join('\n');
+    return pairs.map(([name, value]) => `${name}: ${formatValue(name, value)}`).join('\n');
+}
+
+function formatValue(name: string, value: FormDataEntryValue): string {
+    const isSecret = name === 'Authorization' || name.includes('password');
+
+    if (value instanceof File) return value.name;
+    if (isSecret && value) return '***';
+
+    return value;
 }
 
 function formatJson(text: string): string {
     try {
-        return JSON.stringify(JSON.parse(text), null, 4);
+        return JSON.stringify(JSON.parse(text), (key, value: unknown) => (key === 'token' ? '***' : value), 4);
     } catch {
         return text;
     }

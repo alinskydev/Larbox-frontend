@@ -31,6 +31,31 @@ describe('recordRequest', () => {
         });
     });
 
+    it('hides the token', async () => {
+        await recordRequest(
+            'GET',
+            'common/system',
+            { 'Accept-Language': 'en', 'Authorization': 'Bearer 3|token' },
+            Response.json({}),
+            10,
+        );
+
+        expect(entries[0]?.requestHeaders).toBe('Accept-Language: en\nAuthorization: ***');
+    });
+
+    it('hides the passwords and the token of the response', async () => {
+        const body = new FormData();
+        body.append('password', 'secret123');
+        body.append('credential.store.new_password', '');
+
+        await recordRequest('PUT', 'common/user/profile', {}, Response.json({ token: 'Bearer 3|token' }), 10, body);
+
+        expect(entries[0]).toMatchObject({
+            params: 'password: ***\ncredential.store.new_password: ',
+            response: '{\n    "token": "***"\n}',
+        });
+    });
+
     it('shows the names of the sent files', async () => {
         const body = new FormData();
         body.append('logo', new File(['image'], 'logo.png'));
