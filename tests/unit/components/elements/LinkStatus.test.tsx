@@ -26,6 +26,7 @@ describe('LinkStatus', () => {
     });
 
     it('blocks clicks while the navigation is pending', async () => {
+        const user = userEvent.setup();
         vi.mocked(useLinkStatus).mockReturnValue({ pending: true });
         const onClick = vi.fn();
 
@@ -36,12 +37,13 @@ describe('LinkStatus', () => {
             </>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         expect(onClick).not.toHaveBeenCalled();
     });
 
     it('allows clicks without a navigation', async () => {
+        const user = userEvent.setup();
         vi.mocked(useLinkStatus).mockReturnValue({ pending: false });
         const onClick = vi.fn();
 
@@ -52,7 +54,7 @@ describe('LinkStatus', () => {
             </>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         expect(onClick).toHaveBeenCalledTimes(1);
     });

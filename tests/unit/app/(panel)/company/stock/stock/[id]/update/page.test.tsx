@@ -16,6 +16,7 @@ const stock = { id: 1, name: 'Main', updated_at: '2026-12-09 10:00:00' };
 
 describe('Company stock update page', () => {
     it('fills the form and saves the stock', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(stock);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -29,7 +30,7 @@ describe('Company stock update page', () => {
         expect(screen.getByRole('heading', { name: 'Main' })).toBeInTheDocument();
         expect(screen.getByLabelText('name')).toHaveValue('Main');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/stock/stock'));
         expect(sendRequest).toHaveBeenCalledWith(

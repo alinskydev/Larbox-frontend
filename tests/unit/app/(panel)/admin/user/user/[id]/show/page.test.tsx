@@ -8,7 +8,7 @@ import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
 
-const user = {
+const userRecord = {
     id: 4,
     username: 'employee_1@local.host',
     phone: '998030000001',
@@ -22,7 +22,7 @@ const user = {
 
 describe('Admin user show page', () => {
     it('requests the user with the relations and shows it', async () => {
-        vi.mocked(get).mockResolvedValue(user);
+        vi.mocked(get).mockResolvedValue(userRecord);
 
         await renderServer(<UserShowPage params={Promise.resolve({ id: '4' })} searchParams={Promise.resolve({})} />);
 
@@ -42,7 +42,8 @@ describe('Admin user show page', () => {
     });
 
     it('shows the actions to the superadmin', async () => {
-        vi.mocked(get).mockResolvedValue(user);
+        const user = userEvent.setup();
+        vi.mocked(get).mockResolvedValue(userRecord);
 
         await renderServer(
             <UserProvider user={createUser([], 1)}>
@@ -55,7 +56,7 @@ describe('Admin user show page', () => {
         vi.spyOn(window, 'confirm').mockReturnValue(true);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: { token: '2|token' } });
 
-        await userEvent.click(screen.getByRole('button', { name: 'Войти под пользователем' }));
+        await user.click(screen.getByRole('button', { name: 'Войти под пользователем' }));
 
         expect(sendRequest).toHaveBeenCalledWith(
             'PATCH',
@@ -66,7 +67,7 @@ describe('Admin user show page', () => {
     });
 
     it('does not offer to sign in as an admin', async () => {
-        vi.mocked(get).mockResolvedValue({ ...user, type: 'admin' });
+        vi.mocked(get).mockResolvedValue({ ...userRecord, type: 'admin' });
 
         await renderServer(
             <UserProvider user={createUser([], 1)}>

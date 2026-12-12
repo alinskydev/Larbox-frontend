@@ -21,6 +21,7 @@ const specification = {
 
 describe('Company specification update page', () => {
     it('fills the form with the options of the specification and saves it', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(specification);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -35,7 +36,7 @@ describe('Company specification update page', () => {
         expect(screen.getByLabelText('name (EN)')).toHaveValue('Size');
         expect(screen.getByLabelText('options.*.name (EN)')).toHaveValue('Small');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/product/specification'));
         expect(sendRequest).toHaveBeenCalledWith(

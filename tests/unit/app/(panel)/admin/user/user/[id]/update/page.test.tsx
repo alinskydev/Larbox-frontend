@@ -10,7 +10,7 @@ import { renderServer } from '@tests/unit/server';
 
 vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { children: ReactNode }) => children }));
 
-const user = {
+const userRecord = {
     id: 4,
     username: 'employee_1@local.host',
     type: 'company_employee',
@@ -21,7 +21,8 @@ const user = {
 
 describe('Admin user update page', () => {
     it('fills the form and saves the user', async () => {
-        vi.mocked(get).mockResolvedValue(user);
+        const user = userEvent.setup();
+        vi.mocked(get).mockResolvedValue(userRecord);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
         await renderServer(<UserUpdatePage params={Promise.resolve({ id: '4' })} searchParams={Promise.resolve({})} />);
@@ -34,7 +35,7 @@ describe('Admin user update page', () => {
         expect(screen.getByRole('button', { name: 'Employee 1 ×' })).toBeInTheDocument();
         expect(screen.queryByLabelText('responsible_companies')).not.toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/user/user'));
         expect(sendRequest).toHaveBeenCalledWith('PUT', 'admin/user/user/4', expect.any(FormData), expect.any(String));

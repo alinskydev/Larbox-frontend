@@ -30,11 +30,12 @@ describe('EmployeeInputs', () => {
     });
 
     it('searches only the employee roles', async () => {
+        const user = userEvent.setup();
         vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [] });
 
         render(<EmployeeInputs />);
 
-        await userEvent.click(screen.getByLabelText('roles'));
+        await user.click(screen.getByLabelText('roles'));
 
         await waitFor(() =>
             expect(searchRecords).toHaveBeenCalledWith(

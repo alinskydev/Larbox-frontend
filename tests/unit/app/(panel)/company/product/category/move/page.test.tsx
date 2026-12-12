@@ -10,6 +10,7 @@ import { createUser } from '@tests/unit/user';
 
 describe('Company category move page', () => {
     it('moves the chosen category and returns to the tree', async () => {
+        const user = userEvent.setup();
         vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [{ id: 3, name: 'Boots' }] });
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -19,10 +20,10 @@ describe('Company category move page', () => {
             </UserProvider>,
         );
 
-        await userEvent.click(screen.getByLabelText('source_id'));
-        await userEvent.click(await screen.findByRole('option', { name: 'Boots' }));
-        await userEvent.selectOptions(screen.getByLabelText('position'), 'Внутрь категории');
-        await userEvent.click(screen.getByRole('button', { name: 'Переместить' }));
+        await user.click(screen.getByLabelText('source_id'));
+        await user.click(await screen.findByRole('option', { name: 'Boots' }));
+        await user.selectOptions(screen.getByLabelText('position'), 'Внутрь категории');
+        await user.click(screen.getByRole('button', { name: 'Переместить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/product/category/tree'));
         expect(searchRecords).toHaveBeenCalledWith('common/record/product_category_list', 'value', {}, '', 1, 'value');

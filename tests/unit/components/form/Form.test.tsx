@@ -9,6 +9,7 @@ import ToastProvider from '@/components/providers/ToastProvider';
 
 describe('Form', () => {
     it('sends the data, shows the toast and redirects', async () => {
+        const user = userEvent.setup();
         const action = vi.fn().mockResolvedValue({ ok: true, status: 200, data: {} });
 
         render(
@@ -20,7 +21,7 @@ describe('Form', () => {
             </ToastProvider>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         expect(await screen.findByText('Изменения сохранены')).toBeInTheDocument();
         expect(action.mock.calls[0]?.[0].get('name')).toBe('Larbox');
@@ -28,6 +29,7 @@ describe('Form', () => {
     });
 
     it('does not send the empty fields marked to skip', async () => {
+        const user = userEvent.setup();
         const action = vi.fn().mockResolvedValue({ ok: true, status: 200, data: {} });
 
         render(
@@ -37,13 +39,14 @@ describe('Form', () => {
             </Form>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         await waitFor(() => expect(action).toHaveBeenCalled());
         expect(action.mock.calls[0]?.[0].has('password')).toBe(false);
     });
 
     it('sends the filled field marked to skip', async () => {
+        const user = userEvent.setup();
         const action = vi.fn().mockResolvedValue({ ok: true, status: 200, data: {} });
 
         render(
@@ -53,14 +56,15 @@ describe('Form', () => {
             </Form>,
         );
 
-        await userEvent.type(screen.getByLabelText('password'), 'secret123');
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.type(screen.getByLabelText('password'), 'secret123');
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         await waitFor(() => expect(action).toHaveBeenCalled());
         expect(action.mock.calls[0]?.[0].get('password')).toBe('secret123');
     });
 
     it('sends the update time of the record', async () => {
+        const user = userEvent.setup();
         const action = vi.fn().mockResolvedValue({ ok: true, status: 200, data: {} });
 
         render(
@@ -69,13 +73,14 @@ describe('Form', () => {
             </Form>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         await waitFor(() => expect(action).toHaveBeenCalled());
         expect(action.mock.calls[0]?.[0].get('updated_at')).toBe('2026-12-09 10:00:00');
     });
 
     it('shows the validation errors at their fields and the rest in the toast', async () => {
+        const user = userEvent.setup();
         const action = vi.fn().mockResolvedValue({
             ok: false,
             status: 422,
@@ -91,7 +96,7 @@ describe('Form', () => {
             </ToastProvider>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         expect(await screen.findByText('Hidden error')).toBeInTheDocument();
         expect(screen.getAllByText('Name error')).toHaveLength(1);
@@ -99,6 +104,7 @@ describe('Form', () => {
     });
 
     it('does not send the files over the size limit', async () => {
+        const user = userEvent.setup();
         const action = vi.fn();
         const bigFile = new File([new Uint8Array(4 * 1024 * 1024)], 'big.pdf');
 
@@ -112,7 +118,7 @@ describe('Form', () => {
             </ToastProvider>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         expect(screen.getByText('Максимальный общий размер файлов: 3 МБ')).toBeInTheDocument();
         expect(action).not.toHaveBeenCalled();

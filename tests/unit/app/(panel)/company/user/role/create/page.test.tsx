@@ -16,6 +16,7 @@ const routes = { company: { product: { product: { index: 'company.product.produc
 
 describe('Company role create page', () => {
     it('shows the available routes and creates the role', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(routes);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 201, data: {} });
 
@@ -28,8 +29,8 @@ describe('Company role create page', () => {
         expect(get).toHaveBeenCalledWith('company/user/role/available-routes');
         expect(screen.getByRole('heading', { name: 'Новая роль' })).toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('checkbox', { name: 'index' }));
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('checkbox', { name: 'index' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/user/role'));
         expect(sendRequest).toHaveBeenCalledWith('POST', 'company/user/role', expect.any(FormData), expect.any(String));

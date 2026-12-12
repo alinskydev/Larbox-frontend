@@ -8,7 +8,7 @@ import { searchRecords } from '@/lib/utils/actions';
 
 vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { children: ReactNode }) => children }));
 
-const user = {
+const userRecord = {
     username: 'admin_2@local.host',
     phone: '998010000002',
     profile: { first_name: 'Ali', last_name: 'Valiev', position: 'Manager' },
@@ -19,7 +19,7 @@ const user = {
 describe('UserInputs', () => {
     it('fills the fields of the admin from the user without requests', () => {
         render(
-            <FormScope record={user}>
+            <FormScope record={userRecord}>
                 <UserInputs type="admin" />
             </FormScope>,
         );
@@ -33,11 +33,12 @@ describe('UserInputs', () => {
     });
 
     it('searches the roles of the user type and hides the companies from a company user', async () => {
+        const user = userEvent.setup();
         vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [] });
 
         render(<UserInputs type="company_director" />);
 
-        await userEvent.click(screen.getByLabelText('roles'));
+        await user.click(screen.getByLabelText('roles'));
 
         await waitFor(() =>
             expect(searchRecords).toHaveBeenCalledWith(

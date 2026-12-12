@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import UserIndexPage from '@/app/(panel)/admin/user/user/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -39,15 +39,31 @@ describe('Admin user index page', () => {
         });
         expect(screen.getByLabelText('username_or_phone')).toHaveValue('employee');
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/admin/user/user');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent(
-            '4employee_1@local.hostValiev Ali998030000001company_employeeLarbox09.12.2026 10:00:00',
-        );
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual([
+            '4',
+            'employee_1@local.host',
+            'Valiev Ali',
+            '998030000001',
+            'company_employee',
+            'Larbox',
+            '09.12.2026 10:00:00',
+            '',
+        ]);
         expect(screen.getByRole('link', { name: '998030000001' })).toHaveAttribute('href', 'tel:+998030000001');
-        expect(screen.getAllByRole('row')[2]).toHaveTextContent(/^5deleted@local\.host$/);
+        expect(
+            within(screen.getAllByRole('row')[2]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['5', 'deleted@local.host', '', '', '', '', '', '']);
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
-            'filter.username_or_phone=employee&page=2',
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.username_or_phone=employee&page=2'),
         );
     });
 

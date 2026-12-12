@@ -20,6 +20,7 @@ const role = {
 
 describe('Admin role update page', () => {
     it('fills the form with the routes of the role and saves it', async () => {
+        const user = userEvent.setup();
         vi.mocked(get)
             .mockResolvedValueOnce(role)
             .mockResolvedValueOnce({ admin: { company: { company: { index: 'admin.company.company.index' } } } });
@@ -33,7 +34,7 @@ describe('Admin role update page', () => {
         expect(screen.getByRole('checkbox', { name: 'index' })).toBeChecked();
         expect(screen.queryByLabelText('type')).not.toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/user/role'));
         expect(sendRequest).toHaveBeenCalledWith('PUT', 'admin/user/role/1', expect.any(FormData), expect.any(String));

@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import CompanyShowPage from '@/app/(panel)/company/company/company/[id]/show/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -31,7 +31,11 @@ describe('Company show page', () => {
             '← Назад',
             'director@local.host',
         ]);
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Main123');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', 'Main', '123']);
         expect(screen.queryByRole('link', { name: 'Изменить' })).not.toBeInTheDocument();
     });
 

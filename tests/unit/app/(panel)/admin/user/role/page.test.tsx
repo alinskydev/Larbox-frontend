@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import RoleIndexPage from '@/app/(panel)/admin/user/role/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -32,10 +32,17 @@ describe('Admin role index page', () => {
 
         expect(get).toHaveBeenCalledWith('admin/user/role', { 'filter.name': 'Adm' });
         expect(screen.getByLabelText('name')).toHaveValue('Adm');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Admin 1adminDescription 109.12.2026 10:00:00');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', 'Admin 1', 'admin', 'Description 1', '09.12.2026 10:00:00', '']);
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Adm&page=2');
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.name=Adm&page=2'),
+        );
     });
 
     it('shows the create button and the row actions to the superadmin', async () => {

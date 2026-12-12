@@ -12,9 +12,10 @@ describe('NewPasswordInput', () => {
     });
 
     it('sends the empty password after the old one is removed', async () => {
+        const user = userEvent.setup();
         render(<NewPasswordInput name="password" hasPassword />);
 
-        await userEvent.click(screen.getByRole('button', { name: 'Убрать' }));
+        await user.click(screen.getByRole('button', { name: 'Убрать' }));
 
         expect(screen.getByLabelText('password')).not.toHaveAttribute('data-skip-empty');
         expect(screen.queryByRole('button', { name: 'Убрать' })).not.toBeInTheDocument();

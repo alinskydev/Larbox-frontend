@@ -16,6 +16,7 @@ const category = { id: 3, name: { ru: 'Ботинки', en: 'Boots', uz: 'Botink
 
 describe('Company category update page', () => {
     it('fills the form and saves the category', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(category);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -29,7 +30,7 @@ describe('Company category update page', () => {
         expect(screen.getByRole('heading', { name: 'Boots' })).toBeInTheDocument();
         expect(screen.getByLabelText('name (RU)')).toHaveValue('Ботинки');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/product/category'));
         expect(sendRequest).toHaveBeenCalledWith(

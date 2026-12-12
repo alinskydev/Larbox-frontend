@@ -17,22 +17,24 @@ describe('PhoneInput', () => {
     });
 
     it('puts the spaces while typing and sends the phone with the country code', async () => {
+        const user = userEvent.setup();
         render(<PhoneInput name="phone" />);
 
-        await userEvent.type(screen.getByLabelText('phone'), '901234567');
+        await user.type(screen.getByLabelText('phone'), '901234567');
 
         expect(screen.getByLabelText('phone')).toHaveValue('90 123 45 67');
         expect(document.querySelector('input[type="hidden"][name="phone"]')).toHaveValue('998901234567');
     });
 
     it('sends an empty value without the country code when the phone is erased', async () => {
+        const user = userEvent.setup();
         render(
             <FormScope record={{ phone: '998901234567' }}>
                 <PhoneInput name="phone" />
             </FormScope>,
         );
 
-        await userEvent.clear(screen.getByLabelText('phone'));
+        await user.clear(screen.getByLabelText('phone'));
 
         expect(document.querySelector('input[type="hidden"][name="phone"]')).toHaveValue('');
     });
@@ -44,9 +46,10 @@ describe('PhoneInput', () => {
     });
 
     it('ignores the digits after the ninth one', async () => {
+        const user = userEvent.setup();
         render(<PhoneInput name="phone" />);
 
-        await userEvent.type(screen.getByLabelText('phone'), '9012345678');
+        await user.type(screen.getByLabelText('phone'), '9012345678');
 
         expect(screen.getByLabelText('phone')).toHaveValue('90 123 45 67');
     });

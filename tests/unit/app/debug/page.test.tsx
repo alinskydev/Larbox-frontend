@@ -18,6 +18,7 @@ describe('Debug page', () => {
     });
 
     it('shows and clears the recorded requests in the development', async () => {
+        const user = userEvent.setup();
         vi.stubEnv('NODE_ENV', 'development');
         await recordRequest('GET', 'common/system', {}, Response.json({}), 50);
 
@@ -26,7 +27,7 @@ describe('Debug page', () => {
         expect(await screen.findByText('common/system')).toBeInTheDocument();
         expect(notFound).not.toHaveBeenCalled();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Очистить' }));
+        await user.click(screen.getByRole('button', { name: 'Очистить' }));
 
         expect(await screen.findByText('Запросов пока нет')).toBeInTheDocument();
         expect(getEntries()).toHaveLength(0);

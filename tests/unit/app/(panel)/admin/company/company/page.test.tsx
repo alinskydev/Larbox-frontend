@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import CompanyIndexPage from '@/app/(panel)/admin/company/company/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -50,13 +50,16 @@ describe('Admin company index page', () => {
             'value',
         );
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/admin/company/company');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent(
-            '1LarboxHoldingPremiumdirector@local.host09.12.2026 10:00:00',
-        );
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', '', 'Larbox', 'Holding', 'Premium', 'director@local.host', '09.12.2026 10:00:00', '']);
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
         expect(screen.queryByTitle('Восстановить')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
-            'filter.name=Lar&filter.subscription_id=2&page=2',
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.name=Lar&filter.subscription_id=2&page=2'),
         );
     });
 

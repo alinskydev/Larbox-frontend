@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import StoreHttpLogIndexPage from '@/app/(panel)/admin/history/store-http-log/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -44,11 +44,14 @@ describe('Admin store http log index page', () => {
         expect(get).toHaveBeenCalledWith('admin/history/dictionary');
         expect(screen.getByRole('option', { name: 'product_list' })).toHaveValue('product/list');
         expect(screen.getByLabelText('request_path')).toHaveValue('product/create');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent(
-            '1product/create2001Valiev Ali127.0.0.109.12.2026 10:00:00',
-        );
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
-            'filter.request_path=product%2Fcreate&page=2',
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', 'product/create', '200', '1', 'Valiev Ali', '127.0.0.1', '09.12.2026 10:00:00', '']);
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.request_path=product%2Fcreate&page=2'),
         );
     });
 

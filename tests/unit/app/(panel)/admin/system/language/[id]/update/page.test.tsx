@@ -17,6 +17,7 @@ const language = {
 
 describe('Admin language update page', () => {
     it('fills the form and saves the language', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(language);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -34,7 +35,7 @@ describe('Admin language update page', () => {
         );
         expect(screen.queryByRole('button', { name: 'Убрать' })).not.toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/system/language'));
         expect(sendRequest).toHaveBeenCalledWith(

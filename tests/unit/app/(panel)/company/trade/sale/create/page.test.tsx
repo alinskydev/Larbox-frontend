@@ -13,6 +13,7 @@ const enums = { Trade: { SaleTransactionPaymentType: { cash: 'Наличные',
 
 describe('Company sale create page', () => {
     it('sends the products and the payments and returns to the list', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 201, data: {} });
 
         await renderServer(
@@ -27,10 +28,10 @@ describe('Company sale create page', () => {
         expect(screen.getByLabelText('stock_id')).toBeInTheDocument();
         expect(screen.getByLabelText('products.*.product_id')).toBeInTheDocument();
 
-        await userEvent.type(screen.getByLabelText('products.*.quantity'), '2');
-        await userEvent.selectOptions(screen.getByLabelText('transactions.*.payment_type'), 'card');
-        await userEvent.type(screen.getByLabelText('transactions.*.amount'), '3000');
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.type(screen.getByLabelText('products.*.quantity'), '2');
+        await user.selectOptions(screen.getByLabelText('transactions.*.payment_type'), 'card');
+        await user.type(screen.getByLabelText('transactions.*.amount'), '3000');
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/trade/sale'));
         expect(sendRequest).toHaveBeenCalledWith(

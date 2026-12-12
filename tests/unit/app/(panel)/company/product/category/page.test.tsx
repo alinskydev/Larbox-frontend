@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import CategoryIndexPage from '@/app/(panel)/company/product/category/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -24,10 +24,17 @@ describe('Company category index page', () => {
 
         expect(get).toHaveBeenCalledWith('company/product/category', { 'filter.name': 'Boo' });
         expect(screen.getByLabelText('name')).toHaveValue('Boo');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('3Shoes | Boots09.12.2026 10:00:00');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['3', 'Shoes | Boots', '09.12.2026 10:00:00', '']);
         expect(screen.queryByRole('link', { name: 'Дерево категорий' })).not.toBeInTheDocument();
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Boo&page=2');
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.name=Boo&page=2'),
+        );
     });
 
     it('shows the tree and create buttons, the row actions and the deleted filter by the permissions', async () => {

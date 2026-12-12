@@ -13,6 +13,7 @@ vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { chil
 
 describe('Company specification create page', () => {
     it('creates the specification and returns to the list', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 201, data: {} });
 
         await renderServer(
@@ -23,7 +24,7 @@ describe('Company specification create page', () => {
 
         expect(screen.getByRole('heading', { name: 'Новая характеристика' })).toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/product/specification'));
         expect(sendRequest).toHaveBeenCalledWith(

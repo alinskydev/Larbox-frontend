@@ -6,12 +6,12 @@ import ResourceRestoreButton from '@/components/resource/buttons/ResourceRestore
 import { sendRequest } from '@/lib/utils/actions';
 import { createUser } from '@tests/unit/user';
 
-const user = createUser(['admin.company.company.restore']);
+const currentUser = createUser(['admin.company.company.restore']);
 
 describe('ResourceRestoreButton', () => {
     it('is shown for the deleted record with the permission', () => {
         render(
-            <UserProvider user={user}>
+            <UserProvider user={currentUser}>
                 <ResourceRestoreButton url="admin/company/company" record={{ id: 1, is_deleted: true }} />
             </UserProvider>,
         );
@@ -20,16 +20,17 @@ describe('ResourceRestoreButton', () => {
     });
 
     it('restores the record without the confirmation', async () => {
+        const user = userEvent.setup();
         vi.spyOn(window, 'confirm');
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
         render(
-            <UserProvider user={user}>
+            <UserProvider user={currentUser}>
                 <ResourceRestoreButton url="admin/company/company" record={{ id: 1, is_deleted: true }} />
             </UserProvider>,
         );
 
-        await userEvent.click(screen.getByTitle('Восстановить'));
+        await user.click(screen.getByTitle('Восстановить'));
 
         expect(window.confirm).not.toHaveBeenCalled();
         expect(sendRequest).toHaveBeenCalledWith(
@@ -42,7 +43,7 @@ describe('ResourceRestoreButton', () => {
 
     it('is hidden for the record that is not deleted', () => {
         render(
-            <UserProvider user={user}>
+            <UserProvider user={currentUser}>
                 <ResourceRestoreButton url="admin/company/company" record={{ id: 1 }} />
             </UserProvider>,
         );

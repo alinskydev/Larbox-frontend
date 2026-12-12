@@ -16,6 +16,7 @@ const purchase = { id: 1, stock_id: 2, stock: { id: 2, name: 'Main' }, updated_a
 
 describe('Company purchase update page', () => {
     it('fills the form and saves the purchase', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(purchase);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -29,7 +30,7 @@ describe('Company purchase update page', () => {
         expect(screen.getByRole('heading', { name: 'Оприходование №1' })).toBeInTheDocument();
         expect(screen.getByLabelText('stock_id')).toHaveAttribute('placeholder', 'Main');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/trade/purchase'));
         expect(sendRequest).toHaveBeenCalledWith(

@@ -13,6 +13,7 @@ vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { chil
 
 describe('Company stock create page', () => {
     it('creates the stock and returns to the list', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 201, data: {} });
 
         await renderServer(
@@ -23,8 +24,8 @@ describe('Company stock create page', () => {
 
         expect(screen.getByRole('heading', { name: 'Новый склад' })).toBeInTheDocument();
 
-        await userEvent.type(screen.getByLabelText('name'), 'Main');
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.type(screen.getByLabelText('name'), 'Main');
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/stock/stock'));
         expect(sendRequest).toHaveBeenCalledWith(

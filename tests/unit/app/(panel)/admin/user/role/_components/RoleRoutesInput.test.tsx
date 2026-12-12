@@ -24,6 +24,7 @@ describe('RoleRoutesInput', () => {
     });
 
     it('builds the routes of the chosen type and clears the old checks', async () => {
+        const user = userEvent.setup();
         render(
             <LocaleProvider
                 locale="ru"
@@ -36,14 +37,14 @@ describe('RoleRoutesInput', () => {
 
         expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
 
-        await userEvent.selectOptions(screen.getByLabelText('type'), 'admin');
-        await userEvent.click(screen.getByRole('checkbox', { name: 'index' }));
-        await userEvent.selectOptions(screen.getByLabelText('type'), 'company_director');
+        await user.selectOptions(screen.getByLabelText('type'), 'admin');
+        await user.click(screen.getByRole('checkbox', { name: 'index' }));
+        await user.selectOptions(screen.getByLabelText('type'), 'company_director');
 
         expect(screen.queryByRole('checkbox', { name: 'index' })).not.toBeInTheDocument();
         expect(screen.getByRole('checkbox', { name: 'create' })).not.toBeChecked();
 
-        await userEvent.selectOptions(screen.getByLabelText('type'), 'admin');
+        await user.selectOptions(screen.getByLabelText('type'), 'admin');
 
         expect(screen.getByRole('checkbox', { name: 'index' })).not.toBeChecked();
     });

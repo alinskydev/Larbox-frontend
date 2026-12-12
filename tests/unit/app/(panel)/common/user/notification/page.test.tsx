@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
@@ -26,12 +26,20 @@ describe('Common notification index page', () => {
         expect(get).toHaveBeenCalledWith('common/user/notification', { 'filter.is_seen': '0' });
         expect(screen.getByRole('heading', { name: 'Уведомления' })).toBeInTheDocument();
         expect(screen.getByLabelText('is_seen')).toHaveValue('0');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1messageText 1Нет09.12.2026 10:00:00');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', 'message', 'Text 1', 'Нет', '09.12.2026 10:00:00', '']);
         expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/common/user/notification/1/show');
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.is_seen=0&page=2');
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.is_seen=0&page=2'),
+        );
     });
 
     it('marks all notifications as seen', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(notifications);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -39,7 +47,7 @@ describe('Common notification index page', () => {
             <NotificationIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Прочитать все' }));
+        await user.click(screen.getByRole('button', { name: 'Прочитать все' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalled());
         expect(sendRequest).toHaveBeenCalledWith(

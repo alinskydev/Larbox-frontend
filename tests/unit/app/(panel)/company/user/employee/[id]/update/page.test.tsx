@@ -22,6 +22,7 @@ const employee = {
 
 describe('Company employee update page', () => {
     it('fills the form and saves the employee', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(employee);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -35,7 +36,7 @@ describe('Company employee update page', () => {
         expect(screen.getByLabelText('profile.first_name')).toHaveValue('Ali');
         expect(screen.getByRole('button', { name: 'Employee 1 ×' })).toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/user/employee'));
         expect(sendRequest).toHaveBeenCalledWith(

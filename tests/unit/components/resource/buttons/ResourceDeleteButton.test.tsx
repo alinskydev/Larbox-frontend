@@ -6,12 +6,12 @@ import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteBu
 import { sendRequest } from '@/lib/utils/actions';
 import { createUser } from '@tests/unit/user';
 
-const user = createUser(['admin.company.company.delete']);
+const currentUser = createUser(['admin.company.company.delete']);
 
 describe('ResourceDeleteButton', () => {
     it('is shown for the record with the permission', () => {
         render(
-            <UserProvider user={user}>
+            <UserProvider user={currentUser}>
                 <ResourceDeleteButton url="admin/company/company" record={{ id: 1 }} />
             </UserProvider>,
         );
@@ -20,16 +20,17 @@ describe('ResourceDeleteButton', () => {
     });
 
     it('asks the confirmation and deletes the record', async () => {
+        const user = userEvent.setup();
         vi.spyOn(window, 'confirm').mockReturnValue(true);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
         render(
-            <UserProvider user={user}>
+            <UserProvider user={currentUser}>
                 <ResourceDeleteButton url="admin/company/company" record={{ id: 1 }} confirmText="Удалить компанию?" />
             </UserProvider>,
         );
 
-        await userEvent.click(screen.getByTitle('Удалить'));
+        await user.click(screen.getByTitle('Удалить'));
 
         expect(window.confirm).toHaveBeenCalledWith('Удалить компанию?');
         expect(sendRequest).toHaveBeenCalledWith(
@@ -42,7 +43,7 @@ describe('ResourceDeleteButton', () => {
 
     it('is hidden for the deleted record', () => {
         render(
-            <UserProvider user={user}>
+            <UserProvider user={currentUser}>
                 <ResourceDeleteButton url="admin/company/company" record={{ id: 1, is_deleted: true }} />
             </UserProvider>,
         );

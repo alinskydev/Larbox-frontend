@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import EmployeeIndexPage from '@/app/(panel)/company/user/employee/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -36,13 +36,27 @@ describe('Company employee index page', () => {
             'with[]': ['profile', 'company'],
         });
         expect(screen.getByLabelText('full_name')).toHaveValue('Vali');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent(
-            '4employee_1@local.hostValiev AliManager998030000001Larbox09.12.2026 10:00:00',
-        );
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual([
+            '4',
+            'employee_1@local.host',
+            'Valiev Ali',
+            'Manager',
+            '998030000001',
+            'Larbox',
+            '09.12.2026 10:00:00',
+            '',
+        ]);
         expect(screen.getByRole('link', { name: '998030000001' })).toHaveAttribute('href', 'tel:+998030000001');
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.full_name=Vali&page=2');
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.full_name=Vali&page=2'),
+        );
     });
 
     it('shows the create button, the deleted filter and the row actions by the permissions', async () => {

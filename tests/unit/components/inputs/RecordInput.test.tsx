@@ -76,11 +76,12 @@ describe('RecordInput', () => {
     });
 
     it('searches with the fallback field for an empty name', async () => {
+        const user = userEvent.setup();
         vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [{ id: 5, name: 'admin' }] });
 
         render(<RecordInput name="user_id" url="common/record/user" urlField="value" urlFallbackField="username" />);
 
-        await userEvent.click(screen.getByLabelText('user_id'));
+        await user.click(screen.getByLabelText('user_id'));
 
         expect(await screen.findByRole('option', { name: 'admin' })).toBeInTheDocument();
         expect(searchRecords).toHaveBeenCalledWith('common/record/user', 'value', {}, '', 1, 'username');
@@ -99,6 +100,7 @@ describe('RecordInput', () => {
     });
 
     it('searches with the search text and the params', async () => {
+        const user = userEvent.setup();
         vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [{ id: 5, name: 'Larbox' }] });
 
         render(
@@ -110,8 +112,8 @@ describe('RecordInput', () => {
             />,
         );
 
-        await userEvent.type(screen.getByLabelText('company_id'), 'Lar');
-        await userEvent.click(await screen.findByRole('option', { name: 'Larbox' }));
+        await user.type(screen.getByLabelText('company_id'), 'Lar');
+        await user.click(await screen.findByRole('option', { name: 'Larbox' }));
 
         expect(searchRecords).toHaveBeenLastCalledWith(
             'admin/company/company',
@@ -126,11 +128,12 @@ describe('RecordInput', () => {
     });
 
     it('shows the connection error when the search fails', async () => {
+        const user = userEvent.setup();
         vi.mocked(searchRecords).mockRejectedValue(new Error('fetch failed'));
 
         render(<RecordInput name="company_id" url="admin/company/company" urlField="name" />);
 
-        await userEvent.click(screen.getByLabelText('company_id'));
+        await user.click(screen.getByLabelText('company_id'));
 
         expect(await screen.findByText('Нет связи с сервером')).toBeInTheDocument();
     });

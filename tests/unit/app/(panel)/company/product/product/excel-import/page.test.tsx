@@ -11,6 +11,7 @@ import { createUser } from '@tests/unit/user';
 
 describe('Company product excel import page', () => {
     it('sends the file, tells that the import is started and returns to the list', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: { message: 'Success' } });
 
         await renderServer(
@@ -24,7 +25,7 @@ describe('Company product excel import page', () => {
         expect(screen.getByLabelText('file')).toHaveAttribute('accept', '.xlsx');
         expect(screen.queryByRole('button', { name: 'Скачать пример' })).not.toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Импортировать' }));
+        await user.click(screen.getByRole('button', { name: 'Импортировать' }));
 
         expect(await screen.findByText('Импорт запущен, по его завершении придёт уведомление')).toBeInTheDocument();
         expect(useRouter().replace).toHaveBeenCalledWith('/company/product/product');
@@ -37,6 +38,7 @@ describe('Company product excel import page', () => {
     });
 
     it('requests the example by the permission', async () => {
+        const user = userEvent.setup();
         vi.mocked(downloadFile).mockResolvedValue({ ok: false, status: 403, data: { message: 'Forbidden' } });
 
         await renderServer(
@@ -50,7 +52,7 @@ describe('Company product excel import page', () => {
             </UserProvider>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Скачать пример' }));
+        await user.click(screen.getByRole('button', { name: 'Скачать пример' }));
 
         await waitFor(() =>
             expect(downloadFile).toHaveBeenCalledWith('company/product/product/excel-import/example', {}),

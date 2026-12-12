@@ -5,9 +5,10 @@ import ImagesInput from '@/components/inputs/ImagesInput';
 
 describe('ImagesInput', () => {
     it('shows the previews of all the new images', async () => {
+        const user = userEvent.setup();
         render(<ImagesInput name="images" />);
 
-        await userEvent.upload(screen.getByLabelText('images'), [
+        await user.upload(screen.getByLabelText('images'), [
             new File(['a'], 'a.png', { type: 'image/png' }),
             new File(['b'], 'b.png', { type: 'image/png' }),
         ]);

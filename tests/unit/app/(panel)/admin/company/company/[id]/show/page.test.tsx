@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import CompanyShowPage from '@/app/(panel)/admin/company/company/[id]/show/page';
@@ -39,10 +39,15 @@ describe('Admin company show page', () => {
         );
         expect(screen.getByRole('link', { name: '998901234567' })).toHaveAttribute('href', 'tel:+998901234567');
         expect(screen.getByText('Director')).toBeInTheDocument();
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Main123');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', 'Main', '123']);
     });
 
     it('shows the permitted actions without the superadmin one to the user with all permissions', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(company);
 
         await renderServer(
@@ -61,7 +66,7 @@ describe('Admin company show page', () => {
 
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сбросить дневной лимит' }));
+        await user.click(screen.getByRole('button', { name: 'Сбросить дневной лимит' }));
 
         expect(sendRequest).toHaveBeenCalledWith(
             'PATCH',

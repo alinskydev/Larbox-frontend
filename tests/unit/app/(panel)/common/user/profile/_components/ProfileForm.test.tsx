@@ -8,6 +8,7 @@ import { saveToken, sendRequest } from '@/lib/utils/actions';
 
 describe('ProfileForm', () => {
     it('saves the profile and reloads the layouts', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: { message: 'Success' } });
 
         render(
@@ -16,7 +17,7 @@ describe('ProfileForm', () => {
             </ProfileForm>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/common/user/profile'));
         expect(sendRequest).toHaveBeenCalledWith(
@@ -31,6 +32,7 @@ describe('ProfileForm', () => {
     });
 
     it('saves the new token after the password is changed', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: { token: 'Bearer 3|token' } });
 
         render(
@@ -39,13 +41,14 @@ describe('ProfileForm', () => {
             </ProfileForm>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         await waitFor(() => expect(useRouter().refresh).toHaveBeenCalled());
         expect(saveToken).toHaveBeenCalledWith('Bearer 3|token');
     });
 
     it('shows the error without reloading', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: false, status: 409, data: { message: 'Запись устарела' } });
 
         render(
@@ -56,7 +59,7 @@ describe('ProfileForm', () => {
             </ToastProvider>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         expect(await screen.findByText('Запись устарела')).toBeInTheDocument();
         expect(useRouter().refresh).not.toHaveBeenCalled();

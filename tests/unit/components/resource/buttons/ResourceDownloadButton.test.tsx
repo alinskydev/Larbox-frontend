@@ -7,6 +7,7 @@ import { downloadFile } from '@/lib/utils/actions';
 
 describe('ResourceDownloadButton', () => {
     it('saves the received file', async () => {
+        const user = userEvent.setup();
         const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
         vi.mocked(downloadFile).mockResolvedValue({
             ok: true,
@@ -20,7 +21,7 @@ describe('ResourceDownloadButton', () => {
             </ResourceDownloadButton>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Excel' }));
+        await user.click(screen.getByRole('button', { name: 'Excel' }));
 
         await waitFor(() => expect(click).toHaveBeenCalled());
         expect(downloadFile).toHaveBeenCalledWith('company/product/product', { format: 'excel' });
@@ -32,6 +33,7 @@ describe('ResourceDownloadButton', () => {
     });
 
     it('shows the message when the file is sent later', async () => {
+        const user = userEvent.setup();
         vi.mocked(downloadFile).mockResolvedValue({
             ok: true,
             status: 202,
@@ -44,12 +46,13 @@ describe('ResourceDownloadButton', () => {
             </ToastProvider>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Excel' }));
+        await user.click(screen.getByRole('button', { name: 'Excel' }));
 
         expect(await screen.findByText('Вы получите уведомление, как только файл будет готов')).toBeInTheDocument();
     });
 
     it('shows the error of the request', async () => {
+        const user = userEvent.setup();
         vi.mocked(downloadFile).mockResolvedValue({ ok: false, status: 403, data: { message: 'Forbidden' } });
 
         render(
@@ -60,7 +63,7 @@ describe('ResourceDownloadButton', () => {
             </ToastProvider>,
         );
 
-        await userEvent.click(screen.getByTitle('Скачать'));
+        await user.click(screen.getByTitle('Скачать'));
 
         expect(await screen.findByText('Forbidden')).toBeInTheDocument();
     });

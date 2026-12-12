@@ -13,8 +13,14 @@ describe('ResourcePagination', () => {
 
         expect(screen.getByText('Всего: 25')).toBeInTheDocument();
         expect(screen.getByText('2 / 3')).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '←' }).getAttribute('href')).toContain('?filter.name=Larbox&page=1');
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('?filter.name=Larbox&page=3');
+        expect(screen.getByRole('link', { name: '←' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('?filter.name=Larbox&page=1'),
+        );
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('?filter.name=Larbox&page=3'),
+        );
     });
 
     it('has no links outside the pages', async () => {

@@ -38,12 +38,13 @@ describe('DebugList', () => {
     });
 
     it('loads more requests when the page is full', async () => {
+        const user = userEvent.setup();
         const entries = Array.from({ length: 50 }, (_, index) => ({ ...entry, id: String(index) }));
         const loadEntries = vi.fn().mockResolvedValue(entries);
 
         render(<DebugList loadEntries={loadEntries} clearEntries={vi.fn()} />);
 
-        await userEvent.click(await screen.findByRole('button', { name: 'Показать ещё' }));
+        await user.click(await screen.findByRole('button', { name: 'Показать ещё' }));
 
         expect(loadEntries).toHaveBeenLastCalledWith(100);
     });
@@ -60,12 +61,13 @@ describe('DebugList', () => {
     });
 
     it('clears the requests', async () => {
+        const user = userEvent.setup();
         const clearEntries = vi.fn().mockResolvedValue(undefined);
 
         render(<DebugList loadEntries={vi.fn().mockResolvedValue([entry])} clearEntries={clearEntries} />);
 
         await screen.findByText('admin/company/company');
-        await userEvent.click(screen.getByRole('button', { name: 'Очистить' }));
+        await user.click(screen.getByRole('button', { name: 'Очистить' }));
 
         expect(clearEntries).toHaveBeenCalled();
         expect(await screen.findByText('Запросов пока нет')).toBeInTheDocument();

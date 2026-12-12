@@ -9,6 +9,7 @@ import { renderServer } from '@tests/unit/server';
 
 describe('Common profile index page', () => {
     it('fills the form from the profile and saves it', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue({
             username: 'admin@local.host',
             phone: '998010000001',
@@ -26,7 +27,7 @@ describe('Common profile index page', () => {
         expect(screen.getByLabelText('phone')).toHaveValue('01 000 00 01');
         expect(screen.getByLabelText('profile.first_name')).toHaveValue('Ali');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/common/user/profile'));
         expect(sendRequest).toHaveBeenCalledWith(

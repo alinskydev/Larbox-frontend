@@ -23,54 +23,60 @@ describe('DateInput', () => {
     });
 
     it('puts the separators while typing', async () => {
+        const user = userEvent.setup();
         render(<DateInput name="date" />);
 
-        await userEvent.type(screen.getByLabelText('date'), '09122026');
+        await user.type(screen.getByLabelText('date'), '09122026');
 
         expect(screen.getByLabelText('date')).toHaveValue('09.12.2026');
         expect(document.querySelector('input[type="hidden"][name="date"]')).toHaveValue('2026-12-09');
     });
 
     it('adds a zero to a single digit before a separator', async () => {
+        const user = userEvent.setup();
         render(<DateInput name="date" />);
 
-        await userEvent.type(screen.getByLabelText('date'), '9.12.2026');
+        await user.type(screen.getByLabelText('date'), '9.12.2026');
 
         expect(screen.getByLabelText('date')).toHaveValue('09.12.2026');
     });
 
     it('ignores the digits beyond the format', async () => {
+        const user = userEvent.setup();
         render(<DateInput name="date" />);
 
-        await userEvent.type(screen.getByLabelText('date'), '091220261');
+        await user.type(screen.getByLabelText('date'), '091220261');
 
         expect(screen.getByLabelText('date')).toHaveValue('09.12.2026');
     });
 
     it('does not format the text while erasing', async () => {
+        const user = userEvent.setup();
         render(<DateInput name="date" />);
 
-        await userEvent.type(screen.getByLabelText('date'), '09122026{Backspace}{Backspace}{Backspace}{Backspace}');
+        await user.type(screen.getByLabelText('date'), '09122026{Backspace}{Backspace}{Backspace}{Backspace}');
 
         expect(screen.getByLabelText('date')).toHaveValue('09.12.');
     });
 
     it('formats the time', async () => {
+        const user = userEvent.setup();
         render(<DateInput name="datetime" hasTime />);
 
-        await userEvent.type(screen.getByLabelText('datetime'), '091220261530');
+        await user.type(screen.getByLabelText('datetime'), '091220261530');
 
         expect(screen.getByLabelText('datetime')).toHaveValue('09.12.2026 15:30');
         expect(document.querySelector('input[type="hidden"][name="datetime"]')).toHaveValue('2026-12-09 15:30');
     });
 
     it('opens the calendar and takes the picked date', async () => {
+        const user = userEvent.setup();
         render(<DateInput name="date" />);
 
         const picker = document.querySelector<HTMLInputElement>('input[type="date"]')!;
         picker.showPicker = vi.fn();
 
-        await userEvent.click(screen.getByTitle('Открыть календарь'));
+        await user.click(screen.getByTitle('Открыть календарь'));
         fireEvent.change(picker, { target: { value: '2026-12-09' } });
 
         expect(picker.showPicker).toHaveBeenCalled();

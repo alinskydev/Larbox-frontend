@@ -19,6 +19,7 @@ const sale = {
 
 describe('Company sale return page', () => {
     it('sends the returned products and returns to the sale', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(sale);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -31,10 +32,10 @@ describe('Company sale return page', () => {
         expect(get).toHaveBeenCalledWith('company/trade/sale/1', { 'with[]': ['products.product'] });
         expect(screen.getByRole('heading', { name: 'Продажа №1' })).toBeInTheDocument();
 
-        await userEvent.click(screen.getAllByRole('button', { name: 'Добавить' })[0]!);
-        await userEvent.selectOptions(screen.getByLabelText('products.*.id'), 'Bread White');
-        await userEvent.type(screen.getByLabelText('products.*.quantity'), '1');
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getAllByRole('button', { name: 'Добавить' })[0]!);
+        await user.selectOptions(screen.getByLabelText('products.*.id'), 'Bread White');
+        await user.type(screen.getByLabelText('products.*.quantity'), '1');
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/trade/sale/1/show'));
         expect(sendRequest).toHaveBeenCalledWith(

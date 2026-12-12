@@ -16,6 +16,7 @@ const settings = {
 
 describe('Admin setting index page', () => {
     it('fills the form and saves the settings', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(settings);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -30,7 +31,7 @@ describe('Admin setting index page', () => {
         expect(screen.getAllByRole('link', { name: 'Ссылка' })).toHaveLength(2);
         expect(screen.queryByRole('button', { name: 'Убрать' })).not.toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/system/setting'));
         expect(sendRequest).toHaveBeenCalledWith(

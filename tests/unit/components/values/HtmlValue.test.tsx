@@ -7,9 +7,9 @@ describe('HtmlValue', () => {
         const { container } = render(<HtmlValue value="<p>Text</p>" />);
         const frame = container.querySelector('iframe');
 
-        expect(frame?.getAttribute('srcdoc')).toContain('<p>Text</p>');
+        expect(frame).toHaveAttribute('srcdoc', expect.stringContaining('<p>Text</p>'));
         expect(frame).toHaveAttribute('sandbox');
-        expect(frame?.getAttribute('sandbox')).not.toContain('allow-scripts');
+        expect(frame).not.toHaveAttribute('sandbox', expect.stringContaining('allow-scripts'));
     });
 
     it('renders nothing without a value', () => {

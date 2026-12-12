@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import SaleIndexPage from '@/app/(panel)/company/trade/sale/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
@@ -41,11 +41,16 @@ describe('Company sale index page', () => {
         });
         expect(screen.getByLabelText('status')).toHaveValue('fully_cancelled');
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/trade/sale');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1ЗавершеноMaindirector@local.host09.12.2026 10:00:00');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', 'Завершено', 'Main', 'director@local.host', '09.12.2026 10:00:00', '']);
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
-            'filter.status=fully_cancelled&page=2',
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.status=fully_cancelled&page=2'),
         );
     });
 

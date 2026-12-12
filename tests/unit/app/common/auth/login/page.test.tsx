@@ -9,13 +9,14 @@ import { renderServer } from '@tests/unit/server';
 
 describe('Login page', () => {
     it('signs in and opens the home page', async () => {
+        const user = userEvent.setup();
         const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ token: '1|token' }));
 
         await renderServer(<LoginPage />);
 
-        await userEvent.type(screen.getByLabelText('username'), 'admin@local.host');
-        await userEvent.type(screen.getByLabelText('password'), 'secret');
-        await userEvent.click(screen.getByRole('button', { name: 'Войти' }));
+        await user.type(screen.getByLabelText('username'), 'admin@local.host');
+        await user.type(screen.getByLabelText('password'), 'secret');
+        await user.click(screen.getByRole('button', { name: 'Войти' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/'));
         expect(fetch.mock.calls[0]?.[0]).toBe(`${apiUrl}/common/auth/login`);

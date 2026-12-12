@@ -7,6 +7,7 @@ import type { ApiResponse } from '@/lib/types/response';
 
 describe('SubmitButton', () => {
     it('is disabled while the form is sending', async () => {
+        const user = userEvent.setup();
         let finish: (response: ApiResponse) => void = () => {};
         const action = vi.fn(
             () =>
@@ -23,7 +24,7 @@ describe('SubmitButton', () => {
 
         expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
         await waitFor(() => expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled());
         expect(action).toHaveBeenCalledTimes(1);

@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import SaleShowPage from '@/app/(panel)/company/trade/sale/[id]/show/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
@@ -44,7 +44,11 @@ describe('Company sale show page', () => {
         expect(screen.getByText('Частично отменено')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('7Milk 1 L1,400.002.001.00');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['7', 'Milk 1 L', '1,400.00', '2.00', '1.00', '']);
         expect(screen.queryByRole('link', { name: 'Транзакции' })).not.toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Возврат' })).not.toBeInTheDocument();
     });

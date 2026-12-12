@@ -13,6 +13,7 @@ vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { chil
 
 describe('Admin role create page', () => {
     it('shows the routes of the chosen type and creates the role with the checked ones', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue({ admin: { company: { company: { index: 'admin.company.company.index' } } } });
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 201, data: {} });
 
@@ -25,9 +26,9 @@ describe('Admin role create page', () => {
         expect(get).toHaveBeenCalledWith('admin/user/role/available-routes');
         expect(screen.getByRole('heading', { name: 'Новая роль' })).toBeInTheDocument();
 
-        await userEvent.selectOptions(screen.getByLabelText('type'), 'admin');
-        await userEvent.click(screen.getByRole('checkbox', { name: 'index' }));
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.selectOptions(screen.getByLabelText('type'), 'admin');
+        await user.click(screen.getByRole('checkbox', { name: 'index' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/user/role'));
         expect(sendRequest).toHaveBeenCalledWith('POST', 'admin/user/role', expect.any(FormData), expect.any(String));

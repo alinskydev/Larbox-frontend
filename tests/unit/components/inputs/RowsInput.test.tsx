@@ -29,37 +29,41 @@ describe('RowsInput', () => {
     });
 
     it('adds an empty row', async () => {
+        const user = userEvent.setup();
         renderRows();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Добавить' }));
+        await user.click(screen.getByRole('button', { name: 'Добавить' }));
 
         expect(getTitles().map(({ value }) => value)).toEqual(['First', 'Second', '']);
     });
 
     it('removes a row and renumbers the rest', async () => {
+        const user = userEvent.setup();
         renderRows();
 
-        await userEvent.click(screen.getAllByRole('button', { name: 'Убрать' })[0]!);
+        await user.click(screen.getAllByRole('button', { name: 'Убрать' })[0]!);
 
         expect(getTitles().map(({ value }) => value)).toEqual(['Second']);
         expect(getTitles().map(({ name }) => name)).toEqual(['rows.0.title']);
     });
 
     it('moves a row with the arrow keys', async () => {
+        const user = userEvent.setup();
         renderRows();
 
         screen.getAllByTitle('Перетащите или нажмите ↑ ↓')[0]!.focus();
-        await userEvent.keyboard('{ArrowDown}');
+        await user.keyboard('{ArrowDown}');
 
         expect(getTitles().map(({ value }) => value)).toEqual(['Second', 'First']);
         expect(getTitles().map(({ name }) => name)).toEqual(['rows.0.title', 'rows.1.title']);
     });
 
     it('does not move a row beyond the list or by other keys', async () => {
+        const user = userEvent.setup();
         renderRows();
 
         screen.getAllByTitle('Перетащите или нажмите ↑ ↓')[0]!.focus();
-        await userEvent.keyboard('{ArrowUp}{ArrowLeft}');
+        await user.keyboard('{ArrowUp}{ArrowLeft}');
 
         expect(getTitles().map(({ value }) => value)).toEqual(['First', 'Second']);
     });

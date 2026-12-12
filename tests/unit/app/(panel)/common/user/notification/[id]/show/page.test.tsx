@@ -29,6 +29,7 @@ describe('Common notification show page', () => {
     });
 
     it('downloads the file of the completed export', async () => {
+        const user = userEvent.setup();
         vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
         vi.mocked(get).mockResolvedValue({ id: 2, type: 'excel_export_completed', text: 'Ready' });
         vi.mocked(downloadFile).mockResolvedValue({
@@ -41,7 +42,7 @@ describe('Common notification show page', () => {
             <NotificationShowPage params={Promise.resolve({ id: '2' })} searchParams={Promise.resolve({})} />,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Скачать файл' }));
+        await user.click(screen.getByRole('button', { name: 'Скачать файл' }));
 
         await waitFor(() => expect(downloadFile).toHaveBeenCalledWith('common/user/notification/2/download', {}));
     });

@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import LanguageIndexPage from '@/app/(panel)/admin/system/language/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -25,9 +25,14 @@ describe('Admin language index page', () => {
         expect(get).toHaveBeenCalledWith('admin/system/language', { 'filter.search': 'en', 'filter.is_active': '1' });
         expect(screen.getByLabelText('Название или код')).toHaveValue('en');
         expect(screen.getByLabelText('is_active')).toHaveValue('1');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1EnglishenДаНет09.12.2026 10:00:00');
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
-            'filter.search=en&filter.is_active=1&page=2',
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', '', 'English', 'en', 'Да', 'Нет', '09.12.2026 10:00:00', '']);
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.search=en&filter.is_active=1&page=2'),
         );
     });
 

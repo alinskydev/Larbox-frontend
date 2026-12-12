@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import PurchaseProductIndexPage from '@/app/(panel)/company/trade/purchase-product/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -33,10 +33,17 @@ describe('Company purchase product index page', () => {
             'href',
             '/company/trade/purchase-product',
         );
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('31Milk2.001,000.001,500.00');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['3', '1', 'Milk', '2.00', '1,000.00', '1,500.00', '']);
         expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/purchase/1/show');
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.purchase_id=1&page=2');
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.purchase_id=1&page=2'),
+        );
     });
 
     it('shows the row action by the permission', async () => {

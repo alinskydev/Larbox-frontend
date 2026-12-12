@@ -25,18 +25,19 @@ function edit(page: Document, html: string): void {
 
 describe('TextEditorInput', () => {
     it('switches between the editor and the source code', async () => {
+        const user = userEvent.setup();
         renderEditor();
 
         expect(screen.getByTitle('content')).toBeVisible();
         expect(screen.getByLabelText('content')).not.toBeVisible();
 
-        await userEvent.click(screen.getByTitle('Исходный код'));
+        await user.click(screen.getByTitle('Исходный код'));
 
         expect(screen.getByLabelText('content')).toBeVisible();
         expect(screen.getByLabelText('content')).toHaveValue('<p>Text</p>');
         expect(screen.queryByTitle('Жирный')).not.toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Вернуться в редактор' }));
+        await user.click(screen.getByRole('button', { name: 'Вернуться в редактор' }));
 
         expect(screen.getByTitle('content')).toBeVisible();
         expect(screen.getByTitle('Жирный')).toBeInTheDocument();
@@ -56,7 +57,7 @@ describe('TextEditorInput', () => {
         renderEditor();
 
         expect(screen.getByTitle('content')).toHaveAttribute('sandbox', 'allow-same-origin');
-        expect(screen.getByTitle('content').getAttribute('srcdoc')).toContain("default-src 'none'");
+        expect(screen.getByTitle('content')).toHaveAttribute('srcdoc', expect.stringContaining("default-src 'none'"));
     });
 
     it('starts empty without the value', () => {
@@ -79,10 +80,11 @@ describe('TextEditorInput', () => {
     });
 
     it('runs the commands of the toolbar, the styles and the colors', async () => {
+        const user = userEvent.setup();
         const page = renderEditor();
 
-        await userEvent.click(screen.getByTitle('Жирный'));
-        await userEvent.selectOptions(screen.getByTitle('Стиль'), 'h2');
+        await user.click(screen.getByTitle('Жирный'));
+        await user.selectOptions(screen.getByTitle('Стиль'), 'h2');
         fireEvent.change(screen.getByTitle('Цвет текста'), { target: { value: '#ff0000' } });
 
         expect(vi.mocked(page.execCommand).mock.calls).toEqual([
@@ -93,11 +95,12 @@ describe('TextEditorInput', () => {
     });
 
     it('asks the address of the link and does nothing when it is canceled', async () => {
+        const user = userEvent.setup();
         const page = renderEditor();
         vi.spyOn(globalThis, 'prompt').mockReturnValueOnce('https://larbox.uz').mockReturnValueOnce(null);
 
-        await userEvent.click(screen.getByTitle('Ссылка'));
-        await userEvent.click(screen.getByTitle('Изображение'));
+        await user.click(screen.getByTitle('Ссылка'));
+        await user.click(screen.getByTitle('Изображение'));
 
         expect(prompt).toHaveBeenCalledWith('Адрес ссылки', 'https://');
         expect(prompt).toHaveBeenCalledWith('Адрес изображения', 'https://');
@@ -105,6 +108,7 @@ describe('TextEditorInput', () => {
     });
 
     it('keeps the value when the frame has no document', async () => {
+        const user = userEvent.setup();
         render(
             <FormScope record={{ content: '<p>Text</p>' }}>
                 <TextEditorInput name="content" />
@@ -115,7 +119,7 @@ describe('TextEditorInput', () => {
         Object.defineProperty(frame, 'contentDocument', { value: null });
 
         fireEvent.load(frame);
-        await userEvent.click(screen.getByTitle('Жирный'));
+        await user.click(screen.getByTitle('Жирный'));
 
         expect(screen.getByLabelText('content')).toHaveValue('<p>Text</p>');
     });

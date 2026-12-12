@@ -6,6 +6,7 @@ import FileInput from '@/components/inputs/FileInput';
 
 describe('FileInput', () => {
     it('keeps the old file until it is removed', async () => {
+        const user = userEvent.setup();
         render(
             <FormScope record={{ file: 'https://example.com/file.pdf' }}>
                 <FileInput name="file" />
@@ -17,7 +18,7 @@ describe('FileInput', () => {
         expect(screen.getByRole('link', { name: 'Ссылка' })).toHaveAttribute('href', 'https://example.com/file.pdf');
         expect(oldKeys).toHaveValue('[0]');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Убрать' }));
+        await user.click(screen.getByRole('button', { name: 'Убрать' }));
 
         expect(screen.queryByRole('link')).not.toBeInTheDocument();
         expect(oldKeys).toHaveValue('[]');
@@ -35,26 +36,28 @@ describe('FileInput', () => {
     });
 
     it('hides the old file when a new one is chosen', async () => {
+        const user = userEvent.setup();
         render(
             <FormScope record={{ file: 'https://example.com/file.pdf' }}>
                 <FileInput name="file" />
             </FormScope>,
         );
 
-        await userEvent.upload(screen.getByLabelText('file'), new File(['new'], 'new.pdf'));
+        await user.upload(screen.getByLabelText('file'), new File(['new'], 'new.pdf'));
 
         expect(screen.queryByRole('link')).not.toBeInTheDocument();
         expect(screen.getByText('new.pdf')).toBeInTheDocument();
     });
 
     it('numbers the old files and keeps the removed ones out of the keys', async () => {
+        const user = userEvent.setup();
         render(
             <FormScope record={{ files: ['https://example.com/1.pdf', 'https://example.com/2.pdf'] }}>
                 <FileInput name="files" isMultiple />
             </FormScope>,
         );
 
-        await userEvent.click(screen.getAllByRole('button', { name: 'Убрать' })[0]!);
+        await user.click(screen.getAllByRole('button', { name: 'Убрать' })[0]!);
 
         expect(screen.getByLabelText('files')).toHaveAttribute('name', 'files[]');
         expect(screen.queryByRole('link', { name: 'Ссылка №1' })).not.toBeInTheDocument();
@@ -92,13 +95,14 @@ describe('FileInput', () => {
     });
 
     it('shows the old file again when the chosen files are cleared', async () => {
+        const user = userEvent.setup();
         render(
             <FormScope record={{ file: 'https://example.com/file.pdf' }}>
                 <FileInput name="file" />
             </FormScope>,
         );
 
-        await userEvent.upload(screen.getByLabelText('file'), new File(['new'], 'new.pdf'));
+        await user.upload(screen.getByLabelText('file'), new File(['new'], 'new.pdf'));
         fireEvent.change(screen.getByLabelText('file'), { target: { files: null } });
 
         expect(screen.getByRole('link', { name: 'Ссылка' })).toBeInTheDocument();

@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import OptionIndexPage from '@/app/(panel)/company/product/option/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -34,8 +34,15 @@ describe('Company option index page', () => {
             'with[]': ['specification'],
         });
         expect(screen.getByLabelText('name')).toHaveValue('Sm');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('7SmallSize09.12.2026 10:00:00');
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Sm&page=2');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['7', 'Small', 'Size', '09.12.2026 10:00:00', '']);
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.name=Sm&page=2'),
+        );
     });
 
     it('shows only the show button by the permission', async () => {

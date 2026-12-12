@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import ProductIndexPage from '@/app/(panel)/company/product/product/page';
@@ -42,17 +42,31 @@ describe('Company product index page', () => {
         });
         expect(screen.getByLabelText('Название или штрихкод')).toHaveValue('Prod');
         expect(screen.getByLabelText('Цена от')).toHaveValue(100);
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent(
-            '1Product 1 | RedShoes | BootsBrand 100000000000011,500.0009.12.2026 10:00:00',
-        );
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual([
+            '1',
+            '',
+            'Product 1 | Red',
+            'Shoes | Boots',
+            'Brand 1',
+            '0000000000001',
+            '1,500.00',
+            '09.12.2026 10:00:00',
+            '',
+        ]);
         expect(screen.queryByRole('link', { name: 'Импорт из Excel' })).not.toBeInTheDocument();
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
-            'filter.search=Prod&filter.price.price.0=100&page=2',
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.search=Prod&filter.price.price.0=100&page=2'),
         );
     });
 
     it('exports the found products to Excel', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(products);
         vi.mocked(downloadFile).mockResolvedValue({ ok: true, status: 202, data: { message: 'Позже' } });
 
@@ -63,7 +77,7 @@ describe('Company product index page', () => {
             />,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Экспорт в Excel' }));
+        await user.click(screen.getByRole('button', { name: 'Экспорт в Excel' }));
 
         await waitFor(() =>
             expect(downloadFile).toHaveBeenCalledWith('company/product/product', {

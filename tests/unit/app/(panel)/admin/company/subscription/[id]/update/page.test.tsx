@@ -16,6 +16,7 @@ const subscription = { id: 1, name: 'Premium', description: 'For big companies',
 
 describe('Admin subscription update page', () => {
     it('fills the form and saves the subscription', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(subscription);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -28,7 +29,7 @@ describe('Admin subscription update page', () => {
         expect(get).toHaveBeenCalledWith('admin/company/subscription/1');
         expect(screen.getByLabelText('name')).toHaveValue('Premium');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/company/subscription'));
         expect(sendRequest).toHaveBeenCalledWith(

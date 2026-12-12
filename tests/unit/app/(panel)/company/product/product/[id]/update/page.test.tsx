@@ -16,6 +16,7 @@ const product = { id: 1, name: 'Product 1', full_name: 'Product 1 | Red', image_
 
 describe('Company product update page', () => {
     it('fills the form and saves the product with the parent disabled', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(product);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -32,7 +33,7 @@ describe('Company product update page', () => {
         expect(screen.getByLabelText('name')).toHaveValue('Product 1');
         expect(screen.getByLabelText('parent_id')).toBeDisabled();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/product/product'));
         expect(sendRequest).toHaveBeenCalledWith(

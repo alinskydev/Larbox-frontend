@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import RecordActionIndexPage from '@/app/(panel)/company/audit/record-action/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
@@ -44,9 +44,14 @@ describe('Company record action index page', () => {
         });
         expect(screen.getByLabelText('auditable_type')).toHaveValue('product');
         expect(screen.getByLabelText('type')).toHaveValue('create');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Создание5John Smith09.12.2026 10:00:00');
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
-            'filter.auditable_type=product&filter.type=create&page=2',
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', 'Создание', '5', 'John Smith', '09.12.2026 10:00:00', '']);
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.auditable_type=product&filter.type=create&page=2'),
         );
     });
 

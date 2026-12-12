@@ -13,6 +13,7 @@ vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { chil
 
 describe('Admin subscription create page', () => {
     it('creates the subscription and returns to the list', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 201, data: {} });
 
         await renderServer(
@@ -23,7 +24,7 @@ describe('Admin subscription create page', () => {
 
         expect(screen.getByRole('heading', { name: 'Новый уровень подписки' })).toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/company/subscription'));
         expect(sendRequest).toHaveBeenCalledWith(

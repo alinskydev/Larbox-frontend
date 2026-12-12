@@ -8,12 +8,13 @@ import { saveToken, sendRequest } from '@/lib/utils/actions';
 
 describe('AuthAsButton', () => {
     it('saves the token of the user and opens the home page', async () => {
+        const user = userEvent.setup();
         vi.spyOn(window, 'confirm').mockReturnValue(true);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: { token: 'Bearer 2|token' } });
 
         render(<AuthAsButton url="admin/user/user/2/auth-as" />);
 
-        await userEvent.click(screen.getByRole('button', { name: 'Войти под пользователем' }));
+        await user.click(screen.getByRole('button', { name: 'Войти под пользователем' }));
 
         await waitFor(() => expect(useRouter().refresh).toHaveBeenCalled());
         expect(window.confirm).toHaveBeenCalledWith('Войти под этим пользователем?');
@@ -28,16 +29,18 @@ describe('AuthAsButton', () => {
     });
 
     it('does not send the request when the confirmation is canceled', async () => {
+        const user = userEvent.setup();
         vi.spyOn(window, 'confirm').mockReturnValue(false);
 
         render(<AuthAsButton url="admin/user/user/2/auth-as" />);
 
-        await userEvent.click(screen.getByRole('button', { name: 'Войти под пользователем' }));
+        await user.click(screen.getByRole('button', { name: 'Войти под пользователем' }));
 
         expect(sendRequest).not.toHaveBeenCalled();
     });
 
     it('shows the error and keeps the token', async () => {
+        const user = userEvent.setup();
         vi.spyOn(window, 'confirm').mockReturnValue(true);
         vi.mocked(sendRequest).mockResolvedValue({
             ok: false,
@@ -51,7 +54,7 @@ describe('AuthAsButton', () => {
             </ToastProvider>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Войти под пользователем' }));
+        await user.click(screen.getByRole('button', { name: 'Войти под пользователем' }));
 
         expect(await screen.findByText('Пользователь не относится к компании')).toBeInTheDocument();
         expect(saveToken).not.toHaveBeenCalled();

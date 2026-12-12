@@ -8,6 +8,7 @@ import { sendRequest } from '@/lib/utils/actions';
 
 describe('HttpSwitchValue', () => {
     it('saves the switched value', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
         render(
@@ -16,7 +17,7 @@ describe('HttpSwitchValue', () => {
             </ToastProvider>,
         );
 
-        await userEvent.click(screen.getByRole('checkbox'));
+        await user.click(screen.getByRole('checkbox'));
 
         expect(await screen.findByText('Изменения сохранены')).toBeInTheDocument();
         expect(sendRequest).toHaveBeenCalledWith(
@@ -29,6 +30,7 @@ describe('HttpSwitchValue', () => {
     });
 
     it('returns the old value when the saving fails', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: false, status: 403, data: { message: 'Forbidden' } });
 
         render(
@@ -37,13 +39,14 @@ describe('HttpSwitchValue', () => {
             </ToastProvider>,
         );
 
-        await userEvent.click(screen.getByRole('checkbox'));
+        await user.click(screen.getByRole('checkbox'));
 
         expect(await screen.findByText('Forbidden')).toBeInTheDocument();
         expect(screen.getByRole('checkbox')).toBeChecked();
     });
 
     it('is disabled while saving and when asked', async () => {
+        const user = userEvent.setup();
         let finish: (response: ApiResponse) => void = () => {};
         vi.mocked(sendRequest).mockReturnValue(
             new Promise((resolve) => {
@@ -53,7 +56,7 @@ describe('HttpSwitchValue', () => {
 
         const { unmount } = render(<HttpSwitchValue value={0} url="admin/company/company/1/is-active" />);
 
-        await userEvent.click(screen.getByRole('checkbox'));
+        await user.click(screen.getByRole('checkbox'));
 
         await waitFor(() => expect(screen.getByRole('checkbox')).toBeDisabled());
 

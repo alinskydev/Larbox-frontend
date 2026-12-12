@@ -10,6 +10,7 @@ import { createUser } from '@tests/unit/user';
 
 describe('Company purchase add products page', () => {
     it('sends the rows of the products and returns to the purchase', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
         await renderServer(
@@ -21,10 +22,10 @@ describe('Company purchase add products page', () => {
         expect(screen.getByRole('heading', { name: 'Оприходование №1' })).toBeInTheDocument();
         expect(screen.getByLabelText('products.*.product_id')).toBeInTheDocument();
 
-        await userEvent.type(screen.getByLabelText('products.*.quantity'), '2');
-        await userEvent.type(screen.getByLabelText('products.*.purchase_price'), '1000');
-        await userEvent.type(screen.getByLabelText('products.*.sale_price'), '1500');
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.type(screen.getByLabelText('products.*.quantity'), '2');
+        await user.type(screen.getByLabelText('products.*.purchase_price'), '1000');
+        await user.type(screen.getByLabelText('products.*.sale_price'), '1500');
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/trade/purchase/1/show'));
         expect(sendRequest).toHaveBeenCalledWith(

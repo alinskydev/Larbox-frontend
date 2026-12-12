@@ -11,6 +11,7 @@ vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { chil
 
 describe('Admin user create page', () => {
     it('creates the admin and returns to the list', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 201, data: {} });
 
         await renderServer(<UserCreatePage />);
@@ -18,7 +19,7 @@ describe('Admin user create page', () => {
         expect(screen.getByRole('heading', { name: 'Новый пользователь' })).toBeInTheDocument();
         expect(screen.getByLabelText('responsible_companies')).toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/user/user'));
         expect(sendRequest).toHaveBeenCalledWith('POST', 'admin/user/user', expect.any(FormData), expect.any(String));

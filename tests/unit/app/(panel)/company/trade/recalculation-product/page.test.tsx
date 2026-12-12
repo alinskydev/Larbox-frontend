@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import RecalculationProductIndexPage from '@/app/(panel)/company/trade/recalculation-product/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -39,11 +39,16 @@ describe('Company recalculation product index page', () => {
             'href',
             '/company/trade/recalculation-product',
         );
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Milk1,500.00director@local.host09.12.2026 10:00:00');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', 'Milk', '1,500.00', 'director@local.host', '09.12.2026 10:00:00', '']);
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
-            'filter.created_at.1=2026-12-09&page=2',
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.created_at.1=2026-12-09&page=2'),
         );
     });
 

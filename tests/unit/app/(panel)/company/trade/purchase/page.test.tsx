@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import PurchaseIndexPage from '@/app/(panel)/company/trade/purchase/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
@@ -44,13 +44,22 @@ describe('Company purchase index page', () => {
         expect(screen.getByLabelText('status')).toHaveValue('pending');
         expect(screen.getByLabelText('Дата создания с')).toHaveValue('01.12.2026');
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/trade/purchase');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1ОжидаетMaindirector@local.host09.12.2026 10:00:00');
-        expect(screen.getAllByRole('row')[2]).toHaveTextContent('2ЗавершеноMain09.12.2026 11:00:00');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', 'Ожидает', 'Main', 'director@local.host', '09.12.2026 10:00:00', '']);
+        expect(
+            within(screen.getAllByRole('row')[2]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['2', 'Завершено', 'Main', '', '09.12.2026 11:00:00', '']);
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
         expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
-            'filter.status=pending&filter.created_at.0=2026-12-01&page=2',
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.status=pending&filter.created_at.0=2026-12-01&page=2'),
         );
     });
 

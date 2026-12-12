@@ -49,18 +49,19 @@ describe('Sidebar', () => {
     });
 
     it('logs out only by the logout button, not by the language buttons', async () => {
+        const user = userEvent.setup();
         render(
             <UserProvider user={createUser([])}>
                 <Sidebar />
             </UserProvider>,
         );
 
-        await userEvent.click(within(screen.getByRole('group', { name: 'Язык' })).getAllByRole('button')[0]!);
+        await user.click(within(screen.getByRole('group', { name: 'Язык' })).getAllByRole('button')[0]!);
 
         expect(setLocale).toHaveBeenCalledTimes(1);
         expect(logout).not.toHaveBeenCalled();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Выйти' }));
+        await user.click(screen.getByRole('button', { name: 'Выйти' }));
 
         await waitFor(() => expect(logout).toHaveBeenCalledTimes(1));
     });

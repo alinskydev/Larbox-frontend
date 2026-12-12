@@ -10,6 +10,7 @@ import { createUser } from '@tests/unit/user';
 
 describe('Company recalculation product create page', () => {
     it('creates the recalculation and returns to the list', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 201, data: {} });
 
         await renderServer(
@@ -21,8 +22,8 @@ describe('Company recalculation product create page', () => {
         expect(screen.getByRole('heading', { name: 'Новая переоценка' })).toBeInTheDocument();
         expect(screen.getByLabelText('product_id')).toBeInTheDocument();
 
-        await userEvent.type(screen.getByLabelText('price'), '1500');
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.type(screen.getByLabelText('price'), '1500');
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/trade/recalculation-product'));
         expect(sendRequest).toHaveBeenCalledWith(

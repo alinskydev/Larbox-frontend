@@ -5,6 +5,7 @@ import PanelErrorPage from '@/app/(panel)/error';
 
 describe('Panel error page', () => {
     it('shows the message of the error and retries the page', async () => {
+        const user = userEvent.setup();
         const retry = vi.fn();
 
         render(
@@ -16,7 +17,7 @@ describe('Panel error page', () => {
 
         expect(screen.getByText('Server error')).toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Попробовать снова' }));
+        await user.click(screen.getByRole('button', { name: 'Попробовать снова' }));
 
         expect(retry).toHaveBeenCalled();
     });

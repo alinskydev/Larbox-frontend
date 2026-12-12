@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import BrandIndexPage from '@/app/(panel)/company/product/brand/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -25,9 +25,16 @@ describe('Company brand index page', () => {
         expect(get).toHaveBeenCalledWith('company/product/brand', { 'filter.name': 'Bra' });
         expect(screen.getByLabelText('name')).toHaveValue('Bra');
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/product/brand');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Brand 109.12.2026 10:00:00');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', '', 'Brand 1', '09.12.2026 10:00:00', '']);
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Bra&page=2');
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.name=Bra&page=2'),
+        );
     });
 
     it('shows the create button, the row actions and the deleted filter by the permissions', async () => {

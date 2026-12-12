@@ -13,6 +13,7 @@ vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { chil
 
 describe('Company purchase create page', () => {
     it('creates the purchase and returns to the list', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 201, data: {} });
 
         await renderServer(
@@ -24,7 +25,7 @@ describe('Company purchase create page', () => {
         expect(screen.getByRole('heading', { name: 'Новое оприходование' })).toBeInTheDocument();
         expect(screen.getByLabelText('stock_id')).toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/trade/purchase'));
         expect(sendRequest).toHaveBeenCalledWith(

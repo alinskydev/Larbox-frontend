@@ -10,6 +10,7 @@ const options = { active: 'Активна', blocked: 'Заблокирована
 
 describe('HttpSelectValue', () => {
     it('saves the chosen value', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
         render(
@@ -18,7 +19,7 @@ describe('HttpSelectValue', () => {
             </ToastProvider>,
         );
 
-        await userEvent.selectOptions(screen.getByRole('combobox'), 'blocked');
+        await user.selectOptions(screen.getByRole('combobox'), 'blocked');
 
         expect(await screen.findByText('Изменения сохранены')).toBeInTheDocument();
         expect(sendRequest).toHaveBeenCalledWith(
@@ -31,6 +32,7 @@ describe('HttpSelectValue', () => {
     });
 
     it('returns the old value when the saving fails', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: false, status: 403, data: { message: 'Forbidden' } });
 
         render(
@@ -39,13 +41,14 @@ describe('HttpSelectValue', () => {
             </ToastProvider>,
         );
 
-        await userEvent.selectOptions(screen.getByRole('combobox'), 'blocked');
+        await user.selectOptions(screen.getByRole('combobox'), 'blocked');
 
         expect(await screen.findByText('Forbidden')).toBeInTheDocument();
         expect(screen.getByRole('combobox')).toHaveValue('active');
     });
 
     it('is disabled while saving and when asked', async () => {
+        const user = userEvent.setup();
         let finish: (response: ApiResponse) => void = () => {};
         vi.mocked(sendRequest).mockReturnValue(
             new Promise((resolve) => {
@@ -57,7 +60,7 @@ describe('HttpSelectValue', () => {
             <HttpSelectValue value="active" url="admin/company/company/1/status" options={options} />,
         );
 
-        await userEvent.selectOptions(screen.getByRole('combobox'), 'blocked');
+        await user.selectOptions(screen.getByRole('combobox'), 'blocked');
 
         await waitFor(() => expect(screen.getByRole('combobox')).toBeDisabled());
 

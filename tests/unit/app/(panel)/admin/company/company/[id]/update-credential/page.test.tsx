@@ -9,6 +9,7 @@ import { renderServer } from '@tests/unit/server';
 
 describe('Admin company update credential page', () => {
     it('keeps the saved password and sends the credential', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue({
             id: 1,
             name: 'Larbox',
@@ -24,7 +25,7 @@ describe('Admin company update credential page', () => {
         expect(screen.getByLabelText('credential.store.username')).toHaveValue('store@local.host');
         expect(screen.getByLabelText('credential.store.new_password')).toHaveAttribute('data-skip-empty');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/company/company/1/show'));
         expect(sendRequest).toHaveBeenCalledWith(

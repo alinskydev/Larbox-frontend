@@ -7,6 +7,7 @@ import { setLocale } from '@/lib/utils/actions';
 
 describe('LocaleSwitcher', () => {
     it('marks the current locale and switches to another one', async () => {
+        const user = userEvent.setup();
         render(
             <LocaleProvider locale="en" translations={{}} enums={{}}>
                 <LocaleSwitcher />
@@ -16,7 +17,7 @@ describe('LocaleSwitcher', () => {
         expect(screen.getByRole('button', { name: 'en' })).toHaveAttribute('aria-pressed', 'true');
         expect(screen.getByRole('button', { name: 'ru' })).toHaveAttribute('aria-pressed', 'false');
 
-        await userEvent.click(screen.getByRole('button', { name: 'uz' }));
+        await user.click(screen.getByRole('button', { name: 'uz' }));
 
         expect(setLocale).toHaveBeenCalledWith('uz');
     });

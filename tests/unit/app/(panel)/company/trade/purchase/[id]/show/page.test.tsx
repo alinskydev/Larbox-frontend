@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import PurchaseShowPage from '@/app/(panel)/company/trade/purchase/[id]/show/page';
@@ -50,7 +50,11 @@ describe('Company purchase show page', () => {
         expect(screen.getByText('Ожидает')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('3Milk2.001,000.001,500.00');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['3', 'Milk', '2.00', '1,000.00', '1,500.00', '']);
         expect(screen.queryByRole('button', { name: 'Завершить оприходование' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Убрать')).not.toBeInTheDocument();
     });
@@ -79,6 +83,7 @@ describe('Company purchase show page', () => {
     });
 
     it('sends the actions of a pending purchase after the confirmation', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(purchase);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
         vi.spyOn(window, 'confirm').mockReturnValue(true);
@@ -89,9 +94,9 @@ describe('Company purchase show page', () => {
             </UserProvider>,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Завершить оприходование' }));
-        await userEvent.click(screen.getByRole('button', { name: 'Отменить оприходование' }));
-        await userEvent.click(screen.getByTitle('Убрать'));
+        await user.click(screen.getByRole('button', { name: 'Завершить оприходование' }));
+        await user.click(screen.getByRole('button', { name: 'Отменить оприходование' }));
+        await user.click(screen.getByTitle('Убрать'));
 
         expect(window.confirm).toHaveBeenNthCalledWith(1, 'Завершить оприходование?');
         expect(window.confirm).toHaveBeenNthCalledWith(2, 'Отменить оприходование?');

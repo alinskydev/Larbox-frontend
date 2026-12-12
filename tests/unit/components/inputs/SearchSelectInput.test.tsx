@@ -19,17 +19,19 @@ describe('SearchSelectInput', () => {
     });
 
     it('filters the options by the search text case insensitively', async () => {
+        const user = userEvent.setup();
         render(<SearchSelectInput name="city" options={options} />);
 
-        await userEvent.type(screen.getByLabelText('city'), 'sam');
+        await user.type(screen.getByLabelText('city'), 'sam');
 
         expect((await screen.findAllByRole('option')).map(({ textContent }) => textContent)).toEqual(['Samarkand']);
     });
 
     it('does not repeat the options at the end of the list', async () => {
+        const user = userEvent.setup();
         render(<SearchSelectInput name="city" options={options} />);
 
-        await userEvent.click(screen.getByLabelText('city'));
+        await user.click(screen.getByLabelText('city'));
         await screen.findAllByRole('option');
         fireEvent.scroll(screen.getByRole('listbox'));
 
@@ -38,37 +40,40 @@ describe('SearchSelectInput', () => {
     });
 
     it('chooses an option by a click and clears it', async () => {
+        const user = userEvent.setup();
         render(<SearchSelectInput name="city" options={options} />);
 
-        await userEvent.click(screen.getByLabelText('city'));
-        await userEvent.click(await screen.findByRole('option', { name: 'Bukhara' }));
+        await user.click(screen.getByLabelText('city'));
+        await user.click(await screen.findByRole('option', { name: 'Bukhara' }));
 
         expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
         expect(document.querySelector('input[type="hidden"][name="city"]')).toHaveValue('bukhara');
 
-        await userEvent.click(screen.getByTitle('Убрать'));
+        await user.click(screen.getByTitle('Убрать'));
 
         expect(document.querySelector('input[type="hidden"][name="city"]')).toHaveValue('');
     });
 
     it('chooses an option with the keyboard', async () => {
+        const user = userEvent.setup();
         render(<SearchSelectInput name="city" options={options} />);
 
         screen.getByLabelText('city').focus();
-        await userEvent.keyboard('{ArrowDown}');
+        await user.keyboard('{ArrowDown}');
         await screen.findAllByRole('option');
-        await userEvent.keyboard('{ArrowDown}{Enter}');
+        await user.keyboard('{ArrowDown}{Enter}');
 
         expect(document.querySelector('input[type="hidden"][name="city"]')).toHaveValue('samarkand');
     });
 
     it('toggles the options of the multiple select', async () => {
+        const user = userEvent.setup();
         render(<SearchSelectInput name="cities" options={options} isMultiple />);
 
-        await userEvent.click(screen.getByLabelText('cities'));
-        await userEvent.click(await screen.findByRole('option', { name: 'Tashkent' }));
-        await userEvent.click(screen.getByRole('option', { name: 'Bukhara' }));
-        await userEvent.click(screen.getByRole('option', { name: 'Tashkent' }));
+        await user.click(screen.getByLabelText('cities'));
+        await user.click(await screen.findByRole('option', { name: 'Tashkent' }));
+        await user.click(screen.getByRole('option', { name: 'Bukhara' }));
+        await user.click(screen.getByRole('option', { name: 'Tashkent' }));
 
         expect(screen.getByRole('listbox')).toBeInTheDocument();
         expect(screen.getByRole('option', { name: 'Bukhara' })).toHaveAttribute('aria-selected', 'true');

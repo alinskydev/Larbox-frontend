@@ -51,11 +51,15 @@ describe('Company product show page', () => {
         expect(screen.getByText('Red')).toBeInTheDocument();
         expect(screen.queryByText('Большой')).not.toBeInTheDocument();
         expect(document.querySelector('img')).toHaveAttribute('src', 'https://example.com/100/a.png');
-        expect(document.querySelector('iframe')?.getAttribute('srcdoc')).toContain('<p>Description</p>');
+        expect(document.querySelector('iframe')).toHaveAttribute(
+            'srcdoc',
+            expect.stringContaining('<p>Description</p>'),
+        );
         expect(screen.queryByRole('link', { name: 'Изменить' })).not.toBeInTheDocument();
     });
 
     it('requests the product as PDF', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(product);
         vi.mocked(downloadFile).mockResolvedValue({ ok: false, status: 403, data: { message: 'Forbidden' } });
 
@@ -63,7 +67,7 @@ describe('Company product show page', () => {
             <ProductShowPage params={Promise.resolve({ id: '2' })} searchParams={Promise.resolve({})} />,
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Скачать PDF' }));
+        await user.click(screen.getByRole('button', { name: 'Скачать PDF' }));
 
         await waitFor(() => expect(downloadFile).toHaveBeenCalledWith('company/product/product/2', { format: 'pdf' }));
     });

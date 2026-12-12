@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import CompanyIndexPage from '@/app/(panel)/company/company/company/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -27,10 +27,17 @@ describe('Company index page', () => {
             'with[]': ['parent', 'subscription', 'director.profile'],
         });
         expect(screen.getByLabelText('Головные и дочерние')).toHaveValue('0');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1LarboxTashkentdirector@local.host');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', '', 'Larbox', '', 'Tashkent', '', 'director@local.host', '']);
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
         expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.is_root=0&page=2');
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.is_root=0&page=2'),
+        );
     });
 
     it('shows the row actions by the permissions', async () => {

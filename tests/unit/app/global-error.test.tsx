@@ -9,6 +9,7 @@ type Html = ReactElement<{ lang: string; children: ReactElement<{ children: Reac
 
 describe('Global error page', () => {
     it('renders its own document with the error page and retries', async () => {
+        const user = userEvent.setup();
         const retry = vi.fn();
 
         const html = GlobalErrorPage({ error: new Error('Layout error'), retry }) as Html;
@@ -18,7 +19,7 @@ describe('Global error page', () => {
         expect(html.props.lang).toBe(defaultLocale);
         expect(screen.getByRole('heading', { name: 'Не удалось загрузить страницу' })).toBeInTheDocument();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Попробовать снова' }));
+        await user.click(screen.getByRole('button', { name: 'Попробовать снова' }));
 
         expect(retry).toHaveBeenCalled();
     });

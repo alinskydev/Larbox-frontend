@@ -24,12 +24,13 @@ function renderForm(successText?: string): void {
 
 describe('AuthForm', () => {
     it('sends the form to the API, saves the token and redirects', async () => {
+        const user = userEvent.setup();
         const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ token: '1|token' }));
 
         renderForm();
 
-        await userEvent.type(screen.getByLabelText('username'), 'admin@local.host');
-        await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+        await user.type(screen.getByLabelText('username'), 'admin@local.host');
+        await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/'));
         expect(saveToken).toHaveBeenCalledWith('1|token');
@@ -45,11 +46,12 @@ describe('AuthForm', () => {
     });
 
     it('does not save a token when the response has none', async () => {
+        const user = userEvent.setup();
         vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Code sent' }));
 
         renderForm();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+        await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/'));
         expect(saveToken).not.toHaveBeenCalled();
@@ -57,23 +59,25 @@ describe('AuthForm', () => {
     });
 
     it('shows the success text', async () => {
+        const user = userEvent.setup();
         vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Code sent' }));
 
         renderForm('Код отправлен');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+        await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
         expect(await screen.findByText('Код отправлен')).toBeInTheDocument();
     });
 
     it('shows the validation errors at their fields', async () => {
+        const user = userEvent.setup();
         vi.spyOn(globalThis, 'fetch').mockResolvedValue(
             Response.json({ message: 'Invalid', errors: { username: ['Username error'] } }, { status: 422 }),
         );
 
         renderForm();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+        await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
         expect(await screen.findByText('Username error')).toBeInTheDocument();
         expect(saveToken).not.toHaveBeenCalled();

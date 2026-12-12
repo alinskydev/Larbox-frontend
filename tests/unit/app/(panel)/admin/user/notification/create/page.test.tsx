@@ -19,6 +19,7 @@ const enums = {
 
 describe('Admin notification create page', () => {
     it('sends the notification without the empty filters and returns to the users', async () => {
+        const user = userEvent.setup();
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
         await renderServer(
@@ -39,9 +40,9 @@ describe('Admin notification create page', () => {
                 .map(({ textContent }) => textContent),
         ).toEqual(['Не выбрано', 'Объявление', 'Сообщение']);
 
-        await userEvent.selectOptions(typeInput, 'message');
-        await userEvent.type(screen.getByLabelText('text'), 'Hello');
-        await userEvent.click(screen.getByRole('button', { name: 'Отправить' }));
+        await user.selectOptions(typeInput, 'message');
+        await user.type(screen.getByLabelText('text'), 'Hello');
+        await user.click(screen.getByRole('button', { name: 'Отправить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/user/user'));
 

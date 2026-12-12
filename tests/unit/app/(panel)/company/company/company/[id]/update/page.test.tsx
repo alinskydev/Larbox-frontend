@@ -18,6 +18,7 @@ const company = {
 
 describe('Company update page', () => {
     it('fills the form and saves the company', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(company);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -31,7 +32,7 @@ describe('Company update page', () => {
         expect(screen.getByLabelText('address')).toHaveValue('Tashkent');
         expect(screen.getByLabelText('credential.telegram_chats.*.name')).toHaveValue('Main');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/company/company'));
         expect(sendRequest).toHaveBeenCalledWith(

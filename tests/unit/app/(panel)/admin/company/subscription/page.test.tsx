@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import SubscriptionIndexPage from '@/app/(panel)/admin/company/subscription/page';
 import UserProvider from '@/components/providers/UserProvider';
@@ -24,8 +24,15 @@ describe('Admin subscription index page', () => {
 
         expect(get).toHaveBeenCalledWith('admin/company/subscription', { 'filter.name': 'Prem' });
         expect(screen.getByLabelText('name')).toHaveValue('Prem');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1PremiumFor big companies09.12.2026 10:00:00');
-        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Prem&page=2');
+        expect(
+            within(screen.getAllByRole('row')[1]!)
+                .getAllByRole('cell')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['1', 'Premium', 'For big companies', '09.12.2026 10:00:00', '']);
+        expect(screen.getByRole('link', { name: '→' })).toHaveAttribute(
+            'href',
+            expect.stringContaining('filter.name=Prem&page=2'),
+        );
     });
 
     it('shows the create button and the row actions by the permissions', async () => {

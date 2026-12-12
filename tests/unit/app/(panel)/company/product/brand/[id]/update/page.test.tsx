@@ -16,6 +16,7 @@ const brand = { id: 1, name: 'Brand 1', image_thumbs: [], seo_meta_as_array: { r
 
 describe('Company brand update page', () => {
     it('fills the form and saves the brand', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(brand);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -29,7 +30,7 @@ describe('Company brand update page', () => {
         expect(screen.getByRole('heading', { name: 'Brand 1' })).toBeInTheDocument();
         expect(screen.getByLabelText('name')).toHaveValue('Brand 1');
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/product/brand'));
         expect(sendRequest).toHaveBeenCalledWith(

@@ -5,15 +5,16 @@ import PasswordInput from '@/components/inputs/PasswordInput';
 
 describe('PasswordInput', () => {
     it('shows and hides the password', async () => {
+        const user = userEvent.setup();
         render(<PasswordInput name="password" />);
 
         expect(screen.getByLabelText('password')).toHaveAttribute('type', 'password');
 
-        await userEvent.click(screen.getByTitle('Показать пароль'));
+        await user.click(screen.getByTitle('Показать пароль'));
 
         expect(screen.getByLabelText('password')).toHaveAttribute('type', 'text');
 
-        await userEvent.click(screen.getByTitle('Скрыть пароль'));
+        await user.click(screen.getByTitle('Скрыть пароль'));
 
         expect(screen.getByLabelText('password')).toHaveAttribute('type', 'password');
     });

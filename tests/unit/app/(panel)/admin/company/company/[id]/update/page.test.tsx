@@ -23,6 +23,7 @@ const company = {
 
 describe('Admin company update page', () => {
     it('fills the form, disables the parent company and saves the company', async () => {
+        const user = userEvent.setup();
         vi.mocked(get).mockResolvedValue(company);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
@@ -38,7 +39,7 @@ describe('Admin company update page', () => {
         expect(screen.getByLabelText('name')).toHaveValue('Larbox');
         expect(screen.getByLabelText('parent_id')).toBeDisabled();
 
-        await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+        await user.click(screen.getByRole('button', { name: 'Сохранить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/admin/company/company'));
         expect(sendRequest).toHaveBeenCalledWith(

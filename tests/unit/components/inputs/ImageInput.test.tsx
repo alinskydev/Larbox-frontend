@@ -23,13 +23,14 @@ describe('ImageInput', () => {
     });
 
     it('replaces the old image with the preview of the new one', async () => {
+        const user = userEvent.setup();
         render(
             <FormScope record={{ image }}>
                 <ImageInput name="image" />
             </FormScope>,
         );
 
-        await userEvent.upload(screen.getByLabelText('image'), new File(['new'], 'new.png', { type: 'image/png' }));
+        await user.upload(screen.getByLabelText('image'), new File(['new'], 'new.png', { type: 'image/png' }));
 
         expect(screen.queryByRole('link')).not.toBeInTheDocument();
         expect(document.querySelector('img[src="blob:new.png"]')).toBeInTheDocument();
