@@ -59,7 +59,9 @@ export default async function SaleIndexPage({ searchParams }: PageProps): Promis
                         />
                     ),
                     'stock_id': (sale) => <TextValue value={sale.stock?.name} />,
-                    'creator_id': (sale) => <TextValue value={sale.creator?.username} />,
+                    'creator_id': (sale) => (
+                        <TextValue value={sale.creator?.profile?.full_name.trim() || sale.creator?.username} />
+                    ),
                     'created_at': (sale) => <DateTimeValue value={sale.created_at} />,
                 }}
                 actions={(sale) => <ResourceShowButton url={url} record={sale} />}

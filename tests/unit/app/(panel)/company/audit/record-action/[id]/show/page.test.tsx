@@ -11,7 +11,7 @@ const recordAction = {
     type: 'update',
     old_values: { 'Название': 'Old phone' },
     new_values: { 'Название': 'New phone' },
-    creator: { profile: { full_name: 'John Smith' } },
+    creator: { username: 'director', profile: { full_name: ' ' } },
     created_at: '2026-12-09 10:00:00',
 };
 
@@ -32,7 +32,7 @@ describe('Company record action show page', () => {
         expect(get).toHaveBeenCalledWith('company/audit/record-action/1', { 'with[]': ['creator.profile'] });
         expect(screen.getByRole('heading', { name: 'Действие №:id' })).toBeInTheDocument();
         expect(screen.getByText('Редактирование')).toBeInTheDocument();
-        expect(screen.getByText('John Smith')).toBeInTheDocument();
+        expect(screen.getByText('director')).toBeInTheDocument();
         expect(screen.getByText(/"Название": "Old phone"/)).toBeInTheDocument();
         expect(screen.getByText(/"Название": "New phone"/)).toBeInTheDocument();
     });

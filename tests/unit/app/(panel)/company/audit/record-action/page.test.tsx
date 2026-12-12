@@ -13,7 +13,7 @@ const recordActions = {
             id: 1,
             auditable_id: 5,
             type: 'create',
-            creator: { profile: { full_name: 'John Smith' } },
+            creator: { username: 'director', profile: { full_name: 'John Smith' } },
             created_at: '2026-12-09 10:00:00',
         },
     ],

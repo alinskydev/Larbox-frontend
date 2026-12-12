@@ -31,7 +31,9 @@ export default async function RecalculationProductShowPage({ params }: PageProps
                     <NumberValue value={recalculation.price} decimals={2} />
                 </ResourceField>
                 <ResourceField name="creator_id">
-                    <TextValue value={recalculation.creator?.username} />
+                    <TextValue
+                        value={recalculation.creator?.profile?.full_name.trim() || recalculation.creator?.username}
+                    />
                 </ResourceField>
                 <ResourceField name="created_at">
                     <DateTimeValue value={recalculation.created_at} />

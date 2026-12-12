@@ -52,7 +52,11 @@ export default async function RecordActionIndexPage({ searchParams }: PageProps)
                         <EnumValue value={recordAction.type} module="Audit" enumName="RecordActionType" />
                     ),
                     'auditable_id': (recordAction) => <TextValue value={recordAction.auditable_id} />,
-                    'creator_id': (recordAction) => <TextValue value={recordAction.creator?.profile?.full_name} />,
+                    'creator_id': (recordAction) => (
+                        <TextValue
+                            value={recordAction.creator?.profile?.full_name.trim() || recordAction.creator?.username}
+                        />
+                    ),
                     'created_at': (recordAction) => <DateTimeValue value={recordAction.created_at} />,
                 }}
                 actions={(recordAction) => <ResourceShowButton url={url} record={recordAction} />}

@@ -49,7 +49,7 @@ export default async function SaleShowPage({ params }: PageProps): Promise<React
                     <TextValue value={sale.stock?.name} />
                 </ResourceField>
                 <ResourceField name="creator_id">
-                    <TextValue value={sale.creator?.username} />
+                    <TextValue value={sale.creator?.profile?.full_name.trim() || sale.creator?.username} />
                 </ResourceField>
                 <ResourceField name="created_at">
                     <DateTimeValue value={sale.created_at} />
