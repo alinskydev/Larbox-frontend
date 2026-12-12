@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { apiUrl, maxFilesSizeMb } from '@/lib/config/app';
 import nextConfig from '../../next.config';
 
@@ -24,6 +24,14 @@ describe('next config', () => {
                 ],
             },
         ]);
+    });
+
+    it('forces HTTPS in production', async () => {
+        vi.stubEnv('NODE_ENV', 'production');
+
+        const [rule] = (await nextConfig.headers?.()) ?? [];
+
+        expect(rule?.headers).toContainEqual({ key: 'Strict-Transport-Security', value: 'max-age=31536000' });
     });
 
     it('hides the framework from the response headers', () => {

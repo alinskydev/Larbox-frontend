@@ -2,8 +2,9 @@
 
 import { createHash } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
-import { cookies, headers } from 'next/headers';
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { tokenCookie } from '@/lib/config/app';
 import type { SelectOption } from '@/lib/types/option';
 import type { HttpMethod } from '@/lib/types/request';
 import type { ApiError, ApiFile, ApiResponse, Paginated } from '@/lib/types/response';
@@ -74,13 +75,11 @@ export async function downloadFile(url: string, params: Params = {}): Promise<Ap
 
 export async function saveToken(token: string): Promise<void> {
     const cookieStore = await cookies();
-    const requestHeaders = await headers();
-    const isHttps = requestHeaders.get('x-forwarded-proto') === 'https';
 
-    cookieStore.set('token', token, {
+    cookieStore.set(tokenCookie.name, token, {
         httpOnly: true,
         sameSite: 'lax',
-        secure: isHttps,
+        secure: tokenCookie.secure,
         maxAge: 365 * day,
     });
 }
@@ -89,7 +88,7 @@ export async function logout(): Promise<void> {
     await request<unknown>('POST', 'common/auth/logout').catch(() => null);
 
     const cookieStore = await cookies();
-    cookieStore.delete('token');
+    cookieStore.delete(tokenCookie);
 
     redirect('/common/auth/login');
 }

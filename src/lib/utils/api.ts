@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
-import { apiUrl } from '@/lib/config/app';
+import { apiUrl, tokenCookie } from '@/lib/config/app';
 import type { HttpMethod } from '@/lib/types/request';
 import type { ApiFile, ApiResponse } from '@/lib/types/response';
 import { recordRequest } from '@/lib/utils/debug';
@@ -20,7 +20,7 @@ export async function request<T>(
     const headers = {
         Accept: 'application/json',
         'Accept-Language': locale,
-        Authorization: cookieStore.get('token')?.value ?? '',
+        Authorization: cookieStore.get(tokenCookie.name)?.value ?? '',
         'Idempotency-Key': idempotencyKey,
     };
 
@@ -51,7 +51,7 @@ export async function request<T>(
 
 export async function get<T>(url: string, params: Params = {}): Promise<T> {
     const cookieStore = await cookies();
-    const isGuest = !cookieStore.get('token')?.value;
+    const isGuest = !cookieStore.get(tokenCookie.name)?.value;
 
     if (isGuest) redirect('/common/auth/login');
 

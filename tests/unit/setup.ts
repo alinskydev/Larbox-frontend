@@ -8,7 +8,9 @@ vi.mock('next/headers', () => {
     const cookieStore = {
         get: (name: string) => (cookieValues.has(name) ? { name, value: cookieValues.get(name) } : undefined),
         set: vi.fn((name: string, value: string) => cookieValues.set(name, value)),
-        delete: vi.fn((name: string) => cookieValues.delete(name)),
+        delete: vi.fn((cookie: string | { name: string }) =>
+            cookieValues.delete(typeof cookie === 'string' ? cookie : cookie.name),
+        ),
     };
 
     return { cookies: async () => cookieStore, headers: vi.fn(async () => new Headers()) };

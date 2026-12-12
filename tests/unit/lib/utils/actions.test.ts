@@ -1,7 +1,8 @@
 import { revalidatePath } from 'next/cache';
-import { cookies, headers } from 'next/headers';
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
+import { tokenCookie } from '@/lib/config/app';
 import { downloadFile, logout, saveToken, searchRecords, sendRequest, setLocale } from '@/lib/utils/actions';
 import { request } from '@/lib/utils/api';
 
@@ -156,27 +157,13 @@ describe('downloadFile', () => {
 });
 
 describe('saveToken', () => {
-    it('saves the token in the HTTP only cookie secured on HTTPS', async () => {
-        vi.mocked(headers).mockResolvedValue(new Headers({ 'x-forwarded-proto': 'https' }));
-
+    it('saves the token in the HTTP only token cookie', async () => {
         await saveToken('1|token');
 
         expect((await cookies()).set).toHaveBeenCalledWith(
-            'token',
+            tokenCookie.name,
             '1|token',
-            expect.objectContaining({ httpOnly: true, secure: true }),
-        );
-    });
-
-    it('does not secure the cookie on HTTP', async () => {
-        vi.mocked(headers).mockResolvedValue(new Headers());
-
-        await saveToken('1|token');
-
-        expect((await cookies()).set).toHaveBeenCalledWith(
-            'token',
-            '1|token',
-            expect.objectContaining({ secure: false }),
+            expect.objectContaining({ httpOnly: true, secure: tokenCookie.secure }),
         );
     });
 });
@@ -189,6 +176,7 @@ describe('logout', () => {
         await expect(logout()).rejects.toThrow('NEXT_REDIRECT');
 
         expect(request).toHaveBeenCalledWith('POST', 'common/auth/logout');
+        expect((await cookies()).delete).toHaveBeenCalledWith(tokenCookie);
         expect((await cookies()).get('token')).toBeUndefined();
         expect(redirect).toHaveBeenCalledWith('/common/auth/login');
     });
