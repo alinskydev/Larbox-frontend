@@ -55,7 +55,7 @@ describe('Company product show page', () => {
         expect(screen.queryByRole('link', { name: 'Изменить' })).not.toBeInTheDocument();
     });
 
-    it('downloads the product as PDF', async () => {
+    it('requests the product as PDF', async () => {
         vi.mocked(get).mockResolvedValue(product);
         vi.mocked(downloadFile).mockResolvedValue({ ok: false, status: 403, data: { message: 'Forbidden' } });
 

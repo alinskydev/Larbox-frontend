@@ -36,13 +36,22 @@ describe('RoleInputs', () => {
             <LocaleProvider
                 locale="ru"
                 translations={{}}
-                enums={{ User: { UserType: { admin: 'Администратор', company_employee: 'Сотрудник компании' } } }}
+                enums={{
+                    'User': {
+                        'UserType': {
+                            'admin': 'Администратор',
+                            'company_director': 'Директор компании',
+                            'company_employee': 'Сотрудник компании',
+                        },
+                    },
+                }}
             >
                 <RoleInputs routes={routes} hasType />
             </LocaleProvider>,
         );
 
         expect(screen.getByRole('option', { name: 'Администратор' })).toBeInTheDocument();
+        expect(screen.getByRole('option', { name: 'Директор компании' })).toBeInTheDocument();
         expect(screen.queryByRole('option', { name: 'Сотрудник компании' })).not.toBeInTheDocument();
     });
 });

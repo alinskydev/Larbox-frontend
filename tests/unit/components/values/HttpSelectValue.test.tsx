@@ -72,9 +72,16 @@ describe('HttpSelectValue', () => {
     });
 
     it('offers the empty option only without a value', () => {
-        render(<HttpSelectValue value={null} url="admin/company/company/1/status" options={options} />);
+        const { unmount } = render(
+            <HttpSelectValue value={null} url="admin/company/company/1/status" options={options} />,
+        );
 
         expect(screen.getByRole('combobox')).toHaveValue('');
         expect(screen.getByRole('option', { name: 'Не выбрано' })).toBeInTheDocument();
+
+        unmount();
+        render(<HttpSelectValue value="active" url="admin/company/company/1/status" options={options} />);
+
+        expect(screen.queryByRole('option', { name: 'Не выбрано' })).not.toBeInTheDocument();
     });
 });

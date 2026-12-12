@@ -36,7 +36,7 @@ describe('Company product excel import page', () => {
         );
     });
 
-    it('downloads the example by the permission', async () => {
+    it('requests the example by the permission', async () => {
         vi.mocked(downloadFile).mockResolvedValue({ ok: false, status: 403, data: { message: 'Forbidden' } });
 
         await renderServer(

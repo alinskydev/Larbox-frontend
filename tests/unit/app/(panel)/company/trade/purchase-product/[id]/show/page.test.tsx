@@ -4,16 +4,18 @@ import PurchaseProductShowPage from '@/app/(panel)/company/trade/purchase-produc
 import { renderServer } from '@tests/unit/server';
 import { get } from '@/lib/utils/api';
 
+const product = {
+    id: 3,
+    purchase_id: 1,
+    quantity: 2,
+    purchase_price: 1000,
+    sale_price: 1500,
+    product: { full_name: 'Milk' },
+};
+
 describe('Company purchase product show page', () => {
     it('requests the product of the purchase and shows it', async () => {
-        vi.mocked(get).mockResolvedValue({
-            id: 3,
-            purchase_id: 1,
-            quantity: 2,
-            purchase_price: 1000,
-            sale_price: 1500,
-            product: { full_name: 'Milk' },
-        });
+        vi.mocked(get).mockResolvedValue(product);
 
         await renderServer(
             <PurchaseProductShowPage params={Promise.resolve({ id: '3' })} searchParams={Promise.resolve({})} />,

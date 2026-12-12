@@ -4,16 +4,18 @@ import StockProductShowPage from '@/app/(panel)/company/stock/product/[id]/show/
 import { renderServer } from '@tests/unit/server';
 import { get } from '@/lib/utils/api';
 
+const product = {
+    id: 1,
+    batch_id: 3,
+    purchase_price: 1000,
+    quantity: 1.2,
+    stock: { name: 'Main' },
+    product: { full_name: 'Milk' },
+};
+
 describe('Company stock product show page', () => {
     it('requests the balance with the relations and shows it', async () => {
-        vi.mocked(get).mockResolvedValue({
-            id: 1,
-            batch_id: 3,
-            purchase_price: 1000,
-            quantity: 1.2,
-            stock: { name: 'Main' },
-            product: { full_name: 'Milk' },
-        });
+        vi.mocked(get).mockResolvedValue(product);
 
         await renderServer(
             <StockProductShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />,

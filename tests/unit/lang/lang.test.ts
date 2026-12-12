@@ -3,8 +3,16 @@ import en from '@/lang/en.json';
 import uz from '@/lang/uz.json';
 
 describe('translations', () => {
-    it('have the same texts in every language', () => {
-        expect(Object.keys(uz).sort()).toEqual(Object.keys(en).sort());
+    it('have the same texts in every language in the same order', () => {
+        expect(Object.keys(uz)).toEqual(Object.keys(en));
+    });
+
+    it('are sorted alphabetically by the Russian text', () => {
+        for (const dictionary of [en, uz]) {
+            const texts = Object.keys(dictionary);
+
+            expect(texts).toEqual([...texts].sort((a, b) => a.localeCompare(b, 'ru')));
+        }
     });
 
     it('have no empty texts', () => {

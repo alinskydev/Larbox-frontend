@@ -18,7 +18,7 @@ const enums = {
 };
 
 describe('Admin notification create page', () => {
-    it('sends the notification to the filtered users and returns to the users', async () => {
+    it('sends the notification without the empty filters and returns to the users', async () => {
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
         await renderServer(

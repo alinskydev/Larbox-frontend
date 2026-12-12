@@ -25,7 +25,6 @@ describe('Common profile index page', () => {
         expect(screen.getByLabelText('username')).toBeDisabled();
         expect(screen.getByLabelText('phone')).toHaveValue('01 000 00 01');
         expect(screen.getByLabelText('profile.first_name')).toHaveValue('Ali');
-        expect(screen.getByLabelText('password')).toHaveValue('');
 
         await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
 

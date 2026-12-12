@@ -4,15 +4,17 @@ import RecalculationProductShowPage from '@/app/(panel)/company/trade/recalculat
 import { renderServer } from '@tests/unit/server';
 import { get } from '@/lib/utils/api';
 
+const recalculation = {
+    id: 1,
+    price: 1500,
+    product: { full_name: 'Milk' },
+    creator: { username: 'director@local.host' },
+    created_at: '2026-12-09 10:00:00',
+};
+
 describe('Company recalculation product show page', () => {
     it('requests the recalculation with the relations and shows it', async () => {
-        vi.mocked(get).mockResolvedValue({
-            id: 1,
-            price: 1500,
-            product: { full_name: 'Milk' },
-            creator: { username: 'director@local.host' },
-            created_at: '2026-12-09 10:00:00',
-        });
+        vi.mocked(get).mockResolvedValue(recalculation);
 
         await renderServer(
             <RecalculationProductShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />,

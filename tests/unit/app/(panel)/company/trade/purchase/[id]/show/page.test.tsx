@@ -2,11 +2,14 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import PurchaseShowPage from '@/app/(panel)/company/trade/purchase/[id]/show/page';
+import LocaleProvider from '@/components/providers/LocaleProvider';
 import UserProvider from '@/components/providers/UserProvider';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
+
+const enums = { 'Trade': { 'PurchaseStatus': { 'pending': 'Ожидает' } } };
 
 const purchase = {
     id: 1,
@@ -35,14 +38,16 @@ describe('Company purchase show page', () => {
         vi.mocked(get).mockResolvedValue(purchase);
 
         await renderServer(
-            <PurchaseShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />,
+            <LocaleProvider locale="ru" translations={{}} enums={enums}>
+                <PurchaseShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />
+            </LocaleProvider>,
         );
 
         expect(get).toHaveBeenCalledWith('company/trade/purchase/1', {
             'with[]': ['stock', 'creator.profile', 'products.product'],
         });
         expect(screen.getByRole('heading', { name: 'Оприходование №1' })).toBeInTheDocument();
-        expect(screen.getByText('pending')).toBeInTheDocument();
+        expect(screen.getByText('Ожидает')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('Milk2.001,000.001,500.00');

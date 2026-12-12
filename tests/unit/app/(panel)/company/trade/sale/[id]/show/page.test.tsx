@@ -1,10 +1,13 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import SaleShowPage from '@/app/(panel)/company/trade/sale/[id]/show/page';
+import LocaleProvider from '@/components/providers/LocaleProvider';
 import UserProvider from '@/components/providers/UserProvider';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
 import { get } from '@/lib/utils/api';
+
+const enums = { 'Trade': { 'SaleStatus': { 'partially_cancelled': 'Частично отменено' } } };
 
 const sale = {
     id: 1,
@@ -28,13 +31,17 @@ describe('Company sale show page', () => {
     it('requests the sale with its products and shows them', async () => {
         vi.mocked(get).mockResolvedValue(sale);
 
-        await renderServer(<SaleShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />);
+        await renderServer(
+            <LocaleProvider locale="ru" translations={{}} enums={enums}>
+                <SaleShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />
+            </LocaleProvider>,
+        );
 
         expect(get).toHaveBeenCalledWith('company/trade/sale/1', {
             'with[]': ['stock', 'creator.profile', 'products.product'],
         });
         expect(screen.getByRole('heading', { name: 'Продажа №1' })).toBeInTheDocument();
-        expect(screen.getByText('partially_cancelled')).toBeInTheDocument();
+        expect(screen.getByText('Частично отменено')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('Milk1,400.002.001.00');
