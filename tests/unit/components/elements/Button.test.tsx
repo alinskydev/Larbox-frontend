@@ -3,6 +3,12 @@ import { describe, expect, it } from 'vitest';
 import Button from '@/components/elements/Button';
 
 describe('Button', () => {
+    it('does not submit a form by default', () => {
+        render(<Button>Add</Button>);
+
+        expect(screen.getByRole('button', { name: 'Add' })).toHaveAttribute('type', 'button');
+    });
+
     it('renders a button without the href', () => {
         render(<Button type="submit">Save</Button>);
 

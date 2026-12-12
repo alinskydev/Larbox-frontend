@@ -8,7 +8,7 @@ export default function SubmitButton({ children }: { children: ReactNode }): Rea
     const isPending = useIsPending();
 
     return (
-        <Button color="primary" disabled={isPending} className="w-full @md:w-auto">
+        <Button type="submit" color="primary" disabled={isPending} className="w-full @md:w-auto">
             {children}
         </Button>
     );

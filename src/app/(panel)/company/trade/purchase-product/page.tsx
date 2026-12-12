@@ -37,7 +37,7 @@ export default async function PurchaseProductIndexPage({ searchParams }: PagePro
                 <TextInput name="filter.sale_price.1" label="Цена продажи до" type="number" />
                 <TextInput name="filter.quantity.0" label="Количество от" type="number" />
                 <TextInput name="filter.quantity.1" label="Количество до" type="number" />
-                <Button>{__('Найти')}</Button>
+                <Button type="submit">{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
                 </Button>

@@ -50,7 +50,7 @@ export default async function StoreHttpLogIndexPage({ searchParams }: PageProps)
                 <DateTimeInput name="filter.created_at.1" label="Дата создания по" />
                 <TextInput name="filter.product_create___name" label="Название товара" />
                 <TextInput name="filter.product_create___brand_name" label="Название бренда" />
-                <Button>{__('Найти')}</Button>
+                <Button type="submit">{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
                 </Button>

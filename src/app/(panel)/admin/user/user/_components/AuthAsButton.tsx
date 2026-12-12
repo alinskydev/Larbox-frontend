@@ -30,7 +30,7 @@ export default function AuthAsButton({ url }: { url: string }): ReactNode {
     }
 
     return (
-        <Button type="button" disabled={isPending} onClick={authorize}>
+        <Button disabled={isPending} onClick={authorize}>
             {__('Войти под пользователем')}
         </Button>
     );

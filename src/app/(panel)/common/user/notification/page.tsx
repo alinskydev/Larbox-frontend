@@ -39,7 +39,7 @@ export default async function NotificationIndexPage({ searchParams }: PageProps)
                 <TextInput name="filter.id" type="number" />
                 <EnumSelectInput module="User" enumName="NotificationType" name="filter.type" emptyText="Все" />
                 <SelectInput name="filter.is_seen" emptyText="Все" options={{ '0': 'Нет', '1': 'Да' }} />
-                <Button>{__('Найти')}</Button>
+                <Button type="submit">{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
                 </Button>

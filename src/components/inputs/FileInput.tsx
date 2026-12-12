@@ -82,11 +82,7 @@ export default function FileInput({
                                 <img src={dataGetText(file, previewPath)} alt="" className={imageClass} />
                             </a>
                         )}
-                        {isRemovable && (
-                            <Button type="button" onClick={() => remove(key)}>
-                                {__('Убрать')}
-                            </Button>
-                        )}
+                        {isRemovable && <Button onClick={() => remove(key)}>{__('Убрать')}</Button>}
                     </div>
                 ))}
 

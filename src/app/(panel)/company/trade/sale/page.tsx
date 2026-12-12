@@ -48,7 +48,7 @@ export default async function SaleIndexPage({ searchParams }: PageProps): Promis
                 />
                 <DateInput name="filter.created_at.0" label="Дата создания с" />
                 <DateInput name="filter.created_at.1" label="Дата создания по" />
-                <Button>{__('Найти')}</Button>
+                <Button type="submit">{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
                 </Button>

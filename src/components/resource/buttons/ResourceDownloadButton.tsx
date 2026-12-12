@@ -48,7 +48,7 @@ export default function ResourceDownloadButton({ url, params = {}, color, title,
     }
 
     return (
-        <Button type="button" color={color} title={title && __(title)} disabled={isPending} onClick={download}>
+        <Button color={color} title={title && __(title)} disabled={isPending} onClick={download}>
             {children}
         </Button>
     );

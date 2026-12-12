@@ -45,7 +45,7 @@ export default async function RoleIndexPage({ searchParams }: PageProps): Promis
                     urlField="value"
                     urlFallbackField="username"
                 />
-                <Button>{__('Найти')}</Button>
+                <Button type="submit">{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
                 </Button>

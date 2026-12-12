@@ -52,7 +52,7 @@ export default async function BrandIndexPage({ searchParams }: PageProps): Promi
                 <DateInput name="filter.created_at.0" label="Дата создания с" />
                 <DateInput name="filter.created_at.1" label="Дата создания по" />
                 <ResourceDeletedFilter url={url} />
-                <Button>{__('Найти')}</Button>
+                <Button type="submit">{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
                 </Button>

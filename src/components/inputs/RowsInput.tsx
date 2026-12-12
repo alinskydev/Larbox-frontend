@@ -94,16 +94,12 @@ export default function RowsInput({ name, className = '', children }: Props): Re
                             </FormScope>
                         </div>
 
-                        <Button type="button" onClick={() => remove(key)}>
-                            {__('Убрать')}
-                        </Button>
+                        <Button onClick={() => remove(key)}>{__('Убрать')}</Button>
                     </div>
                 ))}
             </div>
 
-            <Button type="button" onClick={add}>
-                {__('Добавить')}
-            </Button>
+            <Button onClick={add}>{__('Добавить')}</Button>
 
             {input.error && <p className="text-red-700">{input.error}</p>}
         </div>

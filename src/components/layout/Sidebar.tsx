@@ -64,7 +64,9 @@ export default function Sidebar(): ReactNode {
                 <Link href="/common/user/profile" className="px-2 wrap-anywhere hover:underline max-md:hidden">
                     <LinkStatus>{username}</LinkStatus>
                 </Link>
-                <button className="rounded-md px-2 py-1 font-medium hover:bg-teal-900">{__('Выйти')}</button>
+                <button type="submit" className="rounded-md px-2 py-1 font-medium hover:bg-teal-900">
+                    {__('Выйти')}
+                </button>
             </form>
         </aside>
     );

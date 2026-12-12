@@ -19,7 +19,7 @@ export default function Button({ color = 'secondary', className = '', children, 
 
     if (attributes.href === undefined) {
         return (
-            <button className={buttonClass} {...attributes}>
+            <button type="button" className={buttonClass} {...attributes}>
                 {children}
             </button>
         );

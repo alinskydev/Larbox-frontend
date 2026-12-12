@@ -19,7 +19,7 @@ export default function PanelErrorPage({ error, retry }: Props): ReactNode {
         <div className="grid place-content-center gap-3 py-16 text-center">
             <PageHeader title={__('Не удалось загрузить страницу')} />
             {digest && !isHash && <p className="text-gray-600">{__(digest)}</p>}
-            <Button type="button" color="link" className="justify-self-center" onClick={retry}>
+            <Button color="link" className="justify-self-center" onClick={retry}>
                 {__('Попробовать снова')}
             </Button>
         </div>

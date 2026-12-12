@@ -19,9 +19,7 @@ export default function NewPasswordInput({ name, hasPassword = false }: Props): 
     return (
         <div className="flex items-end gap-2">
             <PasswordInput name={name} placeholder="••••••••" className="flex-1" />
-            <Button type="button" onClick={() => setIsKept(false)}>
-                {__('Убрать')}
-            </Button>
+            <Button onClick={() => setIsKept(false)}>{__('Убрать')}</Button>
         </div>
     );
 }

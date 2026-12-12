@@ -35,7 +35,7 @@ export default async function StockProductIndexPage({ searchParams }: PageProps)
                 <TextInput name="filter.purchase_price.1" label="Цена закупки до" type="number" />
                 <TextInput name="filter.quantity.0" label="Количество от" type="number" />
                 <TextInput name="filter.quantity.1" label="Количество до" type="number" />
-                <Button>{__('Найти')}</Button>
+                <Button type="submit">{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
                 </Button>

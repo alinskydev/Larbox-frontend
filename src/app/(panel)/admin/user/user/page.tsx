@@ -61,7 +61,7 @@ export default async function UserIndexPage({ searchParams }: PageProps): Promis
                     urlFallbackField="username"
                 />
                 <ResourceDeletedFilter url={url} isSuperadminOnly />
-                <Button>{__('Найти')}</Button>
+                <Button type="submit">{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
                 </Button>

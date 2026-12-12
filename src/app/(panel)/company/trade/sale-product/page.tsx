@@ -40,7 +40,7 @@ export default async function SaleProductIndexPage({ searchParams }: PageProps):
                 <TextInput name="filter.sold_quantity.1" label="Продано до" type="number" />
                 <TextInput name="filter.returned_quantity.0" label="Возвращено от" type="number" />
                 <TextInput name="filter.returned_quantity.1" label="Возвращено до" type="number" />
-                <Button>{__('Найти')}</Button>
+                <Button type="submit">{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
                 </Button>

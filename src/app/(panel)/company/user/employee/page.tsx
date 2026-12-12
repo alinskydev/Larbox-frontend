@@ -57,7 +57,7 @@ export default async function EmployeeIndexPage({ searchParams }: PageProps): Pr
                     urlFallbackField="username"
                 />
                 <ResourceDeletedFilter url={url} />
-                <Button>{__('Найти')}</Button>
+                <Button type="submit">{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
                 </Button>

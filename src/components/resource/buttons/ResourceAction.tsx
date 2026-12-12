@@ -49,7 +49,7 @@ export default function ResourceAction({
     }
 
     return (
-        <Button type="button" color={color} title={title && __(title)} disabled={isPending} onClick={process}>
+        <Button color={color} title={title && __(title)} disabled={isPending} onClick={process}>
             {children}
         </Button>
     );
