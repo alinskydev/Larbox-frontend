@@ -1,6 +1,6 @@
 # Larbox 2 Frontend
 
-Next.js (App Router, SSR) client for the Larbox 2 API: authentication and the Company module (`admin`, `company`).
+Next.js (App Router, SSR) client for the Larbox 2 API: authentication and the modules Company, User, System, History, Product, Stock, Trade and Audit (`admin`, `company`, `common`).
 
 The code is in `src/`: pages in `app/`, shared components in `components/`, `config`, `models`, `types` and `utils` in `lib/`, translations in `lang/`, styles and the icon in `assets/`. The alias `@/` points to `src/`, `@tests/` to `tests/`.
 
@@ -32,7 +32,7 @@ The tests open `http://localhost:3000`, the running `npm run dev` is used, other
 
 | Backend | Frontend |
 | --- | --- |
-| `http/Admin`, `http/Company`, `http/Common` | `src/app/(panel)/admin`, `src/app/(panel)/company`, `src/app/common`: area, module, entity, the URL is the same as in the API. `(panel)` is not a part of the URL, it is the common layout of signed in users |
+| `http/Admin`, `http/Company`, `http/Common` | `src/app/(panel)/admin`, `src/app/(panel)/company`, `src/app/(panel)/common`: area, module, entity, the URL is the same as in the API. `(panel)` is not a part of the URL, it is the common layout of signed in users. Guest pages (`common/auth`) are in `src/app/common` |
 | `SubscriptionController`, `SubscriptionSearch` | `src/app/(panel)/admin/company/subscription/page.tsx`: the relations are `with[]` of `get()`, the filters are inputs of `ResourceFilters` |
 | `SubscriptionRequest` | `src/app/(panel)/admin/company/subscription/_components/SubscriptionInputs.tsx`: field names are the keys of `rules()` |
 | `ResourceController` | The pages of an entity, see below. Their common parts are in `src/components/resource/` |
@@ -78,7 +78,9 @@ A page requests its data with `get()` and builds itself from independent parts. 
 | `FormSection` | A card with a title for inputs or for `ResourceField`, `className` adds classes to its grid |
 | `SubmitButton` | Sends the form it is in, blocked while the request is being sent |
 | `ResourceAction` | A button that sends a request without a form, `data` adds fields to it, give `title` if it has only an icon |
-| `ResourceDownloadButton` | A button that downloads a file of the API (`params` such as `format: 'excel'`), a queued export shows the message of the backend |
+| `ResourceDownloadButton` | A button that downloads a file of the API (`params` such as `'format': 'excel'`), a queued export shows the message of the backend |
+| `Can`, `SuperadminOnly` | Show the children only with the permission or only to the superadmin, `Can` with `redirectUrl` opens it instead |
+| `TextLink` | A link in text, such as «Забыли пароль?» |
 
 `ResourceDeletedFilter` and the buttons of a row check the permission themselves, with `isSuperadminOnly` they are shown only to the superadmin. Wrap everything else in `Can`, `ResourceAction` too. `Can` around a whole page needs `redirectUrl`. `common/*` routes are open to every signed-in user and are not role permissions: never wrap them in `Can` and never add them to `menu`.
 

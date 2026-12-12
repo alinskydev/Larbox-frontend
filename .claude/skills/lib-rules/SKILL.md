@@ -15,7 +15,7 @@ Canonical: `src/lib/models/company.ts`, `src/lib/utils/actions.ts`, `src/lib/uti
 - `Model` (`base.ts`) keeps `id`, `created_at`, `updated_at`, `is_deleted` optional, don't make them required.
 
 ## Types (`src/lib/types/`)
-- Only types shared by several files: `PageProps`, `ValueProps` (`props.ts`), `ApiResponse`, `ApiError`, `Paginated` (`response.ts`), `HttpMethod` (`request.ts`), `Option`, `Image`. A type of one file stays in that file, a type of a util stays in the util (`Params` in `query.ts`, `Enums` in `system.ts`, `Replacements` in `data.ts`).
+- Only types shared by several files: `PageProps`, `ValueProps` (`props.ts`), `ApiResponse`, `ApiError`, `ApiFile`, `Paginated` (`response.ts`), `HttpMethod` (`request.ts`), `Option`, `Image`. A type of one file stays in that file, a type of a util stays in the util (`Params` in `query.ts`, `Enums` in `system.ts`, `Replacements` in `data.ts`).
 
 ## Config (`src/lib/config/`)
 - `app.ts`: typed exported constants (`appName`, `apiUrl` from `NEXT_PUBLIC_API_URL`, `maxFilesSizeMb`, `defaultLocale`, `languages`, type `Locale`). `menu.ts`: `menu` of the sidebar (see `pages-rules`).
@@ -24,11 +24,11 @@ Canonical: `src/lib/models/company.ts`, `src/lib/utils/actions.ts`, `src/lib/uti
 ## Utils (`src/lib/utils/`)
 - One file per topic, functions only; hooks are `use<Name>.ts` with `'use client'`. Reuse before adding: `dataGet`, `dataGetText`, `toArray`, `replacePlaceholders` (`data.ts`), `toQuery`, `toApiQuery` (`query.ts`), `reverseDate` (`date.ts`), `parseResponse` (`response.ts`).
 - Server only (read cookies, never imported by client code): `api.ts` (`request`, `get`), `locale.ts` (`getLocale`, `getTranslations`, `getTranslator`), `system.ts` (`getSystem`), `debug.ts`.
-- `actions.ts` is `'use server'`: the only way client code reaches the API (`sendRequest`, `searchRecords`, `saveToken`, `logout`, `setLocale`). A new client → API call is a new action here.
+- `actions.ts` is `'use server'`: the only way client code reaches the API (`sendRequest`, `searchRecords`, `downloadFile`, `saveToken`, `logout`, `setLocale`). A new client → API call is a new action here.
 - Requests to the API go only through `request()`: it adds `Accept`, `Accept-Language`, `Authorization` and `Idempotency-Key`, records the request for `/debug` in development and turns errors into `ApiResponse`. Writes are sent as `POST` with `_method` (`sendRequest`).
 - The frontend uses dotted names (`filter.name`, `director.username`, `show.0`); they become API brackets only in `toApiQuery` and `sendRequest`.
 - Hooks return an object state (`{ errors, isPending, send }`, `{ value, isPending, change }`) described by a private interface.
-- Errors are values, not exceptions: `ApiResponse` `{ ok, status, data }`; only `get()` redirects or throws for the error page.
+- Errors are values, not exceptions: `ApiResponse` `{ ok, status, data }`; only `get()` redirects or throws for the error page; besides it, `getSystem()` redirects on 401 to login and `logout()` to login.
 
 ## Root files
 - `src/proxy.ts` (Next.js 16 middleware): removes the token on the sign-in page, `config.matcher` is a constant.

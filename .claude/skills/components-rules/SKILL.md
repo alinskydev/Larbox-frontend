@@ -36,8 +36,8 @@ Canonical: `src/components/inputs/TextInput.tsx` (input), `src/components/inputs
 ## Values (`src/components/values/`)
 - Props: `ValueProps<T>` (`value?: T | null`) from `@/lib/types/props` plus own ones (`href`, `decimals`, `columns`, `url`).
 - No value → `return null`; the table cell and `ResourceField` show a dash themselves. Keep `0` (`if (!value && value !== 0) return null;`).
-- Server Components; client only when the value is changed in place (`HttpSelectValue`, `HttpSwitchValue` through `useHttpValue`).
-- HTML of the API is shown only by `HtmlValue` (isolated frame).
+- Server Components; client only when the value is changed in place (`HttpSelectValue`, `HttpSwitchValue` through `useHttpValue`) or needs a client hook (`EnumValue`, `FileValue`, `ImageValue` use `useLocale`, `HtmlValue` resizes its frame in `useEffect`).
+- HTML of the API is shown only by `HtmlValue` (isolated frame) and edited only by `TextEditorInput`.
 
 ## After a change
 - Every component has a unit test (`unit-tests-rules`), wrappers and `_components` included.
