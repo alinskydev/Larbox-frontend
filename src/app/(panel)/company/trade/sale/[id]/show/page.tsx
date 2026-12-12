@@ -5,29 +5,23 @@ import PageHeader from '@/components/elements/PageHeader';
 import FormSection from '@/components/form/FormSection';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
 import ResourceField from '@/components/resource/ResourceField';
-import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import EnumValue from '@/components/values/EnumValue';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
-import type { Sale, SaleProduct } from '@/lib/models/trade';
+import type { Sale } from '@/lib/models/trade';
 import type { PageProps } from '@/lib/types/props';
-import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function SaleShowPage({ params, searchParams }: PageProps): Promise<ReactNode> {
+export default async function SaleShowPage({ params }: PageProps): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/trade/sale';
     const productUrl = 'company/trade/sale-product';
     const { id } = await params;
-    const productParams = await searchParams;
-    const [sale, products] = await Promise.all([
-        get<Sale>(`${url}/${id}`, { 'with[]': ['stock', 'creator.profile'] }),
-        get<Paginated<SaleProduct>>(productUrl, { ...productParams, 'filter.sale_id': id }),
-    ]);
+    const sale = await get<Sale>(`${url}/${id}`, { 'with[]': ['stock', 'creator.profile', 'products.product'] });
 
     return (
         <>
@@ -68,7 +62,7 @@ export default async function SaleShowPage({ params, searchParams }: PageProps):
             <h2 className="text-base font-semibold">{__('Товары')}</h2>
 
             <ResourceTable
-                records={products.data}
+                records={sale.products ?? []}
                 columns={{
                     'product_id': (product) => <TextValue value={product.product_snapshot.name} />,
                     'sale_price': (product) => <NumberValue value={product.sale_price} decimals={2} />,
@@ -77,8 +71,6 @@ export default async function SaleShowPage({ params, searchParams }: PageProps):
                 }}
                 actions={(product) => <ResourceShowButton url={productUrl} record={product} />}
             />
-
-            <ResourcePagination params={productParams} meta={products.meta} />
         </>
     );
 }

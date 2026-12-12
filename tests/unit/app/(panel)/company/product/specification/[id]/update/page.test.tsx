@@ -12,12 +12,16 @@ import { get } from '@/lib/utils/api';
 
 vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { children: ReactNode }) => children }));
 
-const specification = { id: 1, name: { ru: 'Размер', en: 'Size' }, description: { ru: null, en: null } };
-const options = { data: [{ id: 7, name: { ru: 'Маленький', en: 'Small' } }], meta: {} };
+const specification = {
+    id: 1,
+    name: { ru: 'Размер', en: 'Size' },
+    description: { ru: null, en: null },
+    options: [{ id: 7, name: { ru: 'Маленький', en: 'Small' } }],
+};
 
 describe('Company specification update page', () => {
     it('fills the form with the options of the specification and saves it', async () => {
-        vi.mocked(get).mockResolvedValueOnce(specification).mockResolvedValueOnce(options);
+        vi.mocked(get).mockResolvedValue(specification);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
         await renderServer(
@@ -26,12 +30,7 @@ describe('Company specification update page', () => {
             </UserProvider>,
         );
 
-        expect(get).toHaveBeenCalledWith('company/product/specification/1');
-        expect(get).toHaveBeenCalledWith('company/product/option', {
-            'filter.specification_id': '1',
-            'sort[]': ['id'],
-            'page_size': '20',
-        });
+        expect(get).toHaveBeenCalledWith('company/product/specification/1', { 'with[]': ['options'] });
         expect(screen.getByRole('heading', { name: 'Size' })).toBeInTheDocument();
         expect(screen.getByLabelText('name (EN)')).toHaveValue('Size');
         expect(screen.getByLabelText('options.*.name (EN)')).toHaveValue('Small');
@@ -48,7 +47,7 @@ describe('Company specification update page', () => {
     });
 
     it('redirects the user without the permission to the forbidden page', async () => {
-        vi.mocked(get).mockResolvedValueOnce(specification).mockResolvedValueOnce(options);
+        vi.mocked(get).mockResolvedValue(specification);
 
         await renderServer(
             <SpecificationUpdatePage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />,
@@ -58,9 +57,7 @@ describe('Company specification update page', () => {
     });
 
     it('shows an empty title without the name in the current language', async () => {
-        vi.mocked(get)
-            .mockResolvedValueOnce({ ...specification, name: { ru: 'Размер' } })
-            .mockResolvedValueOnce(options);
+        vi.mocked(get).mockResolvedValue({ ...specification, name: { ru: 'Размер' } });
 
         await renderServer(
             <UserProvider user={createUser(['company.product.specification.update'])}>

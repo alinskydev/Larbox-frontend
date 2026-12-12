@@ -14,13 +14,9 @@ const purchase = {
     creator: { username: 'director@local.host' },
     created_at: '2026-12-09 10:00:00',
     updated_at: '2026-12-09 11:00:00',
-};
-
-const products = {
-    data: [
+    products: [
         { id: 3, product_id: 5, quantity: 2, purchase_price: 1000, sale_price: 1500, product: { full_name: 'Milk' } },
     ],
-    meta: { current_page: 2, last_page: 2, total: 21 },
 };
 
 const permissions = [
@@ -34,30 +30,26 @@ const permissions = [
 
 describe('Company purchase show page', () => {
     it('requests the purchase with its products and shows them', async () => {
-        vi.mocked(get).mockResolvedValueOnce(purchase).mockResolvedValueOnce(products);
+        vi.mocked(get).mockResolvedValue(purchase);
 
         await renderServer(
-            <PurchaseShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({ page: '2' })} />,
+            <PurchaseShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />,
         );
 
-        expect(get).toHaveBeenNthCalledWith(1, 'company/trade/purchase/1', { 'with[]': ['stock', 'creator.profile'] });
-        expect(get).toHaveBeenNthCalledWith(2, 'company/trade/purchase-product', {
-            'page': '2',
-            'filter.purchase_id': '1',
-            'with[]': ['product'],
+        expect(get).toHaveBeenCalledWith('company/trade/purchase/1', {
+            'with[]': ['stock', 'creator.profile', 'products.product'],
         });
         expect(screen.getByRole('heading', { name: 'Оприходование №:id' })).toBeInTheDocument();
         expect(screen.getByText('pending')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('Milk2.001,000.001,500.00');
-        expect(screen.getByRole('link', { name: '←' })).toHaveAttribute('href', '?page=1');
         expect(screen.queryByRole('button', { name: 'Завершить оприходование' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Убрать')).not.toBeInTheDocument();
     });
 
     it('shows the actions of a pending purchase by the permissions', async () => {
-        vi.mocked(get).mockResolvedValueOnce(purchase).mockResolvedValueOnce(products);
+        vi.mocked(get).mockResolvedValue(purchase);
 
         await renderServer(
             <UserProvider user={createUser(permissions)}>
@@ -80,9 +72,7 @@ describe('Company purchase show page', () => {
     });
 
     it('hides the actions of a completed purchase', async () => {
-        vi.mocked(get)
-            .mockResolvedValueOnce({ ...purchase, status: 'completed', batch_id: 4 })
-            .mockResolvedValueOnce(products);
+        vi.mocked(get).mockResolvedValue({ ...purchase, status: 'completed', batch_id: 4 });
 
         await renderServer(
             <UserProvider user={createUser(permissions)}>

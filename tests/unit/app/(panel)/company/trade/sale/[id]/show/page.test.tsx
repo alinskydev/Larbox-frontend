@@ -13,10 +13,7 @@ const sale = {
     creator: { username: 'director@local.host' },
     created_at: '2026-12-09 10:00:00',
     updated_at: '2026-12-09 11:00:00',
-};
-
-const products = {
-    data: [
+    products: [
         {
             id: 7,
             sale_price: 1400,
@@ -25,17 +22,17 @@ const products = {
             product_snapshot: { id: 5, name: 'Milk', barcode: '0000000000001' },
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
 };
 
 describe('Company sale show page', () => {
     it('requests the sale with its products and shows them', async () => {
-        vi.mocked(get).mockResolvedValueOnce(sale).mockResolvedValueOnce(products);
+        vi.mocked(get).mockResolvedValue(sale);
 
         await renderServer(<SaleShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />);
 
-        expect(get).toHaveBeenNthCalledWith(1, 'company/trade/sale/1', { 'with[]': ['stock', 'creator.profile'] });
-        expect(get).toHaveBeenNthCalledWith(2, 'company/trade/sale-product', { 'filter.sale_id': '1' });
+        expect(get).toHaveBeenCalledWith('company/trade/sale/1', {
+            'with[]': ['stock', 'creator.profile', 'products.product'],
+        });
         expect(screen.getByRole('heading', { name: 'Продажа №:id' })).toBeInTheDocument();
         expect(screen.getByText('partially_cancelled')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
@@ -46,7 +43,7 @@ describe('Company sale show page', () => {
     });
 
     it('shows the buttons by the permissions', async () => {
-        vi.mocked(get).mockResolvedValueOnce(sale).mockResolvedValueOnce(products);
+        vi.mocked(get).mockResolvedValue(sale);
 
         await renderServer(
             <UserProvider

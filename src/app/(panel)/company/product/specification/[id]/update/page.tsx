@@ -4,9 +4,8 @@ import Can from '@/components/access/Can';
 import PageHeader from '@/components/elements/PageHeader';
 import Form from '@/components/form/Form';
 import SubmitButton from '@/components/form/SubmitButton';
-import type { Option, Specification } from '@/lib/models/product';
+import type { Specification } from '@/lib/models/product';
 import type { PageProps } from '@/lib/types/props';
-import type { Paginated } from '@/lib/types/response';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getLocale, getTranslator } from '@/lib/utils/locale';
@@ -17,14 +16,7 @@ export default async function SpecificationUpdatePage({ params }: PageProps): Pr
 
     const url = 'company/product/specification';
     const { id } = await params;
-    const [specification, options] = await Promise.all([
-        get<Specification>(`${url}/${id}`),
-        get<Paginated<Option>>('company/product/option', {
-            'filter.specification_id': id,
-            'sort[]': ['id'],
-            'page_size': '20',
-        }),
-    ]);
+    const specification = await get<Specification>(`${url}/${id}`, { 'with[]': ['options'] });
 
     return (
         <Can permission={`${url}/update`} redirectUrl="/common/forbidden">
@@ -34,7 +26,7 @@ export default async function SpecificationUpdatePage({ params }: PageProps): Pr
                 key={specification.updated_at}
                 action={sendRequest.bind(null, 'PUT', `${url}/${id}`)}
                 redirectUrl={`/${url}`}
-                record={{ ...specification, options: options.data }}
+                record={specification}
             >
                 <SpecificationInputs />
                 <SubmitButton>{__('Сохранить')}</SubmitButton>

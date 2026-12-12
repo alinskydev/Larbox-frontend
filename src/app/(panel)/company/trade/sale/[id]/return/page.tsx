@@ -8,9 +8,8 @@ import EnumSelectInput from '@/components/inputs/EnumSelectInput';
 import RowsInput from '@/components/inputs/RowsInput';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
-import type { SaleProduct } from '@/lib/models/trade';
+import type { Sale } from '@/lib/models/trade';
 import type { PageProps } from '@/lib/types/props';
-import type { Paginated } from '@/lib/types/response';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
@@ -20,10 +19,10 @@ export default async function SaleReturnPage({ params }: PageProps): Promise<Rea
 
     const url = 'company/trade/sale';
     const { id } = await params;
-    const products = await get<Paginated<SaleProduct>>('company/trade/sale-product', { 'filter.sale_id': id });
+    const sale = await get<Sale>(`${url}/${id}`, { 'with[]': ['products.product'] });
 
     const productOptions = Object.fromEntries(
-        products.data.map((product) => [product.id, product.product_snapshot.name]),
+        (sale.products ?? []).map((product) => [product.id, product.product_snapshot.name]),
     );
 
     return (

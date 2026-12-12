@@ -18,6 +18,7 @@ export interface Purchase extends Model {
     company?: Company;
     stock?: Stock;
     batch?: Batch | null;
+    products?: PurchaseProduct[];
 }
 
 export interface PurchaseProduct extends Model {
@@ -59,6 +60,7 @@ export interface Sale extends Model {
     creator?: User;
     company?: Company;
     stock?: Stock;
+    products?: SaleProduct[];
 }
 
 export interface SaleProduct extends Model {

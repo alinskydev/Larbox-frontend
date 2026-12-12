@@ -6,33 +6,25 @@ import FormSection from '@/components/form/FormSection';
 import ResourceAction from '@/components/resource/buttons/ResourceAction';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
 import ResourceField from '@/components/resource/ResourceField';
-import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import EnumValue from '@/components/values/EnumValue';
 import NumberValue from '@/components/values/NumberValue';
 import TextValue from '@/components/values/TextValue';
-import type { Purchase, PurchaseProduct } from '@/lib/models/trade';
+import type { Purchase } from '@/lib/models/trade';
 import type { PageProps } from '@/lib/types/props';
-import type { Paginated } from '@/lib/types/response';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function PurchaseShowPage({ params, searchParams }: PageProps): Promise<ReactNode> {
+export default async function PurchaseShowPage({ params }: PageProps): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'company/trade/purchase';
     const productUrl = 'company/trade/purchase-product';
     const { id } = await params;
-    const productParams = await searchParams;
-    const [purchase, products] = await Promise.all([
-        get<Purchase>(`${url}/${id}`, { 'with[]': ['stock', 'creator.profile'] }),
-        get<Paginated<PurchaseProduct>>(productUrl, {
-            ...productParams,
-            'filter.purchase_id': id,
-            'with[]': ['product'],
-        }),
-    ]);
+    const purchase = await get<Purchase>(`${url}/${id}`, {
+        'with[]': ['stock', 'creator.profile', 'products.product'],
+    });
 
     const isPending = purchase.status === 'pending';
 
@@ -101,7 +93,7 @@ export default async function PurchaseShowPage({ params, searchParams }: PagePro
             <h2 className="text-base font-semibold">{__('Товары')}</h2>
 
             <ResourceTable
-                records={products.data}
+                records={purchase.products ?? []}
                 columns={{
                     'product_id': (product) => <TextValue value={product.product?.full_name} />,
                     'quantity': (product) => <NumberValue value={product.quantity} decimals={2} />,
@@ -136,8 +128,6 @@ export default async function PurchaseShowPage({ params, searchParams }: PagePro
                     </>
                 )}
             />
-
-            <ResourcePagination params={productParams} meta={products.meta} />
         </>
     );
 }
