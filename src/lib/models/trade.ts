@@ -73,7 +73,7 @@ export interface SaleProduct extends Model {
     sale_price: number;
     sold_quantity: number;
     returned_quantity: number;
-    product_snapshot: { id: number; name: string; barcode: string };
+    product_snapshot: { id: number; name: string; full_name: string; barcode: string };
 
     company?: Company;
     sale?: Sale;

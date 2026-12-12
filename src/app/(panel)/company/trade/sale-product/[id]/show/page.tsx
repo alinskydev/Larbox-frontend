@@ -26,7 +26,7 @@ export default async function SaleProductShowPage({ params }: PageProps): Promis
                     <LinkValue value={product.sale_id} href={`/company/trade/sale/${product.sale_id}/show`} />
                 </ResourceField>
                 <ResourceField name="product_id">
-                    <TextValue value={product.product_snapshot.name} />
+                    <TextValue value={product.product_snapshot.full_name} />
                 </ResourceField>
                 <ResourceField name="barcode">
                     <TextValue value={product.product_snapshot.barcode} />

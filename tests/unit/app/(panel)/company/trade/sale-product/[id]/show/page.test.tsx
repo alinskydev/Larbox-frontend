@@ -12,7 +12,7 @@ const product = {
     sale_price: 1400,
     sold_quantity: 2,
     returned_quantity: 1,
-    product_snapshot: { id: 5, name: 'Milk', barcode: '0000000000001' },
+    product_snapshot: { id: 5, name: 'Milk', full_name: 'Milk 1 L', barcode: '0000000000001' },
 };
 
 describe('Company sale product show page', () => {
@@ -26,7 +26,7 @@ describe('Company sale product show page', () => {
         expect(get).toHaveBeenCalledWith('company/trade/sale-product/7');
         expect(screen.getByRole('heading', { name: 'Товар продажи №7' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/sale/1/show');
-        expect(screen.getByText('Milk')).toBeInTheDocument();
+        expect(screen.getByText('Milk 1 L')).toBeInTheDocument();
         expect(screen.getByText('0000000000001')).toBeInTheDocument();
         expect(screen.getByText('3')).toBeInTheDocument();
         expect(screen.getByText('1,000.00')).toBeInTheDocument();

@@ -12,8 +12,8 @@ import { createUser } from '@tests/unit/user';
 const sale = {
     id: 1,
     products: [
-        { id: 7, product_snapshot: { id: 5, name: 'Milk', barcode: '0000000000001' } },
-        { id: 8, product_snapshot: { id: 6, name: 'Bread', barcode: '0000000000002' } },
+        { id: 7, product_snapshot: { id: 5, name: 'Milk', full_name: 'Milk 1 L', barcode: '0000000000001' } },
+        { id: 8, product_snapshot: { id: 6, name: 'Bread', full_name: 'Bread White', barcode: '0000000000002' } },
     ],
 };
 
@@ -32,7 +32,7 @@ describe('Company sale return page', () => {
         expect(screen.getByRole('heading', { name: 'Продажа №1' })).toBeInTheDocument();
 
         await userEvent.click(screen.getAllByRole('button', { name: 'Добавить' })[0]!);
-        await userEvent.selectOptions(screen.getByLabelText('products.*.id'), 'Bread');
+        await userEvent.selectOptions(screen.getByLabelText('products.*.id'), 'Bread White');
         await userEvent.type(screen.getByLabelText('products.*.quantity'), '1');
         await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
 

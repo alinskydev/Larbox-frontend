@@ -22,7 +22,7 @@ const sale = {
             sale_price: 1400,
             sold_quantity: 2,
             returned_quantity: 1,
-            product_snapshot: { id: 5, name: 'Milk', barcode: '0000000000001' },
+            product_snapshot: { id: 5, name: 'Milk', full_name: 'Milk 1 L', barcode: '0000000000001' },
         },
     ],
 };
@@ -44,7 +44,7 @@ describe('Company sale show page', () => {
         expect(screen.getByText('Частично отменено')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Milk1,400.002.001.00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Milk 1 L1,400.002.001.00');
         expect(screen.queryByRole('link', { name: 'Транзакции' })).not.toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Возврат' })).not.toBeInTheDocument();
     });

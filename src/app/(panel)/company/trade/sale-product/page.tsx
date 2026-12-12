@@ -52,7 +52,7 @@ export default async function SaleProductIndexPage({ searchParams }: PageProps):
                     sale_id: (product) => (
                         <LinkValue value={product.sale_id} href={`/company/trade/sale/${product.sale_id}/show`} />
                     ),
-                    product_id: (product) => <TextValue value={product.product_snapshot.name} />,
+                    product_id: (product) => <TextValue value={product.product_snapshot.full_name} />,
                     purchase_price: (product) => <NumberValue value={product.purchase_price} decimals={2} />,
                     sale_price: (product) => <NumberValue value={product.sale_price} decimals={2} />,
                     sold_quantity: (product) => <NumberValue value={product.sold_quantity} decimals={2} />,

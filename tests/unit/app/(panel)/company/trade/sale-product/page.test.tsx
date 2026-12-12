@@ -15,7 +15,7 @@ const products = {
             sale_price: 1400,
             sold_quantity: 2,
             returned_quantity: 0,
-            product_snapshot: { id: 5, name: 'Milk', barcode: '0000000000001' },
+            product_snapshot: { id: 5, name: 'Milk', full_name: 'Milk 1 L', barcode: '0000000000001' },
         },
     ],
     meta: { current_page: 1, last_page: 2, total: 1 },
@@ -35,7 +35,7 @@ describe('Company sale product index page', () => {
         expect(get).toHaveBeenCalledWith('company/trade/sale-product', { 'filter.sale_id': '1' });
         expect(screen.getByLabelText('sale_id')).toHaveValue(1);
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/trade/sale-product');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Milk1,000.001,400.002.000.00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Milk 1 L1,000.001,400.002.000.00');
         expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/sale/1/show');
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.sale_id=1&page=2');

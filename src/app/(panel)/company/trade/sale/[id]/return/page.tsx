@@ -22,7 +22,7 @@ export default async function SaleReturnPage({ params }: PageProps): Promise<Rea
     const sale = await get<Sale>(`${url}/${id}`, { 'with[]': ['products.product'] });
 
     const productOptions = Object.fromEntries(
-        (sale.products ?? []).map((product) => [product.id, product.product_snapshot.name]),
+        (sale.products ?? []).map((product) => [product.id, product.product_snapshot.full_name]),
     );
 
     return (
