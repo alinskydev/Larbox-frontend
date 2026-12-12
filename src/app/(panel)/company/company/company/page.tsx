@@ -37,7 +37,7 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
                     name="filter.is_root"
                     label="Головные и дочерние"
                     emptyText="Все"
-                    options={{ '1': 'Только головные', '0': 'Только дочерние' }}
+                    options={{ '0': 'Только дочерние', '1': 'Только головные' }}
                 />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">

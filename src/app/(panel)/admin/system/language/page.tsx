@@ -31,8 +31,8 @@ export default async function LanguageIndexPage({ searchParams }: PageProps): Pr
 
             <ResourceFilters params={params}>
                 <TextInput name="filter.search" label="Название или код" />
-                <SelectInput name="filter.is_active" emptyText="Все" options={{ '1': 'Да', '0': 'Нет' }} />
-                <SelectInput name="filter.is_main" emptyText="Все" options={{ '1': 'Да', '0': 'Нет' }} />
+                <SelectInput name="filter.is_active" emptyText="Все" options={{ '0': 'Нет', '1': 'Да' }} />
+                <SelectInput name="filter.is_main" emptyText="Все" options={{ '0': 'Нет', '1': 'Да' }} />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
