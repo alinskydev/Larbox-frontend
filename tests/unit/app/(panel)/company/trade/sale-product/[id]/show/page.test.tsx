@@ -22,7 +22,7 @@ describe('Company sale product show page', () => {
         );
 
         expect(get).toHaveBeenCalledWith('company/trade/sale-product/7');
-        expect(screen.getByRole('heading', { name: 'Товар продажи №:id' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Товар продажи №7' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/sale/1/show');
         expect(screen.getByText('Milk')).toBeInTheDocument();
         expect(screen.getByText('0000000000001')).toBeInTheDocument();

@@ -30,7 +30,7 @@ describe('Company record action show page', () => {
         );
 
         expect(get).toHaveBeenCalledWith('company/audit/record-action/1', { 'with[]': ['creator.profile'] });
-        expect(screen.getByRole('heading', { name: 'Действие №:id' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Действие №1' })).toBeInTheDocument();
         expect(screen.getByText('Редактирование')).toBeInTheDocument();
         expect(screen.getByText('director')).toBeInTheDocument();
         expect(screen.getByText(/"Название": "Old phone"/)).toBeInTheDocument();

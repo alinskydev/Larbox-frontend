@@ -29,7 +29,7 @@ describe('Company sale return page', () => {
         );
 
         expect(get).toHaveBeenCalledWith('company/trade/sale/1', { 'with[]': ['products.product'] });
-        expect(screen.getByRole('heading', { name: 'Продажа №:id' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Продажа №1' })).toBeInTheDocument();
 
         await userEvent.click(screen.getAllByRole('button', { name: 'Добавить' })[0]!);
         await userEvent.selectOptions(screen.getByLabelText('products.*.id'), 'Bread');

@@ -34,11 +34,15 @@ vi.mock('@/lib/utils/actions', () => ({
     setLocale: vi.fn(),
 }));
 
-vi.mock('@/lib/utils/locale', () => ({
-    getLocale: async () => 'en',
-    getTranslations: async () => ({}),
-    getTranslator: async () => (text: string) => text,
-}));
+vi.mock('@/lib/utils/locale', async () => {
+    const { replacePlaceholders } = await import('@/lib/utils/data');
+
+    return {
+        getLocale: async () => 'en',
+        getTranslations: async () => ({}),
+        getTranslator: async () => replacePlaceholders,
+    };
+});
 
 Element.prototype.scrollIntoView = vi.fn();
 URL.createObjectURL = vi.fn((file: File) => `blob:${file.name}`);

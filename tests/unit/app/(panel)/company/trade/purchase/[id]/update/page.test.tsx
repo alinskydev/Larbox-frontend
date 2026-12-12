@@ -26,7 +26,7 @@ describe('Company purchase update page', () => {
         );
 
         expect(get).toHaveBeenCalledWith('company/trade/purchase/1', { 'with[]': ['stock'] });
-        expect(screen.getByRole('heading', { name: 'Оприходование №:id' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Оприходование №1' })).toBeInTheDocument();
         expect(screen.getByLabelText('stock_id')).toHaveAttribute('placeholder', 'Main');
 
         await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));

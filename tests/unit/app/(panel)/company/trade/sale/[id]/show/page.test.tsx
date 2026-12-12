@@ -33,7 +33,7 @@ describe('Company sale show page', () => {
         expect(get).toHaveBeenCalledWith('company/trade/sale/1', {
             'with[]': ['stock', 'creator.profile', 'products.product'],
         });
-        expect(screen.getByRole('heading', { name: 'Продажа №:id' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Продажа №1' })).toBeInTheDocument();
         expect(screen.getByText('partially_cancelled')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();

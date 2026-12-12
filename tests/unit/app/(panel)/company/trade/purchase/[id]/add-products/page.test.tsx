@@ -18,7 +18,7 @@ describe('Company purchase add products page', () => {
             </UserProvider>,
         );
 
-        expect(screen.getByRole('heading', { name: 'Оприходование №:id' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Оприходование №1' })).toBeInTheDocument();
         expect(screen.getByLabelText('products.*.product_id')).toBeInTheDocument();
 
         await userEvent.type(screen.getByLabelText('products.*.quantity'), '2');

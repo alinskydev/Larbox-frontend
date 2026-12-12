@@ -21,7 +21,7 @@ describe('Company recalculation product show page', () => {
         expect(get).toHaveBeenCalledWith('company/trade/recalculation-product/1', {
             'with[]': ['product', 'creator.profile'],
         });
-        expect(screen.getByRole('heading', { name: 'Переоценка №:id' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Переоценка №1' })).toBeInTheDocument();
         expect(screen.getByText('Milk')).toBeInTheDocument();
         expect(screen.getByText('1,500.00')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();

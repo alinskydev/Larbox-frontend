@@ -41,7 +41,7 @@ describe('Company purchase show page', () => {
         expect(get).toHaveBeenCalledWith('company/trade/purchase/1', {
             'with[]': ['stock', 'creator.profile', 'products.product'],
         });
-        expect(screen.getByRole('heading', { name: 'Оприходование №:id' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Оприходование №1' })).toBeInTheDocument();
         expect(screen.getByText('pending')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();

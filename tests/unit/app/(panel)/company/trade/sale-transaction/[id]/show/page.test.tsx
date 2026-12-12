@@ -20,7 +20,7 @@ describe('Company sale transaction show page', () => {
         );
 
         expect(get).toHaveBeenCalledWith('company/trade/sale-transaction/4');
-        expect(screen.getByRole('heading', { name: 'Транзакция №:id' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Транзакция №4' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/sale/1/show');
         expect(screen.getByText('refund')).toHaveClass('bg-red-100');
         expect(screen.getByText('cash')).toBeInTheDocument();

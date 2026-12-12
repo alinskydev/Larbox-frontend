@@ -20,7 +20,7 @@ describe('Company stock product show page', () => {
         );
 
         expect(get).toHaveBeenCalledWith('company/stock/product/1', { 'with[]': ['stock', 'product'] });
-        expect(screen.getByRole('heading', { name: 'Остаток №:id' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Остаток №1' })).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('Milk')).toBeInTheDocument();
         expect(screen.getByText('1,000.00')).toBeInTheDocument();
