@@ -30,7 +30,7 @@ export default async function LanguageUpdatePage({ params }: PageProps): Promise
             >
                 <FormSection title="Основное">
                     <TextInput name="name" />
-                    <ImageInput name="image" />
+                    <ImageInput name="image" isRemovable={false} />
                 </FormSection>
 
                 <SubmitButton>{__('Сохранить')}</SubmitButton>

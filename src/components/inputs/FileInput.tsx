@@ -13,6 +13,7 @@ export interface FileInputProps extends InputProps {
     accept?: string;
     previewName?: string;
     previewPath?: string;
+    isRemovable?: boolean;
 }
 
 interface Props extends FileInputProps {
@@ -28,6 +29,7 @@ export default function FileInput({
     accept,
     previewName = name,
     previewPath = 'scaleDown_100.webp',
+    isRemovable = true,
     isMultiple = false,
     isImage = false,
 }: Props): ReactNode {
@@ -80,9 +82,11 @@ export default function FileInput({
                                 <img src={dataGetText(file, previewPath)} alt="" className={imageClass} />
                             </a>
                         )}
-                        <Button type="button" onClick={() => remove(key)}>
-                            {__('Убрать')}
-                        </Button>
+                        {isRemovable && (
+                            <Button type="button" onClick={() => remove(key)}>
+                                {__('Убрать')}
+                            </Button>
+                        )}
                     </div>
                 ))}
 

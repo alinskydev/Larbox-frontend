@@ -29,8 +29,8 @@ export default async function SettingUpdatePage(): Promise<ReactNode> {
                 <FormSection title="Основное">
                     <TextInput name="project_name" />
                     <TextInput name="admin_email" inputMode="email" />
-                    <ImageInput name="logo" />
-                    <ImageInput name="favicon" />
+                    <ImageInput name="logo" isRemovable={false} />
+                    <ImageInput name="favicon" isRemovable={false} />
                 </FormSection>
 
                 <SubmitButton>{__('Сохранить')}</SubmitButton>

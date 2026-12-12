@@ -7,7 +7,13 @@ import { renderServer } from '@tests/unit/server';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 
-const language = { id: 1, name: 'English', code: 'en', image: null, updated_at: '2026-12-09 10:00:00' };
+const language = {
+    id: 1,
+    name: 'English',
+    code: 'en',
+    image: { original: { raw: 'https://example.com/en.png' }, scaleDown_100: { webp: 'https://example.com/en.webp' } },
+    updated_at: '2026-12-09 10:00:00',
+};
 
 describe('Admin language update page', () => {
     it('fills the form and saves the language', async () => {
@@ -22,6 +28,11 @@ describe('Admin language update page', () => {
         expect(screen.getByRole('heading', { name: 'English' })).toBeInTheDocument();
         expect(screen.getByLabelText('name')).toHaveValue('English');
         expect(screen.getByLabelText('image')).toBeInTheDocument();
+        expect(document.querySelector('a[href="https://example.com/en.png"] img')).toHaveAttribute(
+            'src',
+            'https://example.com/en.webp',
+        );
+        expect(screen.queryByRole('button', { name: 'Убрать' })).not.toBeInTheDocument();
 
         await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
 

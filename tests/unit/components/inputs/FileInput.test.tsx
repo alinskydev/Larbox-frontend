@@ -23,6 +23,17 @@ describe('FileInput', () => {
         expect(oldKeys).toHaveValue('[]');
     });
 
+    it('keeps the old file without the remove button when it is not removable', () => {
+        render(
+            <FormScope record={{ file: 'https://example.com/file.pdf' }}>
+                <FileInput name="file" isRemovable={false} />
+            </FormScope>,
+        );
+
+        expect(screen.getByRole('link', { name: 'Ссылка' })).toHaveAttribute('href', 'https://example.com/file.pdf');
+        expect(screen.queryByRole('button', { name: 'Убрать' })).not.toBeInTheDocument();
+    });
+
     it('hides the old file when a new one is chosen', async () => {
         render(
             <FormScope record={{ file: 'https://example.com/file.pdf' }}>

@@ -7,7 +7,12 @@ import { renderServer } from '@tests/unit/server';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 
-const settings = { admin_email: 'info@local.host', favicon: null, logo: null, project_name: 'Larbox 2' };
+const settings = {
+    admin_email: 'info@local.host',
+    favicon: 'https://example.com/favicon.png',
+    logo: 'https://example.com/logo.png',
+    project_name: 'Larbox 2',
+};
 
 describe('Admin setting page', () => {
     it('fills the form and saves the settings', async () => {
@@ -22,6 +27,8 @@ describe('Admin setting page', () => {
         expect(screen.getByLabelText('admin_email')).toHaveValue('info@local.host');
         expect(screen.getByLabelText('logo')).toBeInTheDocument();
         expect(screen.getByLabelText('favicon')).toBeInTheDocument();
+        expect(screen.getAllByRole('link', { name: 'Ссылка' })).toHaveLength(2);
+        expect(screen.queryByRole('button', { name: 'Убрать' })).not.toBeInTheDocument();
 
         await userEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
 
