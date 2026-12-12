@@ -88,8 +88,8 @@ export interface Product extends Model {
     name: string;
     full_name: string;
     slug: string;
-    description: string | null;
     barcode: string;
+    description: Record<string, string | null>;
     image_list: string[];
     image_list_thumbs: Image[];
     stock_quantity?: number;

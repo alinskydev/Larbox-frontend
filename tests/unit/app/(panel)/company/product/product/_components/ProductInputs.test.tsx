@@ -16,7 +16,7 @@ const product = {
     brand_id: 2,
     brand: { id: 2, name: 'Brand 1' },
     barcode: '0000000000011',
-    description: 'Description',
+    description: { en: '<p>Description</p>', ru: null },
     image_list: ['a.png'],
     image_list_thumbs: [
         {
@@ -42,7 +42,8 @@ describe('ProductInputs', () => {
         expect(screen.getByLabelText('category_id')).toHaveAttribute('placeholder', 'Shoes | Boots');
         expect(screen.getByLabelText('brand_id')).toHaveAttribute('placeholder', 'Brand 1');
         expect(screen.getByLabelText('barcode')).toHaveValue('0000000000011');
-        expect(screen.getByLabelText('description')).toHaveValue('Description');
+        expect(screen.getByLabelText('description (EN)')).toHaveValue('<p>Description</p>');
+        expect(screen.getByLabelText('description (RU)')).toHaveValue('');
         expect(document.querySelector('img')).toHaveAttribute('src', 'https://example.com/100/a.png');
         expect(screen.getByRole('button', { name: 'Красный ×' })).toBeInTheDocument();
         expect(screen.getByLabelText('seo_meta (RU)')).toHaveValue('');

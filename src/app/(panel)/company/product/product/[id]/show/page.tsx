@@ -6,6 +6,7 @@ import FormSection from '@/components/form/FormSection';
 import ResourceDownloadButton from '@/components/resource/buttons/ResourceDownloadButton';
 import ResourceField from '@/components/resource/ResourceField';
 import DateTimeValue from '@/components/values/DateTimeValue';
+import HtmlValue from '@/components/values/HtmlValue';
 import ImagesValue from '@/components/values/ImagesValue';
 import LinkValue from '@/components/values/LinkValue';
 import ListValue from '@/components/values/ListValue';
@@ -65,7 +66,7 @@ export default async function ProductShowPage({ params }: PageProps): Promise<Re
                     <DateTimeValue value={product.created_at} />
                 </ResourceField>
                 <ResourceField name="description" className="col-span-full">
-                    <TextValue value={product.description} />
+                    <HtmlValue value={product.description[locale]} />
                 </ResourceField>
                 <ResourceField name="image_list" className="col-span-full">
                     <ImagesValue value={product.image_list_thumbs} path="scaleDown_100.raw" hasZoom />

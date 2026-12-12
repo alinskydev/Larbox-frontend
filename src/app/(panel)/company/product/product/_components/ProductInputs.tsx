@@ -3,8 +3,9 @@ import SeoMetaInput from '@/app/(panel)/company/product/_components/SeoMetaInput
 import OptionsInput from '@/app/(panel)/company/product/product/_components/OptionsInput';
 import FormSection from '@/components/form/FormSection';
 import ImagesInput from '@/components/inputs/ImagesInput';
+import LocalizedInput from '@/components/inputs/LocalizedInput';
 import RecordInput from '@/components/inputs/RecordInput';
-import TextareaInput from '@/components/inputs/TextareaInput';
+import TextEditorInput from '@/components/inputs/TextEditorInput';
 import TextInput from '@/components/inputs/TextInput';
 
 export default function ProductInputs({ isParentDisabled = false }: { isParentDisabled?: boolean }): ReactNode {
@@ -37,7 +38,9 @@ export default function ProductInputs({ isParentDisabled = false }: { isParentDi
                     relationField="name"
                 />
                 <TextInput name="barcode" inputMode="numeric" />
-                <TextareaInput name="description" className="col-span-full" />
+                <LocalizedInput>
+                    <TextEditorInput name="description" />
+                </LocalizedInput>
             </FormSection>
 
             <FormSection title="Изображения">

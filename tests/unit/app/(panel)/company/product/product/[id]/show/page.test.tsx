@@ -19,7 +19,7 @@ const product = {
     barcode: '0000000000011',
     price: { price: 1500 },
     options: [{ name: { ru: 'Красный', en: 'Red' } }, { name: { ru: 'Большой' } }],
-    description: 'Description',
+    description: { en: '<p>Description</p>', ru: '<p>Описание</p>' },
     image_list_thumbs: [
         {
             original: { raw: 'https://example.com/a.png' },
@@ -51,6 +51,7 @@ describe('Company product show page', () => {
         expect(screen.getByText('Red')).toBeInTheDocument();
         expect(screen.queryByText('Большой')).not.toBeInTheDocument();
         expect(document.querySelector('img')).toHaveAttribute('src', 'https://example.com/100/a.png');
+        expect(document.querySelector('iframe')?.getAttribute('srcdoc')).toContain('<p>Description</p>');
         expect(screen.queryByRole('link', { name: 'Изменить' })).not.toBeInTheDocument();
     });
 
