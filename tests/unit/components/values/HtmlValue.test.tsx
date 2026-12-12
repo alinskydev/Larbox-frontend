@@ -8,6 +8,10 @@ describe('HtmlValue', () => {
         const frame = container.querySelector('iframe');
 
         expect(frame).toHaveAttribute('srcdoc', expect.stringContaining('<p>Text</p>'));
+        expect(frame).toHaveAttribute(
+            'srcdoc',
+            expect.stringContaining(`content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'"`),
+        );
         expect(frame).toHaveAttribute('sandbox');
         expect(frame).not.toHaveAttribute('sandbox', expect.stringContaining('allow-scripts'));
     });

@@ -1,6 +1,5 @@
 {
     ":duration мс": ":duration ms",
-    "Адрес изображения": "Image address",
     "Адрес ссылки": "Link address",
     "Без вариаций": "Without variations",
     "Без удалённых": "Without deleted",
@@ -65,7 +64,6 @@
     "Изменения сохранены": "Changes saved",
     "Изменить": "Edit",
     "Изменить пароль": "Change password",
-    "Изображение": "Image",
     "Изображения": "Images",
     "Импорт запущен, по его завершении придёт уведомление": "The import has started, you will get a notification when it is finished",
     "Импорт из Excel": "Import from Excel",

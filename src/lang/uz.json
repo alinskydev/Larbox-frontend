@@ -1,6 +1,5 @@
 {
     ":duration мс": ":duration ms",
-    "Адрес изображения": "Rasm manzili",
     "Адрес ссылки": "Havola manzili",
     "Без вариаций": "Variatsiyalarsiz",
     "Без удалённых": "O'chirilganlarsiz",
@@ -65,7 +64,6 @@
     "Изменения сохранены": "O'zgarishlar saqlandi",
     "Изменить": "Tahrirlash",
     "Изменить пароль": "Parolni o'zgartirish",
-    "Изображение": "Rasm",
     "Изображения": "Rasmlar",
     "Импорт запущен, по его завершении придёт уведомление": "Import boshlandi, tugagach bildirishnoma keladi",
     "Импорт из Excel": "Exceldan import",

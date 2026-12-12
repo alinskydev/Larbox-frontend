@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useRef } from 'react';
 import type { ValueProps } from '@/lib/types/props';
 
 const frameHtml = `
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'">
     <base target="_blank">
     <style>body { display: flow-root; margin: 0; font: 14px sans-serif; } img { max-width: 100%; }</style>
 `;

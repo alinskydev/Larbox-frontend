@@ -29,7 +29,6 @@ const tools: { command: string; icon: string; title: string; question?: string }
     { command: 'outdent', icon: '«', title: 'Уменьшить отступ' },
     { command: 'indent', icon: '»', title: 'Увеличить отступ' },
     { command: 'createLink', icon: '🔗', title: 'Ссылка', question: 'Адрес ссылки' },
-    { command: 'insertImage', icon: '🖼', title: 'Изображение', question: 'Адрес изображения' },
     { command: 'removeFormat', icon: '⌫', title: 'Очистить форматирование' },
 ];
 
@@ -39,7 +38,7 @@ const colors: { command: string; title: string; value: string }[] = [
 ];
 
 const frameHtml = `
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src * data:; media-src *; style-src 'unsafe-inline'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'">
     <style>body { margin: 12px; font: 14px sans-serif; } img { max-width: 100%; }</style>
 `;
 

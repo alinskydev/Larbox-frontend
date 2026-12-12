@@ -53,11 +53,14 @@ describe('TextEditorInput', () => {
         expect(screen.getByLabelText('content')).toHaveValue('<p>New</p>');
     });
 
-    it('isolates the frame from scripts', () => {
+    it('isolates the frame from scripts and files', () => {
         renderEditor();
 
         expect(screen.getByTitle('content')).toHaveAttribute('sandbox', 'allow-same-origin');
-        expect(screen.getByTitle('content')).toHaveAttribute('srcdoc', expect.stringContaining("default-src 'none'"));
+        expect(screen.getByTitle('content')).toHaveAttribute(
+            'srcdoc',
+            expect.stringContaining(`content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'"`),
+        );
     });
 
     it('starts empty without the value', () => {
@@ -100,10 +103,10 @@ describe('TextEditorInput', () => {
         vi.spyOn(globalThis, 'prompt').mockReturnValueOnce('https://larbox.uz').mockReturnValueOnce(null);
 
         await user.click(screen.getByTitle('Ссылка'));
-        await user.click(screen.getByTitle('Изображение'));
+        await user.click(screen.getByTitle('Ссылка'));
 
+        expect(prompt).toHaveBeenCalledTimes(2);
         expect(prompt).toHaveBeenCalledWith('Адрес ссылки', 'https://');
-        expect(prompt).toHaveBeenCalledWith('Адрес изображения', 'https://');
         expect(vi.mocked(page.execCommand).mock.calls).toEqual([['createLink', false, 'https://larbox.uz']]);
     });
 

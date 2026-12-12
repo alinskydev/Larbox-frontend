@@ -102,7 +102,7 @@ A page requests its data with `get()` and builds itself from independent parts. 
 </LocalizedInput>
 ```
 
-`TextEditorInput` edits HTML. Images are inserted by URL, the API has no upload for them.
+`TextEditorInput` edits HTML without images, audio and video: its frame and the frame of `HtmlValue` load no files, so opening a record reveals the viewer to no other server.
 
 Rows of `RowsInput` that are records of the API need `<HiddenInput name="id" />` among the inputs.
 
