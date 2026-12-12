@@ -10,7 +10,7 @@ import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { getTranslator } from '@/lib/utils/locale';
 
-export default async function SettingUpdatePage(): Promise<ReactNode> {
+export default async function SettingIndexPage(): Promise<ReactNode> {
     const __ = await getTranslator();
 
     const url = 'admin/system/setting';

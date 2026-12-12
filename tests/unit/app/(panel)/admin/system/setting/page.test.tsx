@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
-import SettingUpdatePage from '@/app/(panel)/admin/system/setting/page';
+import SettingIndexPage from '@/app/(panel)/admin/system/setting/page';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
@@ -14,12 +14,12 @@ const settings = {
     project_name: 'Larbox 2',
 };
 
-describe('Admin setting page', () => {
+describe('Admin setting index page', () => {
     it('fills the form and saves the settings', async () => {
         vi.mocked(get).mockResolvedValue(settings);
         vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
 
-        await renderServer(<SettingUpdatePage />);
+        await renderServer(<SettingIndexPage />);
 
         expect(get).toHaveBeenCalledWith('admin/system/setting');
         expect(screen.getByRole('heading', { name: 'Настройки' })).toBeInTheDocument();
