@@ -10,7 +10,8 @@ export interface ApiFile {
 }
 
 export type ApiResponse<T = unknown> =
-    { ok: true; status: number; data: T } | { ok: false; status: number; data: ApiError };
+    | { ok: true; status: number; data: T }
+    | { ok: false; status: number; data: ApiError };
 
 export interface Paginated<T> {
     data: T[];
