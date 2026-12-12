@@ -8,7 +8,7 @@ import { get } from '@/lib/utils/api';
 
 const categories = {
     data: [{ id: 3, full_localized_name: 'Shoes | Boots', created_at: '2026-12-09 10:00:00' }],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company category index page', () => {
@@ -26,9 +26,11 @@ describe('Company category index page', () => {
         expect(screen.getByLabelText('name')).toHaveValue('Boo');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('Shoes | Boots09.12.2026 10:00:00');
         expect(screen.queryByRole('link', { name: 'Дерево категорий' })).not.toBeInTheDocument();
+        expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Boo&page=2');
     });
 
-    it('shows the tree and create buttons and the row actions by the permissions', async () => {
+    it('shows the tree and create buttons, the row actions and the deleted filter by the permissions', async () => {
         vi.mocked(get).mockResolvedValue(categories);
 
         await renderServer(
@@ -37,6 +39,7 @@ describe('Company category index page', () => {
                     'company.product.category.tree',
                     'company.product.category.create',
                     'company.product.category.show',
+                    'company.product.category.restore',
                 ])}
             >
                 <CategoryIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
@@ -52,6 +55,7 @@ describe('Company category index page', () => {
             '/company/product/category/create',
         );
         expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/company/product/category/3/show');
+        expect(screen.getByLabelText('Удалённые записи')).toBeInTheDocument();
         expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
     });
 });

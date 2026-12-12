@@ -8,7 +8,7 @@ import { get } from '@/lib/utils/api';
 
 const brands = {
     data: [{ id: 1, name: 'Brand 1', image_thumbs: [], created_at: '2026-12-09 10:00:00', is_deleted: false }],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company brand index page', () => {
@@ -26,19 +26,28 @@ describe('Company brand index page', () => {
         expect(screen.getByLabelText('name')).toHaveValue('Bra');
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/product/brand');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('Brand 109.12.2026 10:00:00');
+        expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Bra&page=2');
     });
 
-    it('shows the create button and the row actions by the permissions', async () => {
+    it('shows the create button, the row actions and the deleted filter by the permissions', async () => {
         vi.mocked(get).mockResolvedValue(brands);
 
         await renderServer(
-            <UserProvider user={createUser(['company.product.brand.create', 'company.product.brand.update'])}>
+            <UserProvider
+                user={createUser([
+                    'company.product.brand.create',
+                    'company.product.brand.update',
+                    'company.product.brand.restore',
+                ])}
+            >
                 <BrandIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
             </UserProvider>,
         );
 
         expect(screen.getByRole('link', { name: 'Добавить' })).toHaveAttribute('href', '/company/product/brand/create');
         expect(screen.getByTitle('Изменить')).toHaveAttribute('href', '/company/product/brand/1/update');
+        expect(screen.getByLabelText('Удалённые записи')).toBeInTheDocument();
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
     });
 });

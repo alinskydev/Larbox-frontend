@@ -28,4 +28,10 @@ describe('LocaleProvider', () => {
 
         expect(screen.getByText('Компании')).toBeInTheDocument();
     });
+
+    it('replaces the placeholders without the provider', () => {
+        render(<Text text="Повторите попытку :time" />);
+
+        expect(screen.getByText('Повторите попытку 5')).toBeInTheDocument();
+    });
 });

@@ -43,6 +43,7 @@ describe('EmployeeInputs', () => {
                 { 'filter.type': 'company_employee' },
                 '',
                 1,
+                'value',
             ),
         );
     });

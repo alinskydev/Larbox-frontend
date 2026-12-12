@@ -8,7 +8,7 @@ import { get } from '@/lib/utils/api';
 
 const languages = {
     data: [{ id: 1, name: 'English', code: 'en', is_active: true, is_main: false, created_at: '2026-12-09 10:00:00' }],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Admin language index page', () => {
@@ -26,6 +26,9 @@ describe('Admin language index page', () => {
         expect(screen.getByLabelText('Название или код')).toHaveValue('en');
         expect(screen.getByLabelText('is_active')).toHaveValue('1');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('EnglishenДаНет09.12.2026 10:00:00');
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
+            'filter.search=en&filter.is_active=1&page=2',
+        );
     });
 
     it('shows the row links to the superadmin', async () => {

@@ -17,7 +17,7 @@ const employees = {
             created_at: '2026-12-09 10:00:00',
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company employee index page', () => {
@@ -41,6 +41,7 @@ describe('Company employee index page', () => {
         );
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.full_name=Vali&page=2');
     });
 
     it('shows the create button, the deleted filter and the row actions by the permissions', async () => {

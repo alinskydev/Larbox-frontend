@@ -20,7 +20,7 @@ const purchases = {
         },
         { id: 2, status: 'completed', stock: { name: 'Main' }, created_at: '2026-12-09 11:00:00' },
     ],
-    meta: { current_page: 1, last_page: 1, total: 2 },
+    meta: { current_page: 1, last_page: 2, total: 2 },
 };
 
 describe('Company purchase index page', () => {
@@ -46,6 +46,12 @@ describe('Company purchase index page', () => {
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/trade/purchase');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('1ОжидаетMaindirector@local.host09.12.2026 10:00:00');
         expect(screen.getAllByRole('row')[2]).toHaveTextContent('2ЗавершеноMain09.12.2026 11:00:00');
+        expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+        expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
+            'filter.status=pending&filter.created_at.0=2026-12-01&page=2',
+        );
     });
 
     it('shows the create button and the update button of a pending purchase by the permissions', async () => {

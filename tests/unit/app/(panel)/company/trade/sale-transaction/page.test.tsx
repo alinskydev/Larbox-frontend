@@ -18,7 +18,7 @@ const transactions = {
     data: [
         { id: 4, sale_id: 1, type: 'refund', payment_type: 'cash', amount: 2800, created_at: '2026-12-09 10:00:00' },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company sale transaction index page', () => {
@@ -47,6 +47,10 @@ describe('Company sale transaction index page', () => {
         );
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('41ВозвратНаличные2,800.0009.12.2026 10:00:00');
         expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/sale/1/show');
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
+            'filter.sale_id=1&filter.payment_type=cash&page=2',
+        );
     });
 
     it('shows the row action by the permission', async () => {

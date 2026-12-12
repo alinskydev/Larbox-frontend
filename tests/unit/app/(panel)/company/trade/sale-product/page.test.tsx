@@ -18,7 +18,7 @@ const products = {
             product_snapshot: { id: 5, name: 'Milk', barcode: '0000000000001' },
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company sale product index page', () => {
@@ -38,6 +38,7 @@ describe('Company sale product index page', () => {
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Milk1,000.001,400.002.000.00');
         expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/sale/1/show');
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.sale_id=1&page=2');
     });
 
     it('shows the row action by the permission', async () => {

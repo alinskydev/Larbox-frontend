@@ -19,7 +19,7 @@ const logs = {
             created_at: '2026-12-09 10:00:00',
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 const dictionary = {
@@ -46,6 +46,9 @@ describe('Admin store http log index page', () => {
         expect(screen.getByLabelText('request_path')).toHaveValue('product/create');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent(
             'product/create2001Valiev Ali127.0.0.109.12.2026 10:00:00',
+        );
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
+            'filter.request_path=product%2Fcreate&page=2',
         );
     });
 

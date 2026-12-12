@@ -46,6 +46,7 @@ describe('UserInputs', () => {
                 { 'filter.type': 'company_director' },
                 '',
                 1,
+                'value',
             ),
         );
         expect(screen.queryByLabelText('responsible_companies')).not.toBeInTheDocument();

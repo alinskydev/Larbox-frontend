@@ -8,7 +8,7 @@ import { get } from '@/lib/utils/api';
 
 const companies = {
     data: [{ id: 1, name: 'Larbox', address: 'Tashkent', director: { username: 'director@local.host' } }],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company index page', () => {
@@ -28,7 +28,9 @@ describe('Company index page', () => {
         });
         expect(screen.getByLabelText('Головные и дочерние')).toHaveValue('0');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('LarboxTashkentdirector@local.host');
-        expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+        expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.is_root=0&page=2');
     });
 
     it('shows the row actions by the permissions', async () => {

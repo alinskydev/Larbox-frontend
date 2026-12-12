@@ -15,7 +15,7 @@ const specifications = {
             created_at: '2026-12-09 10:00:00',
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company specification index page', () => {
@@ -32,14 +32,20 @@ describe('Company specification index page', () => {
         expect(get).toHaveBeenCalledWith('company/product/specification', { 'filter.name': 'Si' });
         expect(screen.getByLabelText('name')).toHaveValue('Si');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('SizeSize of the product09.12.2026 10:00:00');
+        expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Si&page=2');
     });
 
-    it('shows the create button and the row actions by the permissions', async () => {
+    it('shows the create button, the row actions and the deleted filter by the permissions', async () => {
         vi.mocked(get).mockResolvedValue(specifications);
 
         await renderServer(
             <UserProvider
-                user={createUser(['company.product.specification.create', 'company.product.specification.delete'])}
+                user={createUser([
+                    'company.product.specification.create',
+                    'company.product.specification.delete',
+                    'company.product.specification.restore',
+                ])}
             >
                 <SpecificationIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
             </UserProvider>,
@@ -50,6 +56,7 @@ describe('Company specification index page', () => {
             '/company/product/specification/create',
         );
         expect(screen.getByTitle('Удалить')).toBeInTheDocument();
+        expect(screen.getByLabelText('Удалённые записи')).toBeInTheDocument();
         expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
     });
 });

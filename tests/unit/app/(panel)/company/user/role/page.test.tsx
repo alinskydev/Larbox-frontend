@@ -8,7 +8,7 @@ import { get } from '@/lib/utils/api';
 
 const roles = {
     data: [{ id: 4, name: 'Employee 1', description: 'Sales', created_at: '2026-12-09 10:00:00' }],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company role index page', () => {
@@ -26,6 +26,7 @@ describe('Company role index page', () => {
         expect(screen.getByLabelText('name')).toHaveValue('Emp');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('Employee 1Sales09.12.2026 10:00:00');
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Emp&page=2');
     });
 
     it('shows the create button and the row actions by the permissions', async () => {

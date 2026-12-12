@@ -15,7 +15,7 @@ const options = {
             created_at: '2026-12-09 10:00:00',
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company option index page', () => {
@@ -35,6 +35,7 @@ describe('Company option index page', () => {
         });
         expect(screen.getByLabelText('name')).toHaveValue('Sm');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('SmallSize09.12.2026 10:00:00');
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Sm&page=2');
     });
 
     it('shows only the show button by the permission', async () => {

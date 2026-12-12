@@ -45,4 +45,16 @@ describe('Admin subscription show page', () => {
             '/admin/company/subscription/1/update',
         );
     });
+
+    it('hides the update button without the permission', async () => {
+        vi.mocked(get).mockResolvedValue(subscription);
+
+        await renderServer(
+            <UserProvider user={createUser(['admin.company.subscription.show'])}>
+                <SubscriptionShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        expect(screen.queryByRole('link', { name: 'Изменить' })).not.toBeInTheDocument();
+    });
 });

@@ -16,7 +16,7 @@ const roles = {
             created_at: '2026-12-09 10:00:00',
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Admin role index page', () => {
@@ -35,6 +35,7 @@ describe('Admin role index page', () => {
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('Admin 1adminDescription 109.12.2026 10:00:00');
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Adm&page=2');
     });
 
     it('shows the create button and the row actions to the superadmin', async () => {

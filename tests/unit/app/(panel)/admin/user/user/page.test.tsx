@@ -19,7 +19,7 @@ const users = {
         },
         { id: 5, username: 'deleted@local.host', profile: { full_name: '' }, is_deleted: true },
     ],
-    meta: { current_page: 1, last_page: 1, total: 2 },
+    meta: { current_page: 1, last_page: 2, total: 2 },
 };
 
 describe('Admin user index page', () => {
@@ -45,6 +45,9 @@ describe('Admin user index page', () => {
         expect(screen.getAllByRole('row')[2]).toHaveTextContent(/^deleted@local\.host$/);
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
+            'filter.username_or_phone=employee&page=2',
+        );
     });
 
     it('shows the buttons and the row actions to the superadmin', async () => {

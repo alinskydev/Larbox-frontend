@@ -25,7 +25,7 @@ describe('Company category move page', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Переместить' }));
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/company/product/category/tree'));
-        expect(searchRecords).toHaveBeenCalledWith('common/record/product_category_list', 'value', {}, '', 1);
+        expect(searchRecords).toHaveBeenCalledWith('common/record/product_category_list', 'value', {}, '', 1, 'value');
         expect(sendRequest).toHaveBeenCalledWith(
             'PATCH',
             'company/product/category/move',

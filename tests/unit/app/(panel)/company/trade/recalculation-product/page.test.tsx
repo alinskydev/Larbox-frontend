@@ -16,7 +16,7 @@ const recalculations = {
             created_at: '2026-12-09 10:00:00',
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company recalculation product index page', () => {
@@ -40,6 +40,11 @@ describe('Company recalculation product index page', () => {
             '/company/trade/recalculation-product',
         );
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Milk1,500.00director@local.host09.12.2026 10:00:00');
+        expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
+            'filter.created_at.1=2026-12-09&page=2',
+        );
     });
 
     it('shows the create button and the row action by the permissions', async () => {

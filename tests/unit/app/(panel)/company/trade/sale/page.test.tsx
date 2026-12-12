@@ -19,7 +19,7 @@ const sales = {
             created_at: '2026-12-09 10:00:00',
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company sale index page', () => {
@@ -42,6 +42,11 @@ describe('Company sale index page', () => {
         expect(screen.getByLabelText('status')).toHaveValue('fully_cancelled');
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/trade/sale');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('1ЗавершеноMaindirector@local.host09.12.2026 10:00:00');
+        expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
+        expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
+            'filter.status=fully_cancelled&page=2',
+        );
     });
 
     it('shows the create button and the row action by the permissions', async () => {

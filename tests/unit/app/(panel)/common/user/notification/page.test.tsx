@@ -9,7 +9,7 @@ import { get } from '@/lib/utils/api';
 
 const notifications = {
     data: [{ id: 1, type: 'message', text: 'Text 1', is_seen: false, created_at: '2026-12-09 10:00:00' }],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Common notification index page', () => {
@@ -28,6 +28,7 @@ describe('Common notification index page', () => {
         expect(screen.getByLabelText('is_seen')).toHaveValue('0');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('09.12.2026 10:00:00messageText 1Нет');
         expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/common/user/notification/1/show');
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.is_seen=0&page=2');
     });
 
     it('marks all notifications as seen', async () => {

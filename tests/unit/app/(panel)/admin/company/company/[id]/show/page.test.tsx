@@ -42,21 +42,18 @@ describe('Admin company show page', () => {
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Main123');
     });
 
-    it('shows the actions to the superadmin with the permissions', async () => {
+    it('shows the permitted actions without the superadmin one to the user with all permissions', async () => {
         vi.mocked(get).mockResolvedValue(company);
 
         await renderServer(
             <UserProvider
-                user={createUser(['admin.company.company.update', 'admin.company.company.reset-daily-limit'], 1)}
+                user={createUser(['admin.company.company.update', 'admin.company.company.reset-daily-limit'])}
             >
                 <CompanyShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />
             </UserProvider>,
         );
 
-        expect(screen.getByRole('link', { name: 'Доступы к интеграциям' })).toHaveAttribute(
-            'href',
-            '/admin/company/company/1/update-credential',
-        );
+        expect(screen.queryByRole('link', { name: 'Доступы к интеграциям' })).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Изменить' })).toHaveAttribute(
             'href',
             '/admin/company/company/1/update',
@@ -74,16 +71,19 @@ describe('Admin company show page', () => {
         );
     });
 
-    it('hides the actions from the user without the permissions', async () => {
+    it('shows only the superadmin action to the superadmin without permissions', async () => {
         vi.mocked(get).mockResolvedValue(company);
 
         await renderServer(
-            <UserProvider user={createUser([])}>
+            <UserProvider user={createUser([], 1)}>
                 <CompanyShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />
             </UserProvider>,
         );
 
-        expect(screen.queryByRole('link', { name: 'Доступы к интеграциям' })).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Доступы к интеграциям' })).toHaveAttribute(
+            'href',
+            '/admin/company/company/1/update-credential',
+        );
         expect(screen.queryByRole('button', { name: 'Сбросить дневной лимит' })).not.toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Изменить' })).not.toBeInTheDocument();
     });

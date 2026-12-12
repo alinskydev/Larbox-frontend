@@ -8,7 +8,7 @@ import { get } from '@/lib/utils/api';
 
 const stocks = {
     data: [{ id: 1, name: 'Main', product_quantity: '4.200', created_at: '2026-12-09 10:00:00' }],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company stock index page', () => {
@@ -30,6 +30,7 @@ describe('Company stock index page', () => {
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/stock/stock');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('Main4.2009.12.2026 10:00:00');
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Ma&page=2');
     });
 
     it('shows the create button, the row actions and the deleted filter by the permissions', async () => {

@@ -21,7 +21,7 @@ const products = {
             created_at: '2026-12-09 10:00:00',
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company product index page', () => {
@@ -44,6 +44,11 @@ describe('Company product index page', () => {
         expect(screen.getByLabelText('Цена от')).toHaveValue(100);
         expect(screen.getAllByRole('row')[1]).toHaveTextContent(
             'Product 1 | RedShoes | BootsBrand 100000000000011,500.0009.12.2026 10:00:00',
+        );
+        expect(screen.queryByRole('link', { name: 'Импорт из Excel' })).not.toBeInTheDocument();
+        expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
+            'filter.search=Prod&filter.price.price.0=100&page=2',
         );
     });
 
@@ -68,7 +73,7 @@ describe('Company product index page', () => {
         );
     });
 
-    it('shows the import and create buttons and the row actions by the permissions', async () => {
+    it('shows the import and create buttons, the row actions and the deleted filter by the permissions', async () => {
         vi.mocked(get).mockResolvedValue(products);
 
         await renderServer(
@@ -77,6 +82,7 @@ describe('Company product index page', () => {
                     'company.product.product.excel-import.process',
                     'company.product.product.create',
                     'company.product.product.show',
+                    'company.product.product.restore',
                 ])}
             >
                 <ProductIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
@@ -92,6 +98,7 @@ describe('Company product index page', () => {
             '/company/product/product/create',
         );
         expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/company/product/product/1/show');
+        expect(screen.getByLabelText('Удалённые записи')).toBeInTheDocument();
         expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
     });
 });

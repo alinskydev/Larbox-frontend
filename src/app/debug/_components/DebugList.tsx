@@ -3,6 +3,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
+import { useLocale } from '@/components/providers/LocaleProvider';
 import BadgeValue, { type BadgeColor } from '@/components/values/particles/BadgeValue';
 import type { DebugEntry } from '@/lib/utils/debug';
 
@@ -23,6 +24,7 @@ export default function DebugList({ loadEntries, clearEntries }: Props): ReactNo
     const pageSize = 50;
     const rowClass = 'grid grid-cols-[4rem_3rem_4.5rem_1fr_auto] items-center justify-items-start gap-3 px-4 py-3';
     const systemClass = 'bg-teal-50 font-medium';
+    const { __ } = useLocale();
     const [entries, setEntries] = useState<DebugEntry[]>([]);
     const [count, setCount] = useState(pageSize);
 
@@ -45,8 +47,8 @@ export default function DebugList({ loadEntries, clearEntries }: Props): ReactNo
 
     return (
         <main className="mx-auto max-w-7xl space-y-5 p-4 md:p-8">
-            <PageHeader title="Запросы к API">
-                <Button onClick={clear}>Очистить</Button>
+            <PageHeader title={__('Запросы к API')}>
+                <Button onClick={clear}>{__('Очистить')}</Button>
             </PageHeader>
 
             <div className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white shadow-xs">
@@ -59,7 +61,7 @@ export default function DebugList({ loadEntries, clearEntries }: Props): ReactNo
                             <BadgeValue value={entry.status} color={entry.status < 400 ? 'green' : 'red'} />
                             <BadgeValue value={entry.method} color={methodColors[entry.method]} />
                             <span className="wrap-anywhere">{entry.path}</span>
-                            <span className="text-gray-600">{entry.duration} мс</span>
+                            <span className="text-gray-600">{__(':duration мс', { duration: entry.duration })}</span>
                         </summary>
 
                         <div className="grid gap-3 px-4 pb-4">
@@ -71,20 +73,24 @@ export default function DebugList({ loadEntries, clearEntries }: Props): ReactNo
                     </details>
                 ))}
 
-                {entries.length === 0 && <p className="p-12 text-center text-gray-600">Запросов пока нет</p>}
+                {entries.length === 0 && <p className="p-12 text-center text-gray-600">{__('Запросов пока нет')}</p>}
             </div>
 
-            {entries.length === count && <Button onClick={() => setCount(count + pageSize)}>Показать ещё</Button>}
+            {entries.length === count && (
+                <Button onClick={() => setCount(count + pageSize)}>{__('Показать ещё')}</Button>
+            )}
         </main>
     );
 }
 
 function DebugBlock({ title, text }: { title: string; text: string }): ReactNode {
+    const { __ } = useLocale();
+
     if (!text) return null;
 
     return (
         <div className="min-w-0 space-y-1">
-            <p className="text-gray-600">{title}</p>
+            <p className="text-gray-600">{__(title)}</p>
             <pre className="max-h-96 overflow-auto rounded-lg bg-gray-100 p-3 text-xs">{text}</pre>
         </div>
     );

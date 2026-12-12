@@ -17,7 +17,7 @@ const recordActions = {
             created_at: '2026-12-09 10:00:00',
         },
     ],
-    meta: { current_page: 1, last_page: 1, total: 1 },
+    meta: { current_page: 1, last_page: 2, total: 1 },
 };
 
 describe('Company record action index page', () => {
@@ -45,6 +45,9 @@ describe('Company record action index page', () => {
         expect(screen.getByLabelText('auditable_type')).toHaveValue('product');
         expect(screen.getByLabelText('type')).toHaveValue('create');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('Создание5John Smith09.12.2026 10:00:00');
+        expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
+            'filter.auditable_type=product&filter.type=create&page=2',
+        );
     });
 
     it('shows the row action by the permission', async () => {
