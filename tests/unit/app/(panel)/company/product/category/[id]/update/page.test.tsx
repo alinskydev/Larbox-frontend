@@ -43,9 +43,11 @@ describe('Company category update page', () => {
     it('redirects the user without the permission to the forbidden page', async () => {
         vi.mocked(get).mockResolvedValue(category);
 
-        await renderServer(
-            <CategoryUpdatePage params={Promise.resolve({ id: '3' })} searchParams={Promise.resolve({})} />,
-        );
+        await expect(
+            renderServer(
+                <CategoryUpdatePage params={Promise.resolve({ id: '3' })} searchParams={Promise.resolve({})} />,
+            ),
+        ).rejects.toThrow('NEXT_REDIRECT');
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });

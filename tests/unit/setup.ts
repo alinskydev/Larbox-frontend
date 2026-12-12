@@ -17,7 +17,16 @@ vi.mock('next/headers', () => {
 vi.mock('next/navigation', () => {
     const router = { replace: vi.fn(), refresh: vi.fn() };
 
-    return { notFound: vi.fn(), redirect: vi.fn(), usePathname: vi.fn(() => '/'), useRouter: () => router };
+    return {
+        notFound: vi.fn(() => {
+            throw new Error('NEXT_NOT_FOUND');
+        }),
+        redirect: vi.fn(() => {
+            throw new Error('NEXT_REDIRECT');
+        }),
+        usePathname: vi.fn(() => '/'),
+        useRouter: () => router,
+    };
 });
 
 vi.mock('@/lib/utils/api', () => ({

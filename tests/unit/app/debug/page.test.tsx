@@ -13,8 +13,7 @@ describe('Debug page', () => {
     it('is not found outside the development', () => {
         vi.stubEnv('NODE_ENV', 'production');
 
-        render(<DebugPage />);
-
+        expect(() => render(<DebugPage />)).toThrow('NEXT_NOT_FOUND');
         expect(notFound).toHaveBeenCalled();
     });
 

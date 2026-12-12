@@ -39,7 +39,7 @@ describe('Company role create page', () => {
     it('redirects the user without the permission to the forbidden page', async () => {
         vi.mocked(get).mockResolvedValue(routes);
 
-        await renderServer(<RoleCreatePage />);
+        await expect(renderServer(<RoleCreatePage />)).rejects.toThrow('NEXT_REDIRECT');
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });

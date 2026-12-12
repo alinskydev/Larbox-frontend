@@ -27,8 +27,7 @@ describe('getSystem', () => {
         vi.mocked(request).mockResolvedValue({ ok: false, status: 401, data: { message: 'Unauthenticated' } });
         (await cookies()).set('token', '1|token');
 
-        await getSystem();
-
+        await expect(getSystem()).rejects.toThrow('NEXT_REDIRECT');
         expect(redirect).toHaveBeenCalledWith('/common/auth/login');
     });
 

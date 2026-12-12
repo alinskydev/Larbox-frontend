@@ -1,20 +1,11 @@
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { apiUrl } from '@/lib/config/app';
 import { get, request } from '@/lib/utils/api';
 import { clearEntries, getEntries } from '@/lib/utils/debug';
 
 vi.unmock('@/lib/utils/api');
-
-beforeEach(() => {
-    vi.mocked(redirect).mockImplementation(() => {
-        throw new Error('NEXT_REDIRECT');
-    });
-    vi.mocked(notFound).mockImplementation(() => {
-        throw new Error('NEXT_NOT_FOUND');
-    });
-});
 
 describe('request', () => {
     it('sends the token, the locale and the idempotency key', async () => {

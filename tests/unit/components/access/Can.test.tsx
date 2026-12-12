@@ -30,13 +30,15 @@ describe('Can', () => {
     });
 
     it('redirects without the permission when the redirect URL is given', () => {
-        render(
-            <UserProvider user={user}>
-                <Can permission="admin/company/company/index" redirectUrl="/common/forbidden">
-                    Allowed
-                </Can>
-            </UserProvider>,
-        );
+        expect(() =>
+            render(
+                <UserProvider user={user}>
+                    <Can permission="admin/company/company/index" redirectUrl="/common/forbidden">
+                        Allowed
+                    </Can>
+                </UserProvider>,
+            ),
+        ).toThrow('NEXT_REDIRECT');
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });

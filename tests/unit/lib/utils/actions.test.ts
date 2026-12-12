@@ -186,7 +186,7 @@ describe('logout', () => {
         vi.mocked(request).mockRejectedValue(new Error('fetch failed'));
         (await cookies()).set('token', '1|token');
 
-        await logout();
+        await expect(logout()).rejects.toThrow('NEXT_REDIRECT');
 
         expect(request).toHaveBeenCalledWith('POST', 'common/auth/logout');
         expect((await cookies()).get('token')).toBeUndefined();

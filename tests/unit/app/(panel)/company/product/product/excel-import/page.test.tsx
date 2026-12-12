@@ -58,7 +58,7 @@ describe('Company product excel import page', () => {
     });
 
     it('redirects the user without the permission to the forbidden page', async () => {
-        await renderServer(<ProductExcelImportPage />);
+        await expect(renderServer(<ProductExcelImportPage />)).rejects.toThrow('NEXT_REDIRECT');
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });

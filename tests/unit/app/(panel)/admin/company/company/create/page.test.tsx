@@ -36,7 +36,7 @@ describe('Admin company create page', () => {
     });
 
     it('redirects the user without the permission to the forbidden page', async () => {
-        await renderServer(<CompanyCreatePage />);
+        await expect(renderServer(<CompanyCreatePage />)).rejects.toThrow('NEXT_REDIRECT');
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });

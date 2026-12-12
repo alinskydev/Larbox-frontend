@@ -51,7 +51,9 @@ describe('Company role update page', () => {
     it('redirects the user without the permission to the forbidden page', async () => {
         vi.mocked(get).mockResolvedValueOnce(role).mockResolvedValueOnce(routes);
 
-        await renderServer(<RoleUpdatePage params={Promise.resolve({ id: '4' })} searchParams={Promise.resolve({})} />);
+        await expect(
+            renderServer(<RoleUpdatePage params={Promise.resolve({ id: '4' })} searchParams={Promise.resolve({})} />),
+        ).rejects.toThrow('NEXT_REDIRECT');
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });

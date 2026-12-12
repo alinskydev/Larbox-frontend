@@ -39,7 +39,7 @@ describe('Company category move page', () => {
     });
 
     it('redirects the user without the permission to the forbidden page', async () => {
-        await renderServer(<CategoryMovePage />);
+        await expect(renderServer(<CategoryMovePage />)).rejects.toThrow('NEXT_REDIRECT');
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });

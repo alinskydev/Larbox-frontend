@@ -42,9 +42,11 @@ describe('Company purchase add products page', () => {
     });
 
     it('redirects the user without the permission to the forbidden page', async () => {
-        await renderServer(
-            <PurchaseAddProductsPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />,
-        );
+        await expect(
+            renderServer(
+                <PurchaseAddProductsPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />,
+            ),
+        ).rejects.toThrow('NEXT_REDIRECT');
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });

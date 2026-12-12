@@ -48,7 +48,7 @@ describe('Company sale create page', () => {
     });
 
     it('redirects the user without the permission to the forbidden page', async () => {
-        await renderServer(<SaleCreatePage />);
+        await expect(renderServer(<SaleCreatePage />)).rejects.toThrow('NEXT_REDIRECT');
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });

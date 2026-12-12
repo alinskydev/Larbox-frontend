@@ -44,9 +44,9 @@ describe('Company stock update page', () => {
     it('redirects the user without the permission to the forbidden page', async () => {
         vi.mocked(get).mockResolvedValue(stock);
 
-        await renderServer(
-            <StockUpdatePage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />,
-        );
+        await expect(
+            renderServer(<StockUpdatePage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />),
+        ).rejects.toThrow('NEXT_REDIRECT');
 
         expect(redirect).toHaveBeenCalledWith('/common/forbidden');
     });
