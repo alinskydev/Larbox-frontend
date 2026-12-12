@@ -28,6 +28,8 @@ npm run build        # production build
 npx tsc --noEmit     # type check
 npm test             # Vitest once
 npm run coverage     # Vitest with coverage, fails below 90 %
+npm run format       # Prettier over the project
+npm run format:check # Prettier check without changes
 npm run e2e          # Playwright against the real backend
 ```
 

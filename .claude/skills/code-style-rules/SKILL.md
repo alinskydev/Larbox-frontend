@@ -5,7 +5,7 @@ description: Mandatory code style for every TypeScript/TSX file of larbox-fronte
 
 # Code Style Rules
 
-Main principle: simplicity and readability. A backend developer must understand any file at first glance. Minimum entities, minimum packages: at runtime only `next`, `react`, `react-dom`, never add a package.
+Main principle: simplicity and readability. A backend developer must understand any file at first glance. Minimum entities, minimum packages: at runtime only `next`, `react`, `react-dom`, never add a package. The only exception are dev tools agreed with the user (`prettier`, test packages); they never reach the build.
 Canonical: `src/lib/utils/actions.ts`, `src/components/inputs/RowsInput.tsx`, `src/app/(panel)/admin/company/subscription/page.tsx`.
 
 ## Rules
@@ -29,5 +29,5 @@ Canonical: `src/lib/utils/actions.ts`, `src/components/inputs/RowsInput.tsx`, `s
 
 ## Checks after a change
 - `npx tsc --noEmit`: `strict`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `isolatedDeclarations`.
-- Prettier by `.prettierrc` (120 columns, 4 spaces, single quotes, trailing commas). It is not installed in the project, use the copy of the VS Code extension: `node ~/.vscode/extensions/esbenp.prettier-vscode-*/node_modules/prettier/bin/prettier.cjs --write <files>`.
+- Prettier by `.prettierrc` (120 columns, 4 spaces, single quotes, trailing commas). It is a dev dependency with an exact version (the VS Code extension uses it too): `npx prettier --write <files>` after a change, `npm run format:check` for the whole project; `.prettierignore` skips `*.md` and `package-lock.json`.
 - Never run tests yourself (Vitest or Playwright, they take too long): tell the user which files to run and what to look at.

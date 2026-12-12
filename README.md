@@ -12,6 +12,8 @@ The code is in `src/`: pages in `app/`, shared components in `components/`, `con
 
 Production: `npm run build`, then `npm run start`.
 
+Formatting: Prettier from `devDependencies` with `.prettierrc`, `npm run format` formats the project, `npm run format:check` only checks it.
+
 ## Unit tests
 
 Vitest, tests are in `tests/unit/` and repeat the structure of `src/`: `src/lib/utils/query.ts` → `tests/unit/lib/utils/query.test.ts`, `src/components/inputs/DateInput.tsx` → `tests/unit/components/inputs/DateInput.test.tsx`. `npm test` runs them once, `npx vitest` watches the changes, `npm run coverage` also shows the covered lines and branches in the terminal and in `coverage/index.html` and fails below 90% of lines, functions, branches or statements.
