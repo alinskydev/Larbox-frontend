@@ -1,4 +1,5 @@
 import type { Model } from '@/lib/models/base';
+import type { User } from '@/lib/models/user';
 
 export interface StoreHttpLog extends Model {
     id: number;
@@ -12,4 +13,6 @@ export interface StoreHttpLog extends Model {
     additional: object;
     ip: string | null;
     created_at: string;
+
+    creator?: User;
 }

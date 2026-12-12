@@ -12,7 +12,7 @@ import { get } from '@/lib/utils/api';
 export default async function StoreHttpLogShowPage({ params, searchParams }: PageProps): Promise<ReactNode> {
     const url = 'admin/history/store-http-log';
     const { id } = await params;
-    const log = await get<StoreHttpLog>(`${url}/${id}`, await searchParams);
+    const log = await get<StoreHttpLog>(`${url}/${id}`, { ...(await searchParams), 'with[]': ['creator.profile'] });
 
     return (
         <>
@@ -32,7 +32,7 @@ export default async function StoreHttpLogShowPage({ params, searchParams }: Pag
                     <TextValue value={log.company_id} />
                 </ResourceField>
                 <ResourceField name="creator_id">
-                    <TextValue value={log.creator_id} />
+                    <TextValue value={log.creator?.profile?.full_name || log.creator?.username} />
                 </ResourceField>
                 <ResourceField name="ip">
                     <TextValue value={log.ip} />

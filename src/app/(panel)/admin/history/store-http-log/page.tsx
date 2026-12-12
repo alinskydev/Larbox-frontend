@@ -24,7 +24,7 @@ export default async function StoreHttpLogIndexPage({ searchParams }: PageProps)
     const url = 'admin/history/store-http-log';
     const params = await searchParams;
     const [logs, dictionary] = await Promise.all([
-        get<Paginated<StoreHttpLog>>(url, params),
+        get<Paginated<StoreHttpLog>>(url, { ...params, 'with[]': ['creator.profile'] }),
         get<{ enums: { request_paths: { store: Record<string, string> } } }>('admin/history/dictionary'),
     ]);
 
@@ -57,7 +57,9 @@ export default async function StoreHttpLogIndexPage({ searchParams }: PageProps)
                     'request_path': (log) => <TextValue value={log.request_path} />,
                     'response_status': (log) => <TextValue value={log.response_status} />,
                     'company_id': (log) => <TextValue value={log.company_id} />,
-                    'creator_id': (log) => <TextValue value={log.creator_id} />,
+                    'creator_id': (log) => (
+                        <TextValue value={log.creator?.profile?.full_name || log.creator?.username} />
+                    ),
                     'ip': (log) => <TextValue value={log.ip} />,
                     'created_at': (log) => <DateTimeValue value={log.created_at} />,
                 }}

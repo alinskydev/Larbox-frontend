@@ -14,6 +14,7 @@ const logs = {
             response_status: 200,
             company_id: 1,
             creator_id: 2,
+            creator: { username: 'director@local.host', profile: { full_name: 'Valiev Ali' } },
             ip: '127.0.0.1',
             created_at: '2026-12-09 10:00:00',
         },
@@ -36,11 +37,16 @@ describe('Admin store http log index page', () => {
             />,
         );
 
-        expect(get).toHaveBeenCalledWith('admin/history/store-http-log', { 'filter.request_path': 'product/create' });
+        expect(get).toHaveBeenCalledWith('admin/history/store-http-log', {
+            'filter.request_path': 'product/create',
+            'with[]': ['creator.profile'],
+        });
         expect(get).toHaveBeenCalledWith('admin/history/dictionary');
         expect(screen.getByRole('option', { name: 'product_list' })).toHaveValue('product/list');
         expect(screen.getByLabelText('request_path')).toHaveValue('product/create');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('product/create20012127.0.0.109.12.2026 10:00:00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent(
+            'product/create2001Valiev Ali127.0.0.109.12.2026 10:00:00',
+        );
     });
 
     it('shows the link to the log with its date to the superadmin', async () => {
