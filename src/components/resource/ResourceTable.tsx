@@ -14,7 +14,7 @@ export default async function ResourceTable<T extends Model>({
     columns,
     actions,
 }: TableProps<T>): Promise<ReactNode> {
-    const deletedClass = 'text-gray-500 line-through';
+    const deletedClass = 'text-gray-600 line-through';
     const __ = await getTranslator();
 
     return (

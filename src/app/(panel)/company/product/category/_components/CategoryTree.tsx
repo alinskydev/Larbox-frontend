@@ -15,7 +15,7 @@ export default function CategoryTree({ url, categories }: Props): ReactNode {
             {categories.map((category) => (
                 <li key={category.id} className="space-y-2">
                     {category.is_deleted ? (
-                        <span className="text-gray-500 line-through">{category.localized_name}</span>
+                        <span className="text-gray-600 line-through">{category.localized_name}</span>
                     ) : (
                         <LinkValue value={category.localized_name} href={`/${url}/${category.id}/show`} />
                     )}

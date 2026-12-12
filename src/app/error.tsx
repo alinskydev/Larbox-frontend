@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
 import { useLocale } from '@/components/providers/LocaleProvider';
 
@@ -18,9 +19,9 @@ export default function ErrorPage({ error, retry }: Props): ReactNode {
         <main className="grid min-h-screen place-content-center gap-3 p-8 text-center">
             <PageHeader title={__('Не удалось загрузить страницу')} />
             {digest && !isHash && <p className="text-gray-600">{__(digest)}</p>}
-            <button type="button" className="font-medium text-teal-700 hover:underline" onClick={retry}>
+            <Button type="button" color="link" className="justify-self-center" onClick={retry}>
                 {__('Попробовать снова')}
-            </button>
+            </Button>
         </main>
     );
 }
