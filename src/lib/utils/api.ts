@@ -25,7 +25,8 @@ export async function request<T>(
     };
 
     const startedAt = Date.now();
-    const response = await fetch(`${apiUrl}/${url}`, { method, headers, body }).catch(() => null);
+    const signal = AbortSignal.timeout(120 * 1000);
+    const response = await fetch(`${apiUrl}/${url}`, { method, headers, body, signal }).catch(() => null);
 
     if (!response) return { ok: false, status: 0, data: { message: 'Нет связи с сервером' } };
 

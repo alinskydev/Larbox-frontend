@@ -27,6 +27,7 @@ describe('request', () => {
         expect(fetch).toHaveBeenCalledWith(`${apiUrl}/admin/company/company`, {
             method: 'POST',
             body,
+            signal: expect.any(AbortSignal),
             headers: {
                 Accept: 'application/json',
                 'Accept-Language': 'en',
@@ -89,6 +90,18 @@ describe('request', () => {
             status: 0,
             data: { message: 'Нет связи с сервером' },
         });
+    });
+
+    it('stops waiting for the server after 120 seconds with the connection error', async () => {
+        const timeout = vi.spyOn(AbortSignal, 'timeout');
+        vi.spyOn(globalThis, 'fetch').mockRejectedValue(new DOMException('Timeout', 'TimeoutError'));
+
+        expect(await request('GET', 'common/system')).toEqual({
+            ok: false,
+            status: 0,
+            data: { message: 'Нет связи с сервером' },
+        });
+        expect(timeout).toHaveBeenCalledWith(120000);
     });
 });
 
