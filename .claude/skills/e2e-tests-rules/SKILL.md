@@ -19,6 +19,7 @@ Canonical: `tests/e2e/company.spec.ts`.
 - Data: only seeded records; created records have unique names (`` `Company E2E ${Date.now()}` ``); a test never depends on data of another test and never changes seeded records that other tests read. Failed sign-in checks use a unique unknown username, never a seeded user.
 - Never assert backend data sets or backend message texts; the UI toast `Изменения сохранены` and the redirect URL are fine.
 - Locators: `page.getByLabel('<field name>', { exact: true })` (labels are field names), `getByRole('button', { name: 'Сохранить' })`, `getByRole('option', { name, exact: true })`, `getByTitle('Изменить')`, `getByRole('row', { name })`.
+- Waiting only with web-first assertions (`await expect(page.getByRole('navigation')).toBeVisible()`, `await expect(page).toHaveURL(...)`), never `waitForLoadState('networkidle')` or `waitForTimeout`.
 - `test('<Sentence in English>')` (`'Creating a company shows a toast and the company in the list'`), `setup('Sign in: <role>')`.
 - Never run backend commands from the frontend or the tests (`larbox:migrate`, `cache:clear`): the user resets the backend DB and cache.
 - Never run `npm run e2e` / `npx playwright test` yourself. Check `tsc` and Prettier, then tell the user: `npx playwright test tests/e2e/<file>` or `-g "<title>"`, the report is in `playwright-report/`.
