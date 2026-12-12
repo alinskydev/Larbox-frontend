@@ -2,10 +2,10 @@ import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import CompanyIndexPage from '@/app/(panel)/admin/company/company/page';
 import UserProvider from '@/components/providers/UserProvider';
-import { renderServer } from '@tests/unit/server';
-import { createUser } from '@tests/unit/user';
 import { searchRecords } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
 
 const companies = {
     data: [

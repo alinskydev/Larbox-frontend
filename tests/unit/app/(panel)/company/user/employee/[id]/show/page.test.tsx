@@ -2,9 +2,9 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import EmployeeShowPage from '@/app/(panel)/company/user/employee/[id]/show/page';
 import UserProvider from '@/components/providers/UserProvider';
+import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { get } from '@/lib/utils/api';
 
 const employee = {
     id: 4,

@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import ResetPasswordCompletePage from '@/app/common/auth/reset-password/complete/page';
 import { apiUrl } from '@/lib/config/app';
-import { renderServer } from '@tests/unit/server';
 import { saveToken } from '@/lib/utils/actions';
+import { renderServer } from '@tests/unit/server';
 
 describe('Reset password complete page', () => {
     it('changes the password, signs in and opens the home page', async () => {

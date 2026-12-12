@@ -4,10 +4,10 @@ import { redirect, useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import SaleReturnPage from '@/app/(panel)/company/trade/sale/[id]/return/page';
 import UserProvider from '@/components/providers/UserProvider';
-import { renderServer } from '@tests/unit/server';
-import { createUser } from '@tests/unit/user';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
 
 const sale = {
     id: 1,

@@ -2,8 +2,8 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import RecordActionShowPage from '@/app/(panel)/company/audit/record-action/[id]/show/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
-import { renderServer } from '@tests/unit/server';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
 
 const recordAction = {
     id: 1,

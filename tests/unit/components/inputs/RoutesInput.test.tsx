@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import RoutesInput from '@/components/inputs/RoutesInput';
 import FormScope from '@/components/form/FormScope';
+import RoutesInput from '@/components/inputs/RoutesInput';
 
 const routes = {
     company: {

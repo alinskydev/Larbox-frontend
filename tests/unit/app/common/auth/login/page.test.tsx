@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import LoginPage from '@/app/common/auth/login/page';
 import { apiUrl } from '@/lib/config/app';
-import { renderServer } from '@tests/unit/server';
 import { saveToken } from '@/lib/utils/actions';
+import { renderServer } from '@tests/unit/server';
 
 describe('Login page', () => {
     it('signs in and opens the home page', async () => {

@@ -4,8 +4,8 @@ import { usePathname } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import Sidebar from '@/components/layout/Sidebar';
 import UserProvider from '@/components/providers/UserProvider';
-import { createUser } from '@tests/unit/user';
 import { logout, setLocale } from '@/lib/utils/actions';
+import { createUser } from '@tests/unit/user';
 
 vi.mock('@/lib/config/menu', () => ({
     menu: { 'admin/company/company': 'Компании', 'admin/company/subscription': 'Уровни подписки' },

@@ -2,9 +2,9 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import CategoryIndexPage from '@/app/(panel)/company/product/category/page';
 import UserProvider from '@/components/providers/UserProvider';
+import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { get } from '@/lib/utils/api';
 
 const categories = {
     data: [{ id: 3, full_localized_name: 'Shoes | Boots', created_at: '2026-12-09 10:00:00' }],

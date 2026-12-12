@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import UserCreatePage from '@/app/(panel)/admin/user/user/create/page';
-import { renderServer } from '@tests/unit/server';
 import { sendRequest } from '@/lib/utils/actions';
+import { renderServer } from '@tests/unit/server';
 
 vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { children: ReactNode }) => children }));
 

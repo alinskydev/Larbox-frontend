@@ -5,9 +5,9 @@ import { describe, expect, it, vi } from 'vitest';
 import ProductExcelImportPage from '@/app/(panel)/company/product/product/excel-import/page';
 import ToastProvider from '@/components/providers/ToastProvider';
 import UserProvider from '@/components/providers/UserProvider';
+import { downloadFile, sendRequest } from '@/lib/utils/actions';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { downloadFile, sendRequest } from '@/lib/utils/actions';
 
 describe('Company product excel import page', () => {
     it('sends the file, tells that the import is started and returns to the list', async () => {

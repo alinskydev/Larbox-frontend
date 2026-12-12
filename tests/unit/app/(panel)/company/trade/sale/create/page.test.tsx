@@ -5,9 +5,9 @@ import { describe, expect, it, vi } from 'vitest';
 import SaleCreatePage from '@/app/(panel)/company/trade/sale/create/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
 import UserProvider from '@/components/providers/UserProvider';
+import { sendRequest } from '@/lib/utils/actions';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { sendRequest } from '@/lib/utils/actions';
 
 const enums = { Trade: { SaleTransactionPaymentType: { cash: 'Наличные', card: 'Карта' } } };
 

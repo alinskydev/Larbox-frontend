@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import ProfileIndexPage from '@/app/(panel)/common/user/profile/page';
-import { renderServer } from '@tests/unit/server';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
 
 describe('Common profile index page', () => {
     it('fills the form from the profile and saves it', async () => {

@@ -3,10 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import UserShowPage from '@/app/(panel)/admin/user/user/[id]/show/page';
 import UserProvider from '@/components/providers/UserProvider';
-import { renderServer } from '@tests/unit/server';
-import { createUser } from '@tests/unit/user';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
 
 const user = {
     id: 4,

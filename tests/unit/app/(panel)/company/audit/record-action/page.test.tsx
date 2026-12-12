@@ -3,9 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import RecordActionIndexPage from '@/app/(panel)/company/audit/record-action/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
 import UserProvider from '@/components/providers/UserProvider';
+import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { get } from '@/lib/utils/api';
 
 const recordActions = {
     data: [

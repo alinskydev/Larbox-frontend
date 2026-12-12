@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import UserProvider from '@/components/providers/UserProvider';
 import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
-import { createUser } from '@tests/unit/user';
 import { sendRequest } from '@/lib/utils/actions';
+import { createUser } from '@tests/unit/user';
 
 const user = createUser(['admin.company.company.delete']);
 

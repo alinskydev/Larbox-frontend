@@ -2,8 +2,8 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import SaleTransactionShowPage from '@/app/(panel)/company/trade/sale-transaction/[id]/show/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
-import { renderServer } from '@tests/unit/server';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
 
 const enums = {
     Trade: {

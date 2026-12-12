@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import NotificationCreatePage from '@/app/(panel)/admin/user/notification/create/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
-import { renderServer } from '@tests/unit/server';
 import { sendRequest } from '@/lib/utils/actions';
+import { renderServer } from '@tests/unit/server';
 
 const enums = {
     User: {

@@ -4,10 +4,10 @@ import { describe, expect, it, vi } from 'vitest';
 import PurchaseShowPage from '@/app/(panel)/company/trade/purchase/[id]/show/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
 import UserProvider from '@/components/providers/UserProvider';
-import { renderServer } from '@tests/unit/server';
-import { createUser } from '@tests/unit/user';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
 
 const enums = { Trade: { PurchaseStatus: { pending: 'Ожидает' } } };
 

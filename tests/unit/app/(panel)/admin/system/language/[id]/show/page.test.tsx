@@ -2,9 +2,9 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import LanguageShowPage from '@/app/(panel)/admin/system/language/[id]/show/page';
 import UserProvider from '@/components/providers/UserProvider';
+import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { get } from '@/lib/utils/api';
 
 const language = { id: 1, name: 'English', code: 'en', is_active: true, is_main: false };
 

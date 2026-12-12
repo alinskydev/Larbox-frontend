@@ -5,9 +5,9 @@ import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import RoleCreatePage from '@/app/(panel)/admin/user/role/create/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
-import { renderServer } from '@tests/unit/server';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
 
 vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { children: ReactNode }) => children }));
 

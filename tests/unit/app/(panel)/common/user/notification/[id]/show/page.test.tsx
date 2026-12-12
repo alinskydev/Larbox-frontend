@@ -2,9 +2,9 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import NotificationShowPage from '@/app/(panel)/common/user/notification/[id]/show/page';
-import { renderServer } from '@tests/unit/server';
 import { downloadFile } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
 
 describe('Common notification show page', () => {
     it('requests the notification and shows it', async () => {

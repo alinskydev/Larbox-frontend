@@ -3,9 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import NotificationIndexPage from '@/app/(panel)/common/user/notification/page';
-import { renderServer } from '@tests/unit/server';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
 
 const notifications = {
     data: [{ id: 1, type: 'message', text: 'Text 1', is_seen: false, created_at: '2026-12-09 10:00:00' }],

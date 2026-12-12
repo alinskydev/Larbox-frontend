@@ -5,10 +5,10 @@ import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import RoleCreatePage from '@/app/(panel)/company/user/role/create/page';
 import UserProvider from '@/components/providers/UserProvider';
-import { renderServer } from '@tests/unit/server';
-import { createUser } from '@tests/unit/user';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
+import { createUser } from '@tests/unit/user';
 
 vi.mock('@/components/form/FormSection', () => ({ default: ({ children }: { children: ReactNode }) => children }));
 

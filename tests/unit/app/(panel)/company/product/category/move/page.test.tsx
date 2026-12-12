@@ -4,9 +4,9 @@ import { redirect, useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import CategoryMovePage from '@/app/(panel)/company/product/category/move/page';
 import UserProvider from '@/components/providers/UserProvider';
+import { searchRecords, sendRequest } from '@/lib/utils/actions';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { searchRecords, sendRequest } from '@/lib/utils/actions';
 
 describe('Company category move page', () => {
     it('moves the chosen category and returns to the tree', async () => {

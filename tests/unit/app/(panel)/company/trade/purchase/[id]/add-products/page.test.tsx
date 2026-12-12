@@ -4,9 +4,9 @@ import { redirect, useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import PurchaseAddProductsPage from '@/app/(panel)/company/trade/purchase/[id]/add-products/page';
 import UserProvider from '@/components/providers/UserProvider';
+import { sendRequest } from '@/lib/utils/actions';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { sendRequest } from '@/lib/utils/actions';
 
 describe('Company purchase add products page', () => {
     it('sends the rows of the products and returns to the purchase', async () => {

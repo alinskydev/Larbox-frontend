@@ -3,9 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import PurchaseIndexPage from '@/app/(panel)/company/trade/purchase/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
 import UserProvider from '@/components/providers/UserProvider';
+import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { get } from '@/lib/utils/api';
 
 const enums = { Trade: { PurchaseStatus: { pending: 'Ожидает', completed: 'Завершено' } } };
 

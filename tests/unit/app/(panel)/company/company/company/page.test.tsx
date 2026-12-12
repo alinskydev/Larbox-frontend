@@ -2,9 +2,9 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import CompanyIndexPage from '@/app/(panel)/company/company/company/page';
 import UserProvider from '@/components/providers/UserProvider';
+import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { get } from '@/lib/utils/api';
 
 const companies = {
     data: [{ id: 1, name: 'Larbox', address: 'Tashkent', director: { username: 'director@local.host' } }],

@@ -1,8 +1,8 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import StockProductShowPage from '@/app/(panel)/company/stock/product/[id]/show/page';
-import { renderServer } from '@tests/unit/server';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
 
 const product = {
     id: 1,

@@ -2,9 +2,9 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import LanguageIndexPage from '@/app/(panel)/admin/system/language/page';
 import UserProvider from '@/components/providers/UserProvider';
+import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { get } from '@/lib/utils/api';
 
 const languages = {
     data: [{ id: 1, name: 'English', code: 'en', is_active: true, is_main: false, created_at: '2026-12-09 10:00:00' }],

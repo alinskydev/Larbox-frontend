@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers';
-import { defaultLocale, languages, type Locale } from '@/lib/config/app';
 import en from '@/lang/en.json';
 import uz from '@/lang/uz.json';
+import { defaultLocale, languages, type Locale } from '@/lib/config/app';
 import { type Replacements, replacePlaceholders } from '@/lib/utils/data';
 
 export async function getLocale(): Promise<Locale> {

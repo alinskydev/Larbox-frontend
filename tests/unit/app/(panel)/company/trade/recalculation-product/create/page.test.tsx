@@ -4,9 +4,9 @@ import { redirect, useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import RecalculationProductCreatePage from '@/app/(panel)/company/trade/recalculation-product/create/page';
 import UserProvider from '@/components/providers/UserProvider';
+import { sendRequest } from '@/lib/utils/actions';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { sendRequest } from '@/lib/utils/actions';
 
 describe('Company recalculation product create page', () => {
     it('creates the recalculation and returns to the list', async () => {

@@ -3,9 +3,9 @@ import { describe, expect, it, vi } from 'vitest';
 import SaleIndexPage from '@/app/(panel)/company/trade/sale/page';
 import LocaleProvider from '@/components/providers/LocaleProvider';
 import UserProvider from '@/components/providers/UserProvider';
+import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { get } from '@/lib/utils/api';
 
 const enums = { Trade: { SaleStatus: { completed: 'Завершено', fully_cancelled: 'Полностью отменено' } } };
 

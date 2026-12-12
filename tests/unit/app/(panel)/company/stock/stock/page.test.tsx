@@ -2,9 +2,9 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import StockIndexPage from '@/app/(panel)/company/stock/stock/page';
 import UserProvider from '@/components/providers/UserProvider';
+import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { get } from '@/lib/utils/api';
 
 const stocks = {
     data: [{ id: 1, name: 'Main', product_quantity: '4.200', created_at: '2026-12-09 10:00:00' }],

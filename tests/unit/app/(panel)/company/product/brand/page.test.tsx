@@ -2,9 +2,9 @@ import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import BrandIndexPage from '@/app/(panel)/company/product/brand/page';
 import UserProvider from '@/components/providers/UserProvider';
+import { get } from '@/lib/utils/api';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
-import { get } from '@/lib/utils/api';
 
 const brands = {
     data: [{ id: 1, name: 'Brand 1', image_thumbs: [], created_at: '2026-12-09 10:00:00', is_deleted: false }],

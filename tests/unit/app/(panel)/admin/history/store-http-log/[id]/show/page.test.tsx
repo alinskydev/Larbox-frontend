@@ -1,8 +1,8 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import StoreHttpLogShowPage from '@/app/(panel)/admin/history/store-http-log/[id]/show/page';
-import { renderServer } from '@tests/unit/server';
 import { get } from '@/lib/utils/api';
+import { renderServer } from '@tests/unit/server';
 
 const log = {
     id: 1,
