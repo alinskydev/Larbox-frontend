@@ -28,23 +28,16 @@ describe('Company brand index page', () => {
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('Brand 109.12.2026 10:00:00');
     });
 
-    it('shows the create button, the name input and the row actions by the permissions', async () => {
+    it('shows the create button and the row actions by the permissions', async () => {
         vi.mocked(get).mockResolvedValue(brands);
 
         await renderServer(
-            <UserProvider
-                user={createUser([
-                    'company.product.brand.create',
-                    'company.product.brand.update',
-                    'company.product.brand.set-name',
-                ])}
-            >
+            <UserProvider user={createUser(['company.product.brand.create', 'company.product.brand.update'])}>
                 <BrandIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
             </UserProvider>,
         );
 
         expect(screen.getByRole('link', { name: 'Добавить' })).toHaveAttribute('href', '/company/product/brand/create');
-        expect(screen.getAllByLabelText('name')[1]).toHaveValue('Brand 1');
         expect(screen.getByTitle('Изменить')).toHaveAttribute('href', '/company/product/brand/1/update');
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
     });

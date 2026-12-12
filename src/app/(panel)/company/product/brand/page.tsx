@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import BrandNameValue from '@/app/(panel)/company/product/brand/_components/BrandNameValue';
 import Can from '@/components/access/Can';
 import Button from '@/components/elements/Button';
 import PageHeader from '@/components/elements/PageHeader';
@@ -14,6 +13,7 @@ import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import ImagesValue from '@/components/values/ImagesValue';
+import TextValue from '@/components/values/TextValue';
 import type { Brand } from '@/lib/models/product';
 import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
@@ -51,7 +51,7 @@ export default async function BrandIndexPage({ searchParams }: PageProps): Promi
                 records={brands.data}
                 columns={{
                     'image': (brand) => <ImagesValue value={toArray(brand.image_thumbs)} path="scaleDown_100.raw" />,
-                    'name': (brand) => <BrandNameValue url={url} brand={brand} />,
+                    'name': (brand) => <TextValue value={brand.name} />,
                     'created_at': (brand) => <DateTimeValue value={brand.created_at} />,
                 }}
                 actions={(brand) => (
