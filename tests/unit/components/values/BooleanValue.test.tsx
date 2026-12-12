@@ -14,4 +14,10 @@ describe('BooleanValue', () => {
 
         expect(screen.getByText('Нет')).toBeInTheDocument();
     });
+
+    it('renders nothing without a value', async () => {
+        const { container } = render(await BooleanValue({ value: null }));
+
+        expect(container).toBeEmptyDOMElement();
+    });
 });
