@@ -7,5 +7,5 @@ export default async function LocalizedValue({ value }: ValueProps<Record<string
 
     if (!value?.[locale]) return null;
 
-    return value[locale];
+    return <span className="whitespace-pre-wrap">{value[locale]}</span>;
 }

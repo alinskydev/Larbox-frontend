@@ -28,7 +28,7 @@ describe('Company stock index page', () => {
         });
         expect(screen.getByLabelText('name')).toHaveValue('Ma');
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/stock/stock');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Main4.2009.12.2026 10:00:00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Main4.2009.12.2026 10:00:00');
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Ma&page=2');
     });

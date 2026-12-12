@@ -37,8 +37,9 @@ describe('Company employee index page', () => {
         });
         expect(screen.getByLabelText('full_name')).toHaveValue('Vali');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent(
-            'employee_1@local.hostValiev AliManager998030000001Larbox09.12.2026 10:00:00',
+            '4employee_1@local.hostValiev AliManager998030000001Larbox09.12.2026 10:00:00',
         );
+        expect(screen.getByRole('link', { name: '998030000001' })).toHaveAttribute('href', 'tel:+998030000001');
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.full_name=Vali&page=2');

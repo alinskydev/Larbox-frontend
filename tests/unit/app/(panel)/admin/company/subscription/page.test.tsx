@@ -24,7 +24,7 @@ describe('Admin subscription index page', () => {
 
         expect(get).toHaveBeenCalledWith('admin/company/subscription', { 'filter.name': 'Prem' });
         expect(screen.getByLabelText('name')).toHaveValue('Prem');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('PremiumFor big companies09.12.2026 10:00:00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1PremiumFor big companies09.12.2026 10:00:00');
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Prem&page=2');
     });
 

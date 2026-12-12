@@ -95,6 +95,7 @@ export default async function PurchaseShowPage({ params }: PageProps): Promise<R
             <ResourceTable
                 records={purchase.products ?? []}
                 columns={{
+                    id: (product) => <TextValue value={product.id} />,
                     product_id: (product) => <TextValue value={product.product?.full_name} />,
                     quantity: (product) => <NumberValue value={product.quantity} decimals={2} />,
                     purchase_price: (product) => <NumberValue value={product.purchase_price} decimals={2} />,

@@ -10,6 +10,7 @@ import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import LocalizedValue from '@/components/values/LocalizedValue';
+import TextValue from '@/components/values/TextValue';
 import type { Option } from '@/lib/models/product';
 import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
@@ -52,6 +53,7 @@ export default async function OptionIndexPage({ searchParams }: PageProps): Prom
             <ResourceTable
                 records={options.data}
                 columns={{
+                    id: (option) => <TextValue value={option.id} />,
                     name: (option) => <LocalizedValue value={option.name} />,
                     specification_id: (option) => <LocalizedValue value={option.specification?.name} />,
                     created_at: (option) => <DateTimeValue value={option.created_at} />,

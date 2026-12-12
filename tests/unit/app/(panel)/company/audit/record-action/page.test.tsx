@@ -44,7 +44,7 @@ describe('Company record action index page', () => {
         });
         expect(screen.getByLabelText('auditable_type')).toHaveValue('product');
         expect(screen.getByLabelText('type')).toHaveValue('create');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Создание5John Smith09.12.2026 10:00:00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Создание5John Smith09.12.2026 10:00:00');
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
             'filter.auditable_type=product&filter.type=create&page=2',
         );

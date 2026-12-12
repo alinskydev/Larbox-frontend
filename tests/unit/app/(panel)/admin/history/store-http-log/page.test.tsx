@@ -45,7 +45,7 @@ describe('Admin store http log index page', () => {
         expect(screen.getByRole('option', { name: 'product_list' })).toHaveValue('product/list');
         expect(screen.getByLabelText('request_path')).toHaveValue('product/create');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent(
-            'product/create2001Valiev Ali127.0.0.109.12.2026 10:00:00',
+            '1product/create2001Valiev Ali127.0.0.109.12.2026 10:00:00',
         );
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
             'filter.request_path=product%2Fcreate&page=2',

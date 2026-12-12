@@ -66,12 +66,13 @@ export default async function EmployeeIndexPage({ searchParams }: PageProps): Pr
             <ResourceTable
                 records={employees.data}
                 columns={{
+                    id: (employee) => <TextValue value={employee.id} />,
                     username: (employee) => (
                         <LinkValue value={employee.username} href={`mailto:${employee.username}`} />
                     ),
                     'profile.full_name': (employee) => <TextValue value={employee.profile?.full_name} />,
                     'profile.position': (employee) => <TextValue value={employee.profile?.position} />,
-                    phone: (employee) => <TextValue value={employee.phone} />,
+                    phone: (employee) => <LinkValue value={employee.phone} href={`tel:+${employee.phone}`} />,
                     company_id: (employee) => <TextValue value={employee.company?.name} />,
                     created_at: (employee) => <DateTimeValue value={employee.created_at} />,
                 }}

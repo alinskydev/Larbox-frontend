@@ -27,7 +27,7 @@ describe('Company index page', () => {
             'with[]': ['parent', 'subscription', 'director.profile'],
         });
         expect(screen.getByLabelText('Головные и дочерние')).toHaveValue('0');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('LarboxTashkentdirector@local.host');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1LarboxTashkentdirector@local.host');
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
         expect(screen.queryByTitle('Изменить')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.is_root=0&page=2');

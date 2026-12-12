@@ -46,8 +46,8 @@ export default async function StoreHttpLogIndexPage({ searchParams }: PageProps)
                     urlField="value"
                     urlFallbackField="username"
                 />
-                <DateTimeInput name="filter.created_at.0" label="Дата от" />
-                <DateTimeInput name="filter.created_at.1" label="Дата до" />
+                <DateTimeInput name="filter.created_at.0" label="Дата создания с" />
+                <DateTimeInput name="filter.created_at.1" label="Дата создания по" />
                 <TextInput name="filter.product_create___name" label="Название товара" />
                 <TextInput name="filter.product_create___brand_name" label="Название бренда" />
                 <Button>{__('Найти')}</Button>
@@ -59,6 +59,7 @@ export default async function StoreHttpLogIndexPage({ searchParams }: PageProps)
             <ResourceTable
                 records={logs.data}
                 columns={{
+                    id: (log) => <TextValue value={log.id} />,
                     request_path: (log) => <TextValue value={log.request_path} />,
                     response_status: (log) => <TextValue value={log.response_status} />,
                     company_id: (log) => <TextValue value={log.company_id} />,

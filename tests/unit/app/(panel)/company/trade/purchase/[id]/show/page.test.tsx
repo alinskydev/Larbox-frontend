@@ -50,7 +50,7 @@ describe('Company purchase show page', () => {
         expect(screen.getByText('Ожидает')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Milk2.001,000.001,500.00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('3Milk2.001,000.001,500.00');
         expect(screen.queryByRole('button', { name: 'Завершить оприходование' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Убрать')).not.toBeInTheDocument();
     });

@@ -47,7 +47,7 @@ describe('Company stock product index page', () => {
             'value',
         );
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/stock/product');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('MainMilk31,000.001.20');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1MainMilk31,000.001.20');
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.stock_id=1&page=2');
     });

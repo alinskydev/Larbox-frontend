@@ -44,6 +44,7 @@ export default async function StockProductIndexPage({ searchParams }: PageProps)
             <ResourceTable
                 records={products.data}
                 columns={{
+                    id: (product) => <TextValue value={product.id} />,
                     stock_id: (product) => <TextValue value={product.stock?.name} />,
                     product_id: (product) => <TextValue value={product.product?.full_name} />,
                     batch_id: (product) => <TextValue value={product.batch_id} />,

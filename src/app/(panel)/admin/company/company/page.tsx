@@ -73,6 +73,7 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
             <ResourceTable
                 records={companies.data}
                 columns={{
+                    id: (company) => <TextValue value={company.id} />,
                     logo: (company) => <ImageValue value={company.logo} />,
                     name: (company) => <TextValue value={company.name} />,
                     parent_id: (company) => <TextValue value={company.parent?.name} />,

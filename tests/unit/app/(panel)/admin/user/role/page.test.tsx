@@ -32,7 +32,7 @@ describe('Admin role index page', () => {
 
         expect(get).toHaveBeenCalledWith('admin/user/role', { 'filter.name': 'Adm' });
         expect(screen.getByLabelText('name')).toHaveValue('Adm');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Admin 1adminDescription 109.12.2026 10:00:00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Admin 1adminDescription 109.12.2026 10:00:00');
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Adm&page=2');

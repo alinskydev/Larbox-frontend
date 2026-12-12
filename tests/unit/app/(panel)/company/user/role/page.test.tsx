@@ -24,7 +24,7 @@ describe('Company role index page', () => {
 
         expect(get).toHaveBeenCalledWith('company/user/role', { 'filter.name': 'Emp' });
         expect(screen.getByLabelText('name')).toHaveValue('Emp');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Employee 1Sales09.12.2026 10:00:00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('4Employee 1Sales09.12.2026 10:00:00');
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Emp&page=2');
     });

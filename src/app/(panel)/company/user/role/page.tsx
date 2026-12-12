@@ -54,6 +54,7 @@ export default async function RoleIndexPage({ searchParams }: PageProps): Promis
             <ResourceTable
                 records={roles.data}
                 columns={{
+                    id: (role) => <TextValue value={role.id} />,
                     name: (role) => <TextValue value={role.name} />,
                     description: (role) => <LongTextValue value={role.description} />,
                     created_at: (role) => <DateTimeValue value={role.created_at} />,

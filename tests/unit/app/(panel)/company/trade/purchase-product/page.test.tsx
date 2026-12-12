@@ -33,7 +33,7 @@ describe('Company purchase product index page', () => {
             'href',
             '/company/trade/purchase-product',
         );
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Milk2.001,000.001,500.00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('31Milk2.001,000.001,500.00');
         expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/purchase/1/show');
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.purchase_id=1&page=2');

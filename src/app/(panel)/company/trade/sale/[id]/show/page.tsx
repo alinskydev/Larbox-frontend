@@ -64,6 +64,7 @@ export default async function SaleShowPage({ params }: PageProps): Promise<React
             <ResourceTable
                 records={sale.products ?? []}
                 columns={{
+                    id: (product) => <TextValue value={product.id} />,
                     product_id: (product) => <TextValue value={product.product_snapshot.full_name} />,
                     sale_price: (product) => <NumberValue value={product.sale_price} decimals={2} />,
                     sold_quantity: (product) => <NumberValue value={product.sold_quantity} decimals={2} />,

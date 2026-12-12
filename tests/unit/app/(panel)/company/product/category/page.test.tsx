@@ -24,7 +24,7 @@ describe('Company category index page', () => {
 
         expect(get).toHaveBeenCalledWith('company/product/category', { 'filter.name': 'Boo' });
         expect(screen.getByLabelText('name')).toHaveValue('Boo');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Shoes | Boots09.12.2026 10:00:00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('3Shoes | Boots09.12.2026 10:00:00');
         expect(screen.queryByRole('link', { name: 'Дерево категорий' })).not.toBeInTheDocument();
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Boo&page=2');

@@ -44,7 +44,7 @@ describe('Company sale show page', () => {
         expect(screen.getByText('Частично отменено')).toBeInTheDocument();
         expect(screen.getByText('Main')).toBeInTheDocument();
         expect(screen.getByText('director@local.host')).toBeInTheDocument();
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('Milk 1 L1,400.002.001.00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('7Milk 1 L1,400.002.001.00');
         expect(screen.queryByRole('link', { name: 'Транзакции' })).not.toBeInTheDocument();
         expect(screen.queryByRole('link', { name: 'Возврат' })).not.toBeInTheDocument();
     });

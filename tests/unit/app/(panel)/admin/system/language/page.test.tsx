@@ -25,7 +25,7 @@ describe('Admin language index page', () => {
         expect(get).toHaveBeenCalledWith('admin/system/language', { 'filter.search': 'en', 'filter.is_active': '1' });
         expect(screen.getByLabelText('Название или код')).toHaveValue('en');
         expect(screen.getByLabelText('is_active')).toHaveValue('1');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('EnglishenДаНет09.12.2026 10:00:00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1EnglishenДаНет09.12.2026 10:00:00');
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(
             'filter.search=en&filter.is_active=1&page=2',
         );

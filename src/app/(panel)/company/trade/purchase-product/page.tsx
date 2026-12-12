@@ -46,6 +46,7 @@ export default async function PurchaseProductIndexPage({ searchParams }: PagePro
             <ResourceTable
                 records={products.data}
                 columns={{
+                    id: (product) => <TextValue value={product.id} />,
                     purchase_id: (product) => (
                         <LinkValue
                             value={product.purchase_id}

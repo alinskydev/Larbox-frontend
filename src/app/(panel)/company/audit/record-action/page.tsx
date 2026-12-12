@@ -38,8 +38,8 @@ export default async function RecordActionIndexPage({ searchParams }: PageProps)
                 />
                 <TextInput name="filter.auditable_id" type="number" />
                 <EnumSelectInput name="filter.type" module="Audit" enumName="RecordActionType" emptyText="Все" />
-                <DateInput name="filter.created_at.0" label="Дата от" />
-                <DateInput name="filter.created_at.1" label="Дата до" />
+                <DateInput name="filter.created_at.0" label="Дата создания с" />
+                <DateInput name="filter.created_at.1" label="Дата создания по" />
                 <Button>{__('Найти')}</Button>
                 <Button href={`/${url}`} color="link">
                     {__('Сбросить')}
@@ -49,6 +49,7 @@ export default async function RecordActionIndexPage({ searchParams }: PageProps)
             <ResourceTable
                 records={recordActions.data}
                 columns={{
+                    id: (recordAction) => <TextValue value={recordAction.id} />,
                     type: (recordAction) => (
                         <EnumValue value={recordAction.type} module="Audit" enumName="RecordActionType" />
                     ),

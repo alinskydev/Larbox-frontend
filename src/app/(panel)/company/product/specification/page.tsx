@@ -15,6 +15,7 @@ import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import LocalizedValue from '@/components/values/LocalizedValue';
+import TextValue from '@/components/values/TextValue';
 import type { Specification } from '@/lib/models/product';
 import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
@@ -59,6 +60,7 @@ export default async function SpecificationIndexPage({ searchParams }: PageProps
             <ResourceTable
                 records={specifications.data}
                 columns={{
+                    id: (specification) => <TextValue value={specification.id} />,
                     name: (specification) => <LocalizedValue value={specification.name} />,
                     description: (specification) => <LocalizedValue value={specification.description} />,
                     created_at: (specification) => <DateTimeValue value={specification.created_at} />,

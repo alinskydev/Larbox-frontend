@@ -49,6 +49,7 @@ export default async function SaleProductIndexPage({ searchParams }: PageProps):
             <ResourceTable
                 records={products.data}
                 columns={{
+                    id: (product) => <TextValue value={product.id} />,
                     sale_id: (product) => (
                         <LinkValue value={product.sale_id} href={`/company/trade/sale/${product.sale_id}/show`} />
                     ),

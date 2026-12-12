@@ -141,6 +141,7 @@ A table column is a function of the record, an empty result is shown as a dash:
 
 ```tsx
 columns={{
+    id: (company) => <TextValue value={company.id} />,
     logo: (company) => <ImageValue value={company.logo} />,
     parent_id: (company) => <LinkValue value={company.parent?.name} href={`/admin/company/company/${company.parent_id}/show`} />,
 }}

@@ -34,7 +34,7 @@ describe('Company option index page', () => {
             'with[]': ['specification'],
         });
         expect(screen.getByLabelText('name')).toHaveValue('Sm');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('SmallSize09.12.2026 10:00:00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('7SmallSize09.12.2026 10:00:00');
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Sm&page=2');
     });
 

@@ -9,7 +9,7 @@ export default function SubscriptionInputs(): ReactNode {
         <>
             <FormSection title="Основное">
                 <TextInput name="name" />
-                <TextareaInput name="description" />
+                <TextareaInput name="description" className="col-span-full" />
             </FormSection>
 
             <FormSection title="Лимиты записей">

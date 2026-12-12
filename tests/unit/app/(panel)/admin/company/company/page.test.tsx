@@ -51,7 +51,7 @@ describe('Admin company index page', () => {
         );
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/admin/company/company');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent(
-            'LarboxHoldingPremiumdirector@local.host09.12.2026 10:00:00',
+            '1LarboxHoldingPremiumdirector@local.host09.12.2026 10:00:00',
         );
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
         expect(screen.queryByTitle('Восстановить')).not.toBeInTheDocument();

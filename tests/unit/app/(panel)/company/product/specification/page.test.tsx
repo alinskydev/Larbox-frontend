@@ -31,7 +31,7 @@ describe('Company specification index page', () => {
 
         expect(get).toHaveBeenCalledWith('company/product/specification', { 'filter.name': 'Si' });
         expect(screen.getByLabelText('name')).toHaveValue('Si');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('SizeSize of the product09.12.2026 10:00:00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1SizeSize of the product09.12.2026 10:00:00');
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.name=Si&page=2');
     });

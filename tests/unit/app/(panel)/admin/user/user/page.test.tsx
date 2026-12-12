@@ -40,9 +40,10 @@ describe('Admin user index page', () => {
         expect(screen.getByLabelText('username_or_phone')).toHaveValue('employee');
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/admin/user/user');
         expect(screen.getAllByRole('row')[1]).toHaveTextContent(
-            'employee_1@local.hostValiev Ali998030000001company_employeeLarbox09.12.2026 10:00:00',
+            '4employee_1@local.hostValiev Ali998030000001company_employeeLarbox09.12.2026 10:00:00',
         );
-        expect(screen.getAllByRole('row')[2]).toHaveTextContent(/^deleted@local\.host$/);
+        expect(screen.getByRole('link', { name: '998030000001' })).toHaveAttribute('href', 'tel:+998030000001');
+        expect(screen.getAllByRole('row')[2]).toHaveTextContent(/^5deleted@local\.host$/);
         expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain(

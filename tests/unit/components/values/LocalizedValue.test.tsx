@@ -9,6 +9,12 @@ describe('LocalizedValue', () => {
         expect(screen.getByText('Company')).toBeInTheDocument();
     });
 
+    it('keeps the line breaks', async () => {
+        render(await LocalizedValue({ value: { en: 'First\nSecond' } }));
+
+        expect(screen.getByText(/First/)).toHaveClass('whitespace-pre-wrap');
+    });
+
     it('shows nothing without the value', async () => {
         const { container } = render(await LocalizedValue({ value: null }));
 

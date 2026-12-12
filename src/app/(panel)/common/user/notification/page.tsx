@@ -13,6 +13,7 @@ import BooleanValue from '@/components/values/BooleanValue';
 import DateTimeValue from '@/components/values/DateTimeValue';
 import EnumValue from '@/components/values/EnumValue';
 import LongTextValue from '@/components/values/LongTextValue';
+import TextValue from '@/components/values/TextValue';
 import type { Notification } from '@/lib/models/user';
 import type { PageProps } from '@/lib/types/props';
 import type { Paginated } from '@/lib/types/response';
@@ -47,12 +48,13 @@ export default async function NotificationIndexPage({ searchParams }: PageProps)
             <ResourceTable
                 records={notifications.data}
                 columns={{
-                    created_at: (notification) => <DateTimeValue value={notification.created_at} />,
+                    id: (notification) => <TextValue value={notification.id} />,
                     type: (notification) => (
                         <EnumValue value={notification.type} module="User" enumName="NotificationType" />
                     ),
                     text: (notification) => <LongTextValue value={notification.text} />,
                     is_seen: (notification) => <BooleanValue value={notification.is_seen} />,
+                    created_at: (notification) => <DateTimeValue value={notification.created_at} />,
                 }}
                 actions={(notification) => <ResourceShowButton url={url} record={notification} isPublic />}
             />

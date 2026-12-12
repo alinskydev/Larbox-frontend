@@ -35,7 +35,7 @@ describe('Company sale product index page', () => {
         expect(get).toHaveBeenCalledWith('company/trade/sale-product', { 'filter.sale_id': '1' });
         expect(screen.getByLabelText('sale_id')).toHaveValue(1);
         expect(screen.getByRole('link', { name: 'Сбросить' })).toHaveAttribute('href', '/company/trade/sale-product');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1Milk 1 L1,000.001,400.002.000.00');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('71Milk 1 L1,000.001,400.002.000.00');
         expect(screen.getByRole('link', { name: '1' })).toHaveAttribute('href', '/company/trade/sale/1/show');
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.sale_id=1&page=2');

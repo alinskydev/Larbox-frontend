@@ -82,6 +82,7 @@ export default async function ProductIndexPage({ searchParams }: PageProps): Pro
             <ResourceTable
                 records={products.data}
                 columns={{
+                    id: (product) => <TextValue value={product.id} />,
                     image_list: (product) => (
                         <ImageValue value={product.image_list_thumbs[0]} path="scaleDown_100.raw" />
                     ),

@@ -43,7 +43,7 @@ describe('Company product index page', () => {
         expect(screen.getByLabelText('Название или штрихкод')).toHaveValue('Prod');
         expect(screen.getByLabelText('Цена от')).toHaveValue(100);
         expect(screen.getAllByRole('row')[1]).toHaveTextContent(
-            'Product 1 | RedShoes | BootsBrand 100000000000011,500.0009.12.2026 10:00:00',
+            '1Product 1 | RedShoes | BootsBrand 100000000000011,500.0009.12.2026 10:00:00',
         );
         expect(screen.queryByRole('link', { name: 'Импорт из Excel' })).not.toBeInTheDocument();
         expect(screen.queryByLabelText('Удалённые записи')).not.toBeInTheDocument();

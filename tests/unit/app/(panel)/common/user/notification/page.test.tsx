@@ -26,7 +26,7 @@ describe('Common notification index page', () => {
         expect(get).toHaveBeenCalledWith('common/user/notification', { 'filter.is_seen': '0' });
         expect(screen.getByRole('heading', { name: 'Уведомления' })).toBeInTheDocument();
         expect(screen.getByLabelText('is_seen')).toHaveValue('0');
-        expect(screen.getAllByRole('row')[1]).toHaveTextContent('09.12.2026 10:00:00messageText 1Нет');
+        expect(screen.getAllByRole('row')[1]).toHaveTextContent('1messageText 1Нет09.12.2026 10:00:00');
         expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/common/user/notification/1/show');
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('filter.is_seen=0&page=2');
     });
