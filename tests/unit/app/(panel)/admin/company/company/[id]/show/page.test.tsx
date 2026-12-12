@@ -1,9 +1,11 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import CompanyShowPage from '@/app/(panel)/admin/company/company/[id]/show/page';
 import UserProvider from '@/components/providers/UserProvider';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
+import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 
 const company = {
@@ -55,10 +57,20 @@ describe('Admin company show page', () => {
             'href',
             '/admin/company/company/1/update-credential',
         );
-        expect(screen.getByRole('button', { name: 'Сбросить дневной лимит' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Изменить' })).toHaveAttribute(
             'href',
             '/admin/company/company/1/update',
+        );
+
+        vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
+
+        await userEvent.click(screen.getByRole('button', { name: 'Сбросить дневной лимит' }));
+
+        expect(sendRequest).toHaveBeenCalledWith(
+            'PATCH',
+            'admin/company/company/1/reset-daily-limit',
+            expect.any(FormData),
+            expect.any(String),
         );
     });
 

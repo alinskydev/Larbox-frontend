@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import ToastProvider from '@/components/providers/ToastProvider';
 import HttpSelectValue from '@/components/values/HttpSelectValue';
+import type { ApiResponse } from '@/lib/types/response';
 import { sendRequest } from '@/lib/utils/actions';
 
 const options = { 'active': 'Активна', 'blocked': 'Заблокирована' };
@@ -42,6 +43,32 @@ describe('HttpSelectValue', () => {
 
         expect(await screen.findByText('Forbidden')).toBeInTheDocument();
         expect(screen.getByRole('combobox')).toHaveValue('active');
+    });
+
+    it('is disabled while saving and when asked', async () => {
+        let finish: (response: ApiResponse) => void = () => {};
+        vi.mocked(sendRequest).mockReturnValue(
+            new Promise((resolve) => {
+                finish = resolve;
+            }),
+        );
+
+        const { unmount } = render(
+            <HttpSelectValue value="active" url="admin/company/company/1/status" options={options} />,
+        );
+
+        await userEvent.selectOptions(screen.getByRole('combobox'), 'blocked');
+
+        await waitFor(() => expect(screen.getByRole('combobox')).toBeDisabled());
+
+        finish({ ok: true, status: 200, data: {} });
+
+        await waitFor(() => expect(screen.getByRole('combobox')).toBeEnabled());
+
+        unmount();
+        render(<HttpSelectValue value="active" url="admin/company/company/1/status" options={options} isDisabled />);
+
+        expect(screen.getByRole('combobox')).toBeDisabled();
     });
 
     it('offers the empty option only without a value', () => {

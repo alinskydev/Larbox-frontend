@@ -9,6 +9,7 @@ interface Scope {
     errors: ApiError['errors'];
     prefix: string;
     locale: string;
+    isPending: boolean;
 }
 
 interface InputState<T> {
@@ -23,7 +24,7 @@ interface Props extends Partial<Scope> {
     children: ReactNode;
 }
 
-const ScopeContext = createContext<Scope>({ record: {}, errors: {}, prefix: '', locale: '' });
+const ScopeContext = createContext<Scope>({ record: {}, errors: {}, prefix: '', locale: '', isPending: false });
 
 export function useInput<T>(name: string): InputState<T> {
     const { record, errors, prefix, locale } = use(ScopeContext);
@@ -37,6 +38,10 @@ export function useInput<T>(name: string): InputState<T> {
         value: dataGet(record, path) as T | null | undefined,
         error: errors?.[fullName]?.[0],
     };
+}
+
+export function useIsPending(): boolean {
+    return use(ScopeContext).isPending;
 }
 
 export default function FormScope({ children, ...scope }: Props): ReactNode {

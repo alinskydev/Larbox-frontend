@@ -1,8 +1,10 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import UserProvider from '@/components/providers/UserProvider';
 import ResourceRestoreButton from '@/components/resource/buttons/ResourceRestoreButton';
 import { createUser } from '@tests/unit/user';
+import { sendRequest } from '@/lib/utils/actions';
 
 const user = createUser(['admin.company.company.restore']);
 
@@ -15,6 +17,27 @@ describe('ResourceRestoreButton', () => {
         );
 
         expect(screen.getByTitle('Восстановить')).toBeInTheDocument();
+    });
+
+    it('restores the record without the confirmation', async () => {
+        vi.spyOn(window, 'confirm');
+        vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
+
+        render(
+            <UserProvider user={user}>
+                <ResourceRestoreButton url="admin/company/company" record={{ id: 1, is_deleted: true }} />
+            </UserProvider>,
+        );
+
+        await userEvent.click(screen.getByTitle('Восстановить'));
+
+        expect(window.confirm).not.toHaveBeenCalled();
+        expect(sendRequest).toHaveBeenCalledWith(
+            'DELETE',
+            'admin/company/company/1/restore',
+            expect.any(FormData),
+            expect.any(String),
+        );
     });
 
     it('is hidden for the record that is not deleted', () => {

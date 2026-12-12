@@ -8,4 +8,10 @@ describe('LocalizedValue', () => {
 
         expect(screen.getByText('Company')).toBeInTheDocument();
     });
+
+    it('shows nothing without the value', async () => {
+        const { container } = render(await LocalizedValue({ value: null }));
+
+        expect(container).toBeEmptyDOMElement();
+    });
 });

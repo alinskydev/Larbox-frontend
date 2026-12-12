@@ -13,6 +13,9 @@ describe('ResourceDeletedFilter', () => {
         );
 
         expect(screen.getByLabelText('Удалённые записи')).toHaveAttribute('name', 'show.0');
+        expect(screen.getByRole('option', { name: 'Без удалённых' })).toHaveValue('');
+        expect(screen.getByRole('option', { name: 'Вместе с удалёнными' })).toHaveValue('with_deleted');
+        expect(screen.getByRole('option', { name: 'Только удалённые' })).toHaveValue('only_deleted');
     });
 
     it('is hidden without the restore permission', () => {

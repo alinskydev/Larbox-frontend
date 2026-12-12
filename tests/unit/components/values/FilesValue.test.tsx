@@ -9,4 +9,10 @@ describe('FilesValue', () => {
         expect(screen.getByRole('link', { name: 'Ссылка №1' })).toHaveAttribute('href', 'https://example.com/1.pdf');
         expect(screen.getByRole('link', { name: 'Ссылка №2' })).toHaveAttribute('target', '_blank');
     });
+
+    it('shows nothing without files', () => {
+        const { container } = render(<FilesValue value={null} />);
+
+        expect(container).toBeEmptyDOMElement();
+    });
 });

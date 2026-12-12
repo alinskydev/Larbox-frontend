@@ -11,6 +11,7 @@ describe('ResourcePagination', () => {
             }),
         );
 
+        expect(screen.getByText('Всего: 25')).toBeInTheDocument();
         expect(screen.getByText('2 / 3')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: '←' }).getAttribute('href')).toContain('?filter.name=Larbox&page=1');
         expect(screen.getByRole('link', { name: '→' }).getAttribute('href')).toContain('?filter.name=Larbox&page=3');

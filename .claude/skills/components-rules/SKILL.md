@@ -10,7 +10,7 @@ Canonical: `src/components/inputs/TextInput.tsx` (input), `src/components/inputs
 
 ## Folders
 - `layout`: only what every page of the panel shows (`Sidebar` and its parts `Logo`, `LocaleSwitcher`). Never put a component there just because it is common.
-- `access` (`Can`, `SuperadminOnly`), `elements` (`Button`, `FieldLabel`, `PageHeader`, `TextLink`), `form` (`Form`, `FormScope` + `useInput`, `FormSection`, `SubmitButton`), `inputs`, `values`, `resource` (`ResourceTable`, `ResourcePagination`, `ResourceField`, `buttons/`, `filters/`), `providers` (`LocaleProvider`, `ToastProvider`, `UserProvider` with their hooks).
+- `access` (`Can`, `SuperadminOnly`), `elements` (`Button`, `FieldLabel`, `PageHeader`, `TextLink`), `form` (`Form`, `FormScope` + `useInput` and `useIsPending`, `FormSection`, `SubmitButton`), `inputs`, `values`, `resource` (`ResourceTable`, `ResourcePagination`, `ResourceField`, `buttons/`, `filters/`), `providers` (`LocaleProvider`, `ToastProvider`, `UserProvider` with their hooks).
 - Related files of a folder are grouped in subfolders: parts that are not inputs or values themselves go to `inputs/particles/` (`InputWrapper`, `Combobox`, `Chip`) and `values/particles/` (`BadgeValue`).
 - A component used by one group of pages lives in `src/app/.../_components/` next to them (see `pages-rules`); it moves to `src/components` only when a second group needs it.
 

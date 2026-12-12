@@ -1,9 +1,11 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import PurchaseShowPage from '@/app/(panel)/company/trade/purchase/[id]/show/page';
 import UserProvider from '@/components/providers/UserProvider';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
+import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 
 const purchase = {
@@ -69,6 +71,32 @@ describe('Company purchase show page', () => {
         );
         expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/company/trade/purchase-product/3/show');
         expect(screen.getByTitle('Убрать')).toBeInTheDocument();
+    });
+
+    it('sends the actions of a pending purchase after the confirmation', async () => {
+        vi.mocked(get).mockResolvedValue(purchase);
+        vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
+        vi.spyOn(window, 'confirm').mockReturnValue(true);
+
+        await renderServer(
+            <UserProvider user={createUser(permissions)}>
+                <PurchaseShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        await userEvent.click(screen.getByRole('button', { name: 'Завершить оприходование' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Отменить оприходование' }));
+        await userEvent.click(screen.getByTitle('Убрать'));
+
+        expect(window.confirm).toHaveBeenNthCalledWith(1, 'Завершить оприходование?');
+        expect(window.confirm).toHaveBeenNthCalledWith(2, 'Отменить оприходование?');
+        expect(window.confirm).toHaveBeenNthCalledWith(3, 'Убрать товар из оприходования?');
+        expect(vi.mocked(sendRequest).mock.calls.map(([method, url]) => [method, url])).toEqual([
+            ['PATCH', 'company/trade/purchase/1/complete'],
+            ['PATCH', 'company/trade/purchase/1/cancel'],
+            ['PATCH', 'company/trade/purchase/1/remove-products'],
+        ]);
+        expect([...vi.mocked(sendRequest).mock.calls[2]![2]]).toEqual([['product_ids.0', '5']]);
     });
 
     it('hides the actions of a completed purchase', async () => {

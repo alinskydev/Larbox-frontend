@@ -25,6 +25,24 @@ describe('PhoneInput', () => {
         expect(document.querySelector('input[type="hidden"][name="phone"]')).toHaveValue('998901234567');
     });
 
+    it('sends an empty value without the country code when the phone is erased', async () => {
+        render(
+            <FormScope record={{ phone: '998901234567' }}>
+                <PhoneInput name="phone" />
+            </FormScope>,
+        );
+
+        await userEvent.clear(screen.getByLabelText('phone'));
+
+        expect(document.querySelector('input[type="hidden"][name="phone"]')).toHaveValue('');
+    });
+
+    it('does not send the phone when disabled', () => {
+        render(<PhoneInput name="phone" disabled />);
+
+        expect(document.querySelector('input[type="hidden"][name="phone"]')).toBeDisabled();
+    });
+
     it('ignores the digits after the ninth one', async () => {
         render(<PhoneInput name="phone" />);
 

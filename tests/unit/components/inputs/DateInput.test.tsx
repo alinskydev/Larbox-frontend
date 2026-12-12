@@ -16,6 +16,12 @@ describe('DateInput', () => {
         expect(document.querySelector('input[type="hidden"][name="date"]')).toHaveValue('2026-12-09');
     });
 
+    it('does not send the date when disabled', () => {
+        render(<DateInput name="date" disabled />);
+
+        expect(document.querySelector('input[type="hidden"][name="date"]')).toBeDisabled();
+    });
+
     it('puts the separators while typing', async () => {
         render(<DateInput name="date" />);
 

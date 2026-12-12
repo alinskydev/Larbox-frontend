@@ -1,14 +1,14 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useFormStatus } from 'react-dom';
 import Button from '@/components/elements/Button';
+import { useIsPending } from '@/components/form/FormScope';
 
 export default function SubmitButton({ children }: { children: ReactNode }): ReactNode {
-    const { pending } = useFormStatus();
+    const isPending = useIsPending();
 
     return (
-        <Button color="primary" disabled={pending} className="w-full @md:w-auto">
+        <Button color="primary" disabled={isPending} className="w-full @md:w-auto">
             {children}
         </Button>
     );

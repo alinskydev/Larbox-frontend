@@ -43,6 +43,24 @@ describe('useRequest', () => {
         expect(third).not.toBe(first);
     });
 
+    it('resets the field errors after a success', async () => {
+        const request = vi
+            .fn()
+            .mockResolvedValueOnce({
+                ok: false,
+                status: 422,
+                data: { message: 'Invalid', errors: { name: ['Error'] } },
+            })
+            .mockResolvedValue({ ok: true, status: 200, data: {} });
+        const { result } = renderHook(() => useRequest(), { wrapper: ToastProvider });
+
+        act(() => result.current.send(request, vi.fn()));
+        await waitFor(() => expect(result.current.errors).toEqual({ name: ['Error'] }));
+
+        act(() => result.current.send(request, vi.fn()));
+        await waitFor(() => expect(result.current.errors).toEqual({}));
+    });
+
     it('shows the connection error when the request fails', async () => {
         const { result } = renderHook(() => useRequest(), { wrapper: ToastProvider });
 

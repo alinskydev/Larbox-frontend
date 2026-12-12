@@ -20,4 +20,10 @@ describe('CheckboxInput', () => {
         expect(screen.getByLabelText('is_active')).not.toBeChecked();
         expect(document.querySelector('input[type="hidden"][name="is_active"]')).toHaveValue('0');
     });
+
+    it('does not send zero when disabled', () => {
+        render(<CheckboxInput name="is_active" disabled />);
+
+        expect(document.querySelector('input[type="hidden"][name="is_active"]')).toBeDisabled();
+    });
 });

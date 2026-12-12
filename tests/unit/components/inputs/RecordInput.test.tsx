@@ -19,6 +19,41 @@ describe('RecordInput', () => {
         expect(searchRecords).not.toHaveBeenCalled();
     });
 
+    it('takes the name of the selected record from the relation field', () => {
+        render(
+            <FormScope record={{ user_id: 5, user: { id: 5, profile: { full_name: 'Ivan Petrov' } } }}>
+                <RecordInput
+                    name="user_id"
+                    relation="user"
+                    relationField="profile.full_name"
+                    url="common/record/user"
+                    urlField="value"
+                />
+            </FormScope>,
+        );
+
+        expect(screen.getByLabelText('user_id')).toHaveAttribute('placeholder', 'Ivan Petrov');
+    });
+
+    it('loads the single selected record by its ID', async () => {
+        vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [{ id: 5, name: 'Larbox' }] });
+
+        render(
+            <FormScope record={{ company_id: 5 }}>
+                <RecordInput name="company_id" url="admin/company/company" urlField="name" />
+            </FormScope>,
+        );
+
+        expect(await screen.findByPlaceholderText('Larbox')).toBeInTheDocument();
+        expect(searchRecords).toHaveBeenCalledWith(
+            'admin/company/company',
+            'name',
+            { 'filter.id': ['5'] },
+            undefined,
+            undefined,
+        );
+    });
+
     it('loads the selected records by their IDs without the relation', async () => {
         vi.mocked(searchRecords).mockResolvedValue({ ok: true, status: 200, data: [{ id: 5, name: 'Larbox' }] });
 
@@ -60,6 +95,7 @@ describe('RecordInput', () => {
             'Lar',
             1,
         );
+        expect(vi.mocked(searchRecords).mock.calls.map((call) => call[3])).not.toContain('La');
         expect(document.querySelector('input[type="hidden"][name="company_id"]')).toHaveValue('5');
     });
 

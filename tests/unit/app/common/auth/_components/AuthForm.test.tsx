@@ -5,16 +5,19 @@ import { describe, expect, it, vi } from 'vitest';
 import AuthForm from '@/app/common/auth/_components/AuthForm';
 import TextInput from '@/components/inputs/TextInput';
 import LocaleProvider from '@/components/providers/LocaleProvider';
+import ToastProvider from '@/components/providers/ToastProvider';
 import { apiUrl } from '@/lib/config/app';
 import { saveToken } from '@/lib/utils/actions';
 
-function renderForm(): void {
+function renderForm(successText?: string): void {
     render(
         <LocaleProvider locale="en" translations={{}} enums={{}}>
-            <AuthForm url="common/auth/login" redirectUrl="/">
-                <TextInput name="username" />
-                <button>Sign in</button>
-            </AuthForm>
+            <ToastProvider>
+                <AuthForm url="common/auth/login" redirectUrl="/" successText={successText}>
+                    <TextInput name="username" />
+                    <button>Sign in</button>
+                </AuthForm>
+            </ToastProvider>
         </LocaleProvider>,
     );
 }
@@ -50,6 +53,17 @@ describe('AuthForm', () => {
 
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/'));
         expect(saveToken).not.toHaveBeenCalled();
+        expect(document.querySelector('[aria-live]')).toBeEmptyDOMElement();
+    });
+
+    it('shows the success text', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Code sent' }));
+
+        renderForm('Код отправлен');
+
+        await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+
+        expect(await screen.findByText('Код отправлен')).toBeInTheDocument();
     });
 
     it('shows the validation errors at their fields', async () => {

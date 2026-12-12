@@ -1,9 +1,11 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import UserShowPage from '@/app/(panel)/admin/user/user/[id]/show/page';
 import UserProvider from '@/components/providers/UserProvider';
 import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
+import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 
 const user = {
@@ -48,8 +50,19 @@ describe('Admin user show page', () => {
             </UserProvider>,
         );
 
-        expect(screen.getByRole('button', { name: 'Войти под пользователем' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Изменить' })).toHaveAttribute('href', '/admin/user/user/4/update');
+
+        vi.spyOn(window, 'confirm').mockReturnValue(true);
+        vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: { token: '2|token' } });
+
+        await userEvent.click(screen.getByRole('button', { name: 'Войти под пользователем' }));
+
+        expect(sendRequest).toHaveBeenCalledWith(
+            'PATCH',
+            'admin/user/user/4/auth-as',
+            expect.any(FormData),
+            expect.any(String),
+        );
     });
 
     it('does not offer to sign in as an admin', async () => {

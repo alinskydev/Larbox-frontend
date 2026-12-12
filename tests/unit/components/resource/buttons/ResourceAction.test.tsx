@@ -1,9 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import ToastProvider from '@/components/providers/ToastProvider';
 import ResourceAction from '@/components/resource/buttons/ResourceAction';
+import type { ApiResponse } from '@/lib/types/response';
 import { sendRequest } from '@/lib/utils/actions';
 
 describe('ResourceAction', () => {
@@ -62,5 +63,47 @@ describe('ResourceAction', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Remove' }));
 
         expect([...vi.mocked(sendRequest).mock.calls[0]![2]]).toEqual([['product_ids.0', '5']]);
+    });
+
+    it('is disabled while the request is sending', async () => {
+        let finish: (response: ApiResponse) => void = () => {};
+        vi.mocked(sendRequest).mockReturnValue(
+            new Promise((resolve) => {
+                finish = resolve;
+            }),
+        );
+
+        render(
+            <ResourceAction method="PATCH" url="admin/company/company/1/reset-daily-limit">
+                Reset
+            </ResourceAction>,
+        );
+
+        await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+
+        await waitFor(() => expect(screen.getByRole('button', { name: 'Reset' })).toBeDisabled());
+        expect(sendRequest).toHaveBeenCalledTimes(1);
+
+        finish({ ok: true, status: 200, data: {} });
+
+        await waitFor(() => expect(screen.getByRole('button', { name: 'Reset' })).toBeEnabled());
+    });
+
+    it('shows the error and does not refresh the page when the request fails', async () => {
+        vi.mocked(sendRequest).mockResolvedValue({ ok: false, status: 400, data: { message: 'Business error' } });
+
+        render(
+            <ToastProvider>
+                <ResourceAction method="PATCH" url="admin/company/company/1/reset-daily-limit">
+                    Reset
+                </ResourceAction>
+            </ToastProvider>,
+        );
+
+        await userEvent.click(screen.getByRole('button', { name: 'Reset' }));
+
+        expect(await screen.findByText('Business error')).toBeInTheDocument();
+        await waitFor(() => expect(screen.getByRole('button', { name: 'Reset' })).toBeEnabled());
+        expect(useRouter().replace).not.toHaveBeenCalled();
     });
 });

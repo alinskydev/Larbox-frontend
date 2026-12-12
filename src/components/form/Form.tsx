@@ -27,7 +27,7 @@ export default function Form({
 }: Props): ReactNode {
     const { __ } = useLocale();
     const toast = useToast();
-    const { errors, send } = useRequest();
+    const { errors, isPending, send } = useRequest();
     const router = useRouter();
 
     function succeed(): void {
@@ -56,7 +56,7 @@ export default function Form({
     }
 
     return (
-        <FormScope record={record} errors={errors}>
+        <FormScope record={record} errors={errors} isPending={isPending}>
             <form method="post" className="@container space-y-5" onSubmit={submit}>
                 <HiddenInput name="updated_at" />
                 {children}

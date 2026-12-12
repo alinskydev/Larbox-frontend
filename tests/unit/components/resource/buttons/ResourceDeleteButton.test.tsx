@@ -1,8 +1,10 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import UserProvider from '@/components/providers/UserProvider';
 import ResourceDeleteButton from '@/components/resource/buttons/ResourceDeleteButton';
 import { createUser } from '@tests/unit/user';
+import { sendRequest } from '@/lib/utils/actions';
 
 const user = createUser(['admin.company.company.delete']);
 
@@ -15,6 +17,27 @@ describe('ResourceDeleteButton', () => {
         );
 
         expect(screen.getByTitle('Удалить')).toBeInTheDocument();
+    });
+
+    it('asks the confirmation and deletes the record', async () => {
+        vi.spyOn(window, 'confirm').mockReturnValue(true);
+        vi.mocked(sendRequest).mockResolvedValue({ ok: true, status: 200, data: {} });
+
+        render(
+            <UserProvider user={user}>
+                <ResourceDeleteButton url="admin/company/company" record={{ id: 1 }} confirmText="Удалить компанию?" />
+            </UserProvider>,
+        );
+
+        await userEvent.click(screen.getByTitle('Удалить'));
+
+        expect(window.confirm).toHaveBeenCalledWith('Удалить компанию?');
+        expect(sendRequest).toHaveBeenCalledWith(
+            'DELETE',
+            'admin/company/company/1',
+            expect.any(FormData),
+            expect.any(String),
+        );
     });
 
     it('is hidden for the deleted record', () => {

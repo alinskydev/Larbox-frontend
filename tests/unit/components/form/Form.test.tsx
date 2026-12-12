@@ -43,6 +43,38 @@ describe('Form', () => {
         expect(action.mock.calls[0]?.[0].has('password')).toBe(false);
     });
 
+    it('sends the filled field marked to skip', async () => {
+        const action = vi.fn().mockResolvedValue({ ok: true, status: 200, data: {} });
+
+        render(
+            <Form action={action} redirectUrl="/">
+                <PasswordInput name="password" />
+                <button>Save</button>
+            </Form>,
+        );
+
+        await userEvent.type(screen.getByLabelText('password'), 'secret123');
+        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+        await waitFor(() => expect(action).toHaveBeenCalled());
+        expect(action.mock.calls[0]?.[0].get('password')).toBe('secret123');
+    });
+
+    it('sends the update time of the record', async () => {
+        const action = vi.fn().mockResolvedValue({ ok: true, status: 200, data: {} });
+
+        render(
+            <Form action={action} redirectUrl="/" record={{ updated_at: '2026-12-09 10:00:00' }}>
+                <button>Save</button>
+            </Form>,
+        );
+
+        await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+        await waitFor(() => expect(action).toHaveBeenCalled());
+        expect(action.mock.calls[0]?.[0].get('updated_at')).toBe('2026-12-09 10:00:00');
+    });
+
     it('shows the validation errors at their fields and the rest in the toast', async () => {
         const action = vi.fn().mockResolvedValue({
             ok: false,

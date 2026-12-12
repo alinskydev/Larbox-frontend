@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import ToastProvider from '@/components/providers/ToastProvider';
 import HttpSwitchValue from '@/components/values/HttpSwitchValue';
+import type { ApiResponse } from '@/lib/types/response';
 import { sendRequest } from '@/lib/utils/actions';
 
 describe('HttpSwitchValue', () => {
@@ -40,5 +41,29 @@ describe('HttpSwitchValue', () => {
 
         expect(await screen.findByText('Forbidden')).toBeInTheDocument();
         expect(screen.getByRole('checkbox')).toBeChecked();
+    });
+
+    it('is disabled while saving and when asked', async () => {
+        let finish: (response: ApiResponse) => void = () => {};
+        vi.mocked(sendRequest).mockReturnValue(
+            new Promise((resolve) => {
+                finish = resolve;
+            }),
+        );
+
+        const { unmount } = render(<HttpSwitchValue value={0} url="admin/company/company/1/is-active" />);
+
+        await userEvent.click(screen.getByRole('checkbox'));
+
+        await waitFor(() => expect(screen.getByRole('checkbox')).toBeDisabled());
+
+        finish({ ok: true, status: 200, data: {} });
+
+        await waitFor(() => expect(screen.getByRole('checkbox')).toBeEnabled());
+
+        unmount();
+        render(<HttpSwitchValue value={0} url="admin/company/company/1/is-active" isDisabled />);
+
+        expect(screen.getByRole('checkbox')).toBeDisabled();
     });
 });

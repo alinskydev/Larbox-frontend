@@ -1,9 +1,11 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { usePathname } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
 import Sidebar from '@/components/layout/Sidebar';
 import UserProvider from '@/components/providers/UserProvider';
 import { createUser } from '@tests/unit/user';
+import { logout, setLocale } from '@/lib/utils/actions';
 
 vi.mock('@/lib/config/menu', () => ({
     menu: { 'admin/company/company': 'Компании', 'admin/company/subscription': 'Уровни подписки' },
@@ -44,5 +46,22 @@ describe('Sidebar', () => {
 
         expect(screen.getByTitle('Уведомления')).toHaveAttribute('href', '/common/user/notification');
         expect(screen.getByRole('link', { name: 'admin@local.host' })).toHaveAttribute('href', '/common/user/profile');
+    });
+
+    it('logs out only by the logout button, not by the language buttons', async () => {
+        render(
+            <UserProvider user={createUser([])}>
+                <Sidebar />
+            </UserProvider>,
+        );
+
+        await userEvent.click(within(screen.getByRole('group', { name: 'Язык' })).getAllByRole('button')[0]!);
+
+        expect(setLocale).toHaveBeenCalledTimes(1);
+        expect(logout).not.toHaveBeenCalled();
+
+        await userEvent.click(screen.getByRole('button', { name: 'Выйти' }));
+
+        await waitFor(() => expect(logout).toHaveBeenCalledTimes(1));
     });
 });

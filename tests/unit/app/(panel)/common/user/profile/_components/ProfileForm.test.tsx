@@ -25,6 +25,7 @@ describe('ProfileForm', () => {
             expect.any(FormData),
             expect.any(String),
         );
+        expect((vi.mocked(sendRequest).mock.calls[0]?.[2] as FormData).get('updated_at')).toBe('2026-12-09 10:00:00');
         expect(useRouter().refresh).toHaveBeenCalled();
         expect(saveToken).not.toHaveBeenCalled();
     });
