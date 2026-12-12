@@ -12,6 +12,7 @@ const font = Onest({ subsets: ['cyrillic', 'latin'] });
 
 export const metadata: Metadata = {
     icons: icon.src,
+    robots: { index: false, follow: false },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }): Promise<ReactNode> {
