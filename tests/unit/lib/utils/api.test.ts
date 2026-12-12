@@ -141,10 +141,13 @@ describe('get', () => {
         expect(notFound).toHaveBeenCalled();
     });
 
-    it('throws the error with the message of the API for the server log', async () => {
+    it('throws the error with the message for the error page', async () => {
         vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ message: 'Server error' }, { status: 500 }));
         (await cookies()).set('token', '1|token');
 
-        await expect(get('admin/company/company')).rejects.toThrow('Server error');
+        await expect(get('admin/company/company')).rejects.toMatchObject({
+            message: 'Server error',
+            digest: 'Server error',
+        });
     });
 });
