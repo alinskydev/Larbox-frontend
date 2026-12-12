@@ -5,6 +5,7 @@ import EnumSelectInput from '@/components/inputs/EnumSelectInput';
 import SelectInput from '@/components/inputs/SelectInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceAction from '@/components/resource/buttons/ResourceAction';
+import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
 import ResourceFilters from '@/components/resource/filters/ResourceFilters';
 import ResourcePagination from '@/components/resource/ResourcePagination';
 import ResourceTable from '@/components/resource/ResourceTable';
@@ -53,20 +54,7 @@ export default async function NotificationIndexPage({ searchParams }: PageProps)
                     'text': (notification) => <LongTextValue value={notification.text} />,
                     'is_seen': (notification) => <BooleanValue value={notification.is_seen} />,
                 }}
-                actions={(notification) => (
-                    <Button href={`/${url}/${notification.id}/show`} color="link" title={__('Открыть')}>
-                        <svg
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.25"
-                            className="size-5"
-                        >
-                            <path d="M1 8q7-9 14 0q-7 9-14 0z" />
-                            <circle cx="8" cy="8" r="2" />
-                        </svg>
-                    </Button>
-                )}
+                actions={(notification) => <ResourceShowButton url={url} record={notification} isPublic />}
             />
 
             <ResourcePagination params={params} meta={notifications.meta} />

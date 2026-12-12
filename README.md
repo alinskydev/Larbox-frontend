@@ -71,7 +71,7 @@ A page requests its data with `get()` and builds itself from independent parts. 
 | `ResourceFilters` | A form that puts its inputs into the URL. The names are the parameters of the API: `filter.name`, `show.0` |
 | `ResourceDeletedFilter` | The choice of deleted records |
 | `ResourceTable` | `columns` and `actions` are functions of the record |
-| `ResourceShowButton`, `ResourceUpdateButton`, `ResourceDeleteButton`, `ResourceRestoreButton` | The usual icons of a row, hidden when they do not suit the record |
+| `ResourceShowButton`, `ResourceUpdateButton`, `ResourceDeleteButton`, `ResourceRestoreButton` | The usual icons of a row, hidden when they do not suit the record. `ResourceShowButton` adds `params` to its link and with `isPublic` needs no permission (`common/*`) |
 | `ResourcePagination` | Total and pages |
 | `ResourceField` | The label and the value of a field on the page of a record |
 | `Form` | Sends its inputs with `action` and opens `redirectUrl`. `record` fills the inputs, give `key={record.updated_at}` with it: a changed record will fill them again |
