@@ -14,6 +14,8 @@ Production: `npm run build`, then `npm run start`.
 
 Formatting: Prettier from `devDependencies` with `.prettierrc`, `npm run format` formats the project, `npm run format:check` only checks it.
 
+CI: `.github/workflows/checks.yml` runs `tsc`, `format:check`, `coverage` and `build` on a push to `main` and on pull requests; E2E only locally, they need the backend. Node `>=20.12` (`engines`).
+
 ## Unit tests
 
 Vitest, tests are in `tests/unit/` and repeat the structure of `src/`: `src/lib/utils/query.ts` → `tests/unit/lib/utils/query.test.ts`, `src/components/inputs/DateInput.tsx` → `tests/unit/components/inputs/DateInput.test.tsx`. `npm test` runs them once, `npx vitest` watches the changes, `npm run coverage` also shows the covered lines and branches in the terminal and in `coverage/index.html` and fails below 90% of lines, functions, branches or statements.

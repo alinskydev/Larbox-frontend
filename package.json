@@ -1,6 +1,9 @@
 {
     "name": "larbox-2-frontend",
     "private": true,
+    "engines": {
+        "node": ">=20.12"
+    },
     "scripts": {
         "dev": "next dev",
         "build": "next build",
