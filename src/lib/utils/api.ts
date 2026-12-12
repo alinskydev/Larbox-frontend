@@ -62,5 +62,5 @@ export async function get<T>(url: string, params: Params = {}): Promise<T> {
     if (status === 403) redirect('/common/forbidden');
     if (status === 404) notFound();
 
-    throw Object.assign(new Error(data.message), { digest: data.message });
+    throw new Error(data.message);
 }

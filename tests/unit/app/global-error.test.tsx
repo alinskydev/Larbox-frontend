@@ -11,7 +11,7 @@ describe('Global error page', () => {
     it('renders its own document with the error page and retries', async () => {
         const retry = vi.fn();
 
-        const html = GlobalErrorPage({ error: new Error('Layout error'), retry }) as Html;
+        const html = GlobalErrorPage({ retry }) as Html;
 
         render(html.props.children.props.children);
 
