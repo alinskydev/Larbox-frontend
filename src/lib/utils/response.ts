@@ -1,11 +1,7 @@
 import type { ApiError, ApiResponse } from '@/lib/types/response';
-import type { Replacements } from '@/lib/utils/data';
+import type { Translator } from '@/lib/utils/data';
 
-export async function parseResponse<T>(
-    response: Response,
-    locale: string,
-    __: (text: string, replacements?: Replacements) => string,
-): Promise<ApiResponse<T>> {
+export async function parseResponse<T>(response: Response, locale: string, __: Translator): Promise<ApiResponse<T>> {
     const { ok, status, headers } = response;
     const secondsLeft = Number(headers.get('Retry-After'));
     const text = await response.text();

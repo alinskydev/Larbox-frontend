@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import type { Option } from '@/lib/types/option';
+import type { SelectOption } from '@/lib/types/option';
 import type { HttpMethod } from '@/lib/types/request';
 import type { ApiError, ApiFile, ApiResponse, Paginated } from '@/lib/types/response';
 import { request } from '@/lib/utils/api';
@@ -49,7 +49,7 @@ export async function searchRecords(
     search: string = '',
     page: number = 1,
     fallbackField: string = field,
-): Promise<ApiResponse<Option[]>> {
+): Promise<ApiResponse<SelectOption[]>> {
     const query = toApiQuery({ ...params, [`filter.${field}`]: search, page: String(page) });
     const response = await request<Paginated<{ id: number }>>('GET', `${url}?${query}`);
 

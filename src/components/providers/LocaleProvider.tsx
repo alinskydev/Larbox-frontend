@@ -2,13 +2,13 @@
 
 import { createContext, type ReactNode, use } from 'react';
 import { defaultLocale, type Locale } from '@/lib/config/app';
-import { type Replacements, replacePlaceholders } from '@/lib/utils/data';
+import { type Replacements, replacePlaceholders, type Translator } from '@/lib/utils/data';
 import type { Enums } from '@/lib/utils/system';
 
 interface LocaleState {
     locale: Locale;
     enums: Enums;
-    __: (text: string, replacements?: Replacements) => string;
+    __: Translator;
 }
 
 interface Props {

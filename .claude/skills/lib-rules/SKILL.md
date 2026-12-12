@@ -9,13 +9,14 @@ Location: `src/lib/models/`, `src/lib/types/`, `src/lib/config/`, `src/lib/utils
 Canonical: `src/lib/models/company.ts`, `src/lib/utils/actions.ts`, `src/lib/utils/query.ts`, `src/lib/utils/useHttpValue.ts`.
 
 ## Models (`src/lib/models/<module>.ts`)
-- One file per backend module (`company.ts`, `user.ts`), hand-written. Don't propose types generated from an OpenAPI schema (declined by the user).
+- One file per backend module (`company.ts`, `user.ts`), hand-written. Don't propose types generated from an OpenAPI schema (declined by the user). Interfaces in the order of the models in the `Models` folder of the backend module (`Batch`, `StockProduct`, `Stock`), types without a backend model last (`RouteTree`, `CurrentUser`).
 - `export interface <Entity> extends Model` with the fields the backend Resource returns, in the order: `id`, foreign keys (`parent_id`, `creator_id`, `company_id`, ...), own fields, `created_at`, `updated_at`; a blank line; relations as optional fields (`parent?: Company | null`, `roles?: Role[]`).
+- A HasOne record whose key is the parent id (`Profile`, `Credential`: no `id`, no timestamps) is a plain `interface` without `extends Model`.
 - Types: nullable columns `T | null`; images `Image` from `@/lib/types/image` for both storages (local `scaleDown_100.webp`, external `*_thumbs` with `scaleDown_100.raw`: show them with `path` / `previewName` + `previewPath`); enum values `string`; JSON columns as an interface in the same file (`Credential`) or inline; `record_limits: Record<string, number>`.
 - `Model` (`base.ts`) keeps `id`, `created_at`, `updated_at`, `is_deleted` optional, don't make them required.
 
 ## Types (`src/lib/types/`)
-- Only types shared by several files: `PageProps`, `ValueProps` (`props.ts`), `ApiResponse`, `ApiError`, `ApiFile`, `Paginated` (`response.ts`), `HttpMethod` (`request.ts`), `Option`, `Image`. A type of one file stays in that file, a type of a util stays in the util (`Params` in `query.ts`, `Enums` in `system.ts`, `Replacements` in `data.ts`).
+- Only types shared by several files: `PageProps`, `ValueProps` (`props.ts`), `ApiResponse`, `ApiError`, `ApiFile`, `Paginated` (`response.ts`), `HttpMethod` (`request.ts`), `SelectOption` (`option.ts`), `Image`. A type of one file stays in that file, a type of a util stays in the util (`Params` in `query.ts`, `Enums` in `system.ts`, `Replacements` and `Translator` in `data.ts`).
 
 ## Config (`src/lib/config/`)
 - `app.ts`: typed exported constants (`appName`, `apiUrl` from `NEXT_PUBLIC_API_URL`, `maxFilesSizeMb`, `defaultLocale`, `languages`, type `Locale`). `menu.ts`: `menu` of the sidebar (see `pages-rules`).

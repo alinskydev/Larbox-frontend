@@ -41,20 +41,6 @@ export interface Category extends Model {
     children?: Category[];
 }
 
-export interface Specification extends Model {
-    id: number;
-    creator_id: number;
-    company_id: number;
-    name: Record<string, string>;
-    description: Record<string, string | null>;
-    created_at: string;
-    updated_at: string;
-
-    creator?: User;
-    company?: Company;
-    options?: Option[];
-}
-
 export interface Option extends Model {
     id: number;
     creator_id: number;
@@ -103,4 +89,18 @@ export interface Product extends Model {
     brand?: Brand;
     options?: Option[];
     price?: Price | null;
+}
+
+export interface Specification extends Model {
+    id: number;
+    creator_id: number;
+    company_id: number;
+    name: Record<string, string>;
+    description: Record<string, string | null>;
+    created_at: string;
+    updated_at: string;
+
+    creator?: User;
+    company?: Company;
+    options?: Option[];
 }

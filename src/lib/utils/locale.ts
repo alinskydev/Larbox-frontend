@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 import en from '@/lang/en.json';
 import uz from '@/lang/uz.json';
 import { defaultLocale, languages, type Locale } from '@/lib/config/app';
-import { type Replacements, replacePlaceholders } from '@/lib/utils/data';
+import { replacePlaceholders, type Translator } from '@/lib/utils/data';
 
 export async function getLocale(): Promise<Locale> {
     const cookieStore = await cookies();
@@ -18,7 +18,7 @@ export async function getTranslations(): Promise<Record<string, string>> {
     return dictionaries[locale];
 }
 
-export async function getTranslator(): Promise<(text: string, replacements?: Replacements) => string> {
+export async function getTranslator(): Promise<Translator> {
     const translations = await getTranslations();
 
     return (text, replacements) => replacePlaceholders(translations[text] ?? text, replacements);

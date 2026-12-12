@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { useInput } from '@/components/form/FormScope';
 import Combobox, { type ComboboxProps } from '@/components/inputs/particles/Combobox';
 import { useToast } from '@/components/providers/ToastProvider';
-import type { Option } from '@/lib/types/option';
+import type { SelectOption } from '@/lib/types/option';
 import { searchRecords } from '@/lib/utils/actions';
 import { dataGetText, toArray } from '@/lib/utils/data';
 import type { Params } from '@/lib/utils/query';
@@ -34,7 +34,7 @@ export default function RecordInput({
     const input = useInput<Value | Value[]>(name);
     const relationInput = useInput<Value | Value[]>(relation ?? name);
 
-    const records: Option[] = toArray(relationInput.value)
+    const records: SelectOption[] = toArray(relationInput.value)
         .filter((item) => typeof item === 'object')
         .map((item) => ({ id: item.id, name: dataGetText(item, relationField) }));
 
@@ -53,7 +53,7 @@ export default function RecordInput({
         }
     }, []);
 
-    async function load(params: Params, search?: string, page?: number): Promise<Option[]> {
+    async function load(params: Params, search?: string, page?: number): Promise<SelectOption[]> {
         const response = await searchRecords(url, urlField, params, search, page, urlFallbackField).catch(() => null);
 
         if (!response) throw new Error('Нет связи с сервером');

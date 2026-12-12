@@ -1,4 +1,5 @@
 export type Replacements = Record<string, string | number>;
+export type Translator = (text: string, replacements?: Replacements) => string;
 
 export function dataGet(data: unknown, path: string): unknown {
     if (isObject(data) && data[path] !== undefined) return data[path];

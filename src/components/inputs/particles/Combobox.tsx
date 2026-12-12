@@ -5,7 +5,7 @@ import { useInput } from '@/components/form/FormScope';
 import Chip from '@/components/inputs/particles/Chip';
 import InputWrapper, { type InputProps } from '@/components/inputs/particles/InputWrapper';
 import { useLocale } from '@/components/providers/LocaleProvider';
-import type { Option } from '@/lib/types/option';
+import type { SelectOption } from '@/lib/types/option';
 
 export interface ComboboxProps extends InputProps {
     isMultiple?: boolean;
@@ -13,10 +13,10 @@ export interface ComboboxProps extends InputProps {
 }
 
 interface Props extends ComboboxProps {
-    selected: Option[];
+    selected: SelectOption[];
     delay?: number;
-    load: (search: string, page: number) => Promise<Option[]>;
-    onChange: (selected: Option[]) => void;
+    load: (search: string, page: number) => Promise<SelectOption[]>;
+    onChange: (selected: SelectOption[]) => void;
 }
 
 export default function Combobox({
@@ -40,7 +40,7 @@ export default function Combobox({
     const [error, setError] = useState('');
     const [search, setSearch] = useState('');
     const [page, setPage] = useState(1);
-    const [options, setOptions] = useState<Option[]>([]);
+    const [options, setOptions] = useState<SelectOption[]>([]);
     const [activeIndex, setActiveIndex] = useState(0);
     const lastRequest = useRef(0);
 
@@ -91,15 +91,15 @@ export default function Combobox({
         if (isBottom && hasMore && !isLoading) find(search, page + 1);
     }
 
-    function isSelected(option: Option): boolean {
+    function isSelected(option: SelectOption): boolean {
         return selected.some(({ id }) => id === option.id);
     }
 
-    function remove(option: Option): void {
+    function remove(option: SelectOption): void {
         onChange(selected.filter(({ id }) => id !== option.id));
     }
 
-    function choose(option: Option): void {
+    function choose(option: SelectOption): void {
         if (!isMultiple) {
             onChange([option]);
             close();
