@@ -42,7 +42,7 @@ export default async function SaleShowPage({ params }: PageProps): Promise<React
                         value={sale.status}
                         module="Trade"
                         enumName="SaleStatus"
-                        colors={{ 'completed': 'green', 'partially_cancelled': 'yellow', 'fully_cancelled': 'red' }}
+                        colors={{ completed: 'green', partially_cancelled: 'yellow', fully_cancelled: 'red' }}
                     />
                 </ResourceField>
                 <ResourceField name="stock_id">
@@ -64,10 +64,10 @@ export default async function SaleShowPage({ params }: PageProps): Promise<React
             <ResourceTable
                 records={sale.products ?? []}
                 columns={{
-                    'product_id': (product) => <TextValue value={product.product_snapshot.name} />,
-                    'sale_price': (product) => <NumberValue value={product.sale_price} decimals={2} />,
-                    'sold_quantity': (product) => <NumberValue value={product.sold_quantity} decimals={2} />,
-                    'returned_quantity': (product) => <NumberValue value={product.returned_quantity} decimals={2} />,
+                    product_id: (product) => <TextValue value={product.product_snapshot.name} />,
+                    sale_price: (product) => <NumberValue value={product.sale_price} decimals={2} />,
+                    sold_quantity: (product) => <NumberValue value={product.sold_quantity} decimals={2} />,
+                    returned_quantity: (product) => <NumberValue value={product.returned_quantity} decimals={2} />,
                 }}
                 actions={(product) => <ResourceShowButton url={productUrl} record={product} />}
             />

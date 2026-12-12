@@ -43,12 +43,12 @@ export default async function LanguageIndexPage({ searchParams }: PageProps): Pr
             <ResourceTable
                 records={languages.data}
                 columns={{
-                    'image': (language) => <ImageValue value={language.image} />,
-                    'name': (language) => <TextValue value={language.name} />,
-                    'code': (language) => <TextValue value={language.code} />,
-                    'is_active': (language) => <BooleanValue value={language.is_active} />,
-                    'is_main': (language) => <BooleanValue value={language.is_main} />,
-                    'created_at': (language) => <DateTimeValue value={language.created_at} />,
+                    image: (language) => <ImageValue value={language.image} />,
+                    name: (language) => <TextValue value={language.name} />,
+                    code: (language) => <TextValue value={language.code} />,
+                    is_active: (language) => <BooleanValue value={language.is_active} />,
+                    is_main: (language) => <BooleanValue value={language.is_main} />,
+                    created_at: (language) => <DateTimeValue value={language.created_at} />,
                 }}
                 actions={(language) => (
                     <>

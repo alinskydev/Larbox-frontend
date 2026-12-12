@@ -23,7 +23,7 @@ describe('InputWrapper', () => {
         render(
             <LocaleProvider
                 locale="en"
-                translations={{ 'name': 'Name', 'Как в документах': 'As in documents' }}
+                translations={{ name: 'Name', 'Как в документах': 'As in documents' }}
                 enums={{}}
             >
                 <FormScope locale="en">

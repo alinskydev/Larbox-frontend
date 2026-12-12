@@ -13,8 +13,8 @@ interface Toast {
 }
 
 const colors: Record<ToastColor, string> = {
-    'success': 'bg-teal-700',
-    'error': 'bg-red-700',
+    success: 'bg-teal-700',
+    error: 'bg-red-700',
 };
 
 const ToastContext = createContext<ShowToast>(() => {});

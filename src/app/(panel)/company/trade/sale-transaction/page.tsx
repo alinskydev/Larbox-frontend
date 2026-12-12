@@ -53,30 +53,30 @@ export default async function SaleTransactionIndexPage({ searchParams }: PagePro
             <ResourceTable
                 records={transactions.data}
                 columns={{
-                    'id': (transaction) => <TextValue value={transaction.id} />,
-                    'sale_id': (transaction) => (
+                    id: (transaction) => <TextValue value={transaction.id} />,
+                    sale_id: (transaction) => (
                         <LinkValue
                             value={transaction.sale_id}
                             href={`/company/trade/sale/${transaction.sale_id}/show`}
                         />
                     ),
-                    'type': (transaction) => (
+                    type: (transaction) => (
                         <EnumValue
                             value={transaction.type}
                             module="Trade"
                             enumName="SaleTransactionType"
-                            colors={{ 'payment': 'green', 'refund': 'red' }}
+                            colors={{ payment: 'green', refund: 'red' }}
                         />
                     ),
-                    'payment_type': (transaction) => (
+                    payment_type: (transaction) => (
                         <EnumValue
                             value={transaction.payment_type}
                             module="Trade"
                             enumName="SaleTransactionPaymentType"
                         />
                     ),
-                    'amount': (transaction) => <NumberValue value={transaction.amount} decimals={2} />,
-                    'created_at': (transaction) => <DateTimeValue value={transaction.created_at} />,
+                    amount: (transaction) => <NumberValue value={transaction.amount} decimals={2} />,
+                    created_at: (transaction) => <DateTimeValue value={transaction.created_at} />,
                 }}
                 actions={(transaction) => <ResourceShowButton url={url} record={transaction} />}
             />

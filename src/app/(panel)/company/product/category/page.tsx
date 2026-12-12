@@ -60,8 +60,8 @@ export default async function CategoryIndexPage({ searchParams }: PageProps): Pr
             <ResourceTable
                 records={categories.data}
                 columns={{
-                    'name': (category) => <TextValue value={category.full_localized_name} />,
-                    'created_at': (category) => <DateTimeValue value={category.created_at} />,
+                    name: (category) => <TextValue value={category.full_localized_name} />,
+                    created_at: (category) => <DateTimeValue value={category.created_at} />,
                 }}
                 actions={(category) => (
                     <>

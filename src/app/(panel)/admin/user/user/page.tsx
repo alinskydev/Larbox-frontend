@@ -70,12 +70,12 @@ export default async function UserIndexPage({ searchParams }: PageProps): Promis
             <ResourceTable
                 records={users.data}
                 columns={{
-                    'username': (user) => <LinkValue value={user.username} href={`mailto:${user.username}`} />,
+                    username: (user) => <LinkValue value={user.username} href={`mailto:${user.username}`} />,
                     'profile.full_name': (user) => <TextValue value={user.profile?.full_name} />,
-                    'phone': (user) => <TextValue value={user.phone} />,
-                    'type': (user) => <EnumValue value={user.type} module="User" enumName="UserType" />,
-                    'company_id': (user) => <TextValue value={user.company?.name} />,
-                    'created_at': (user) => <DateTimeValue value={user.created_at} />,
+                    phone: (user) => <TextValue value={user.phone} />,
+                    type: (user) => <EnumValue value={user.type} module="User" enumName="UserType" />,
+                    company_id: (user) => <TextValue value={user.company?.name} />,
+                    created_at: (user) => <DateTimeValue value={user.created_at} />,
                 }}
                 actions={(user) => (
                     <>

@@ -57,20 +57,20 @@ export default async function SaleIndexPage({ searchParams }: PageProps): Promis
             <ResourceTable
                 records={sales.data}
                 columns={{
-                    'id': (sale) => <TextValue value={sale.id} />,
-                    'status': (sale) => (
+                    id: (sale) => <TextValue value={sale.id} />,
+                    status: (sale) => (
                         <EnumValue
                             value={sale.status}
                             module="Trade"
                             enumName="SaleStatus"
-                            colors={{ 'completed': 'green', 'partially_cancelled': 'yellow', 'fully_cancelled': 'red' }}
+                            colors={{ completed: 'green', partially_cancelled: 'yellow', fully_cancelled: 'red' }}
                         />
                     ),
-                    'stock_id': (sale) => <TextValue value={sale.stock?.name} />,
-                    'creator_id': (sale) => (
+                    stock_id: (sale) => <TextValue value={sale.stock?.name} />,
+                    creator_id: (sale) => (
                         <TextValue value={sale.creator?.profile?.full_name || sale.creator?.username} />
                     ),
-                    'created_at': (sale) => <DateTimeValue value={sale.created_at} />,
+                    created_at: (sale) => <DateTimeValue value={sale.created_at} />,
                 }}
                 actions={(sale) => <ResourceShowButton url={url} record={sale} />}
             />

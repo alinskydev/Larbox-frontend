@@ -7,7 +7,7 @@ describe('toQuery', () => {
     });
 
     it('skips empty values', () => {
-        expect(toQuery({ 'filter.name': '', 'page': '2' })).toBe('page=2');
+        expect(toQuery({ 'filter.name': '', page: '2' })).toBe('page=2');
     });
 });
 
@@ -22,6 +22,6 @@ describe('toApiQuery', () => {
     });
 
     it('keeps other names as they are', () => {
-        expect(toApiQuery({ 'page': '2', 'with[]': ['parent'] })).toBe('page=2&with%5B%5D=parent');
+        expect(toApiQuery({ page: '2', 'with[]': ['parent'] })).toBe('page=2&with%5B%5D=parent');
     });
 });

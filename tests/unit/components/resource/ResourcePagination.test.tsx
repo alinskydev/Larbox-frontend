@@ -6,7 +6,7 @@ describe('ResourcePagination', () => {
     it('keeps the params in the links to the pages', async () => {
         render(
             await ResourcePagination({
-                params: { 'filter.name': 'Larbox', 'page': '2' },
+                params: { 'filter.name': 'Larbox', page: '2' },
                 meta: { current_page: 2, last_page: 3, total: 25 },
             }),
         );

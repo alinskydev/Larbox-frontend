@@ -24,9 +24,9 @@ export default async function CategoryMovePage(): Promise<ReactNode> {
                     <SelectInput
                         name="position"
                         options={{
-                            'before': 'Перед категорией',
-                            'after': 'После категории',
-                            'into': 'Внутрь категории',
+                            before: 'Перед категорией',
+                            after: 'После категории',
+                            into: 'Внутрь категории',
                         }}
                     />
                     <RecordInput name="destination_id" url="common/record/product_category_list" urlField="value" />

@@ -9,8 +9,8 @@ const recordAction = {
     id: 1,
     auditable_id: 5,
     type: 'update',
-    old_values: { 'Название': 'Old phone' },
-    new_values: { 'Название': 'New phone' },
+    old_values: { Название: 'Old phone' },
+    new_values: { Название: 'New phone' },
     creator: { username: 'director', profile: { full_name: '' } },
     created_at: '2026-12-09 10:00:00',
 };

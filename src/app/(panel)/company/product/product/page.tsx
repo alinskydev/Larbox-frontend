@@ -38,7 +38,7 @@ export default async function ProductIndexPage({ searchParams }: PageProps): Pro
     return (
         <>
             <PageHeader title={__('Товары')}>
-                <ResourceDownloadButton url={url} params={{ ...params, 'format': 'excel' }}>
+                <ResourceDownloadButton url={url} params={{ ...params, format: 'excel' }}>
                     {__('Экспорт в Excel')}
                 </ResourceDownloadButton>
                 <Can permission={`${url}/excel-import/process`}>
@@ -60,7 +60,7 @@ export default async function ProductIndexPage({ searchParams }: PageProps): Pro
                     name="filter.parent_id"
                     label="Вариации"
                     emptyText="Вместе с вариациями"
-                    options={{ 'none': 'Без вариаций' }}
+                    options={{ none: 'Без вариаций' }}
                 />
                 <TextInput name="filter.price.price.0" label="Цена от" type="number" />
                 <TextInput name="filter.price.price.1" label="Цена до" type="number" />
@@ -82,15 +82,15 @@ export default async function ProductIndexPage({ searchParams }: PageProps): Pro
             <ResourceTable
                 records={products.data}
                 columns={{
-                    'image_list': (product) => (
+                    image_list: (product) => (
                         <ImageValue value={product.image_list_thumbs[0]} path="scaleDown_100.raw" />
                     ),
-                    'name': (product) => <TextValue value={product.full_name} />,
-                    'category_id': (product) => <TextValue value={product.category?.full_localized_name} />,
-                    'brand_id': (product) => <TextValue value={product.brand?.name} />,
-                    'barcode': (product) => <TextValue value={product.barcode} />,
-                    'price': (product) => <NumberValue value={product.price?.price} decimals={2} />,
-                    'created_at': (product) => <DateTimeValue value={product.created_at} />,
+                    name: (product) => <TextValue value={product.full_name} />,
+                    category_id: (product) => <TextValue value={product.category?.full_localized_name} />,
+                    brand_id: (product) => <TextValue value={product.brand?.name} />,
+                    barcode: (product) => <TextValue value={product.barcode} />,
+                    price: (product) => <NumberValue value={product.price?.price} decimals={2} />,
+                    created_at: (product) => <DateTimeValue value={product.created_at} />,
                 }}
                 actions={(product) => (
                     <>

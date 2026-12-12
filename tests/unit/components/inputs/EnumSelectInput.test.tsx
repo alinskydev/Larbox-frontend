@@ -4,7 +4,9 @@ import FormScope from '@/components/form/FormScope';
 import EnumSelectInput from '@/components/inputs/EnumSelectInput';
 import LocaleProvider from '@/components/providers/LocaleProvider';
 
-const enums = { Trade: { PurchaseStatus: { pending: 'Ожидает', completed: 'Завершено', cancelled: 'Отменено' } } };
+const enums = {
+    Trade: { PurchaseStatus: { pending: 'Ожидает', completed: 'Завершено', cancelled: 'Отменено' } },
+};
 
 describe('EnumSelectInput', () => {
     it('renders the options of the enum and selects the value of the record', () => {

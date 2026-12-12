@@ -73,14 +73,14 @@ export default async function CompanyIndexPage({ searchParams }: PageProps): Pro
             <ResourceTable
                 records={companies.data}
                 columns={{
-                    'logo': (company) => <ImageValue value={company.logo} />,
-                    'name': (company) => <TextValue value={company.name} />,
-                    'parent_id': (company) => <TextValue value={company.parent?.name} />,
-                    'subscription_id': (company) => <TextValue value={company.subscription?.name} />,
+                    logo: (company) => <ImageValue value={company.logo} />,
+                    name: (company) => <TextValue value={company.name} />,
+                    parent_id: (company) => <TextValue value={company.parent?.name} />,
+                    subscription_id: (company) => <TextValue value={company.subscription?.name} />,
                     'director.username': ({ director }) => (
                         <LinkValue value={director?.username} href={`mailto:${director?.username}`} />
                     ),
-                    'created_at': (company) => <DateTimeValue value={company.created_at} />,
+                    created_at: (company) => <DateTimeValue value={company.created_at} />,
                 }}
                 actions={(company) => (
                     <>

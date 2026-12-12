@@ -46,16 +46,16 @@ export default async function PurchaseProductIndexPage({ searchParams }: PagePro
             <ResourceTable
                 records={products.data}
                 columns={{
-                    'purchase_id': (product) => (
+                    purchase_id: (product) => (
                         <LinkValue
                             value={product.purchase_id}
                             href={`/company/trade/purchase/${product.purchase_id}/show`}
                         />
                     ),
-                    'product_id': (product) => <TextValue value={product.product?.full_name} />,
-                    'quantity': (product) => <NumberValue value={product.quantity} decimals={2} />,
-                    'purchase_price': (product) => <NumberValue value={product.purchase_price} decimals={2} />,
-                    'sale_price': (product) => <NumberValue value={product.sale_price} decimals={2} />,
+                    product_id: (product) => <TextValue value={product.product?.full_name} />,
+                    quantity: (product) => <NumberValue value={product.quantity} decimals={2} />,
+                    purchase_price: (product) => <NumberValue value={product.purchase_price} decimals={2} />,
+                    sale_price: (product) => <NumberValue value={product.sale_price} decimals={2} />,
                 }}
                 actions={(product) => <ResourceShowButton url={url} record={product} />}
             />

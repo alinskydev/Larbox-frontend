@@ -59,9 +59,9 @@ export default async function SpecificationIndexPage({ searchParams }: PageProps
             <ResourceTable
                 records={specifications.data}
                 columns={{
-                    'name': (specification) => <LocalizedValue value={specification.name} />,
-                    'description': (specification) => <LocalizedValue value={specification.description} />,
-                    'created_at': (specification) => <DateTimeValue value={specification.created_at} />,
+                    name: (specification) => <LocalizedValue value={specification.name} />,
+                    description: (specification) => <LocalizedValue value={specification.description} />,
+                    created_at: (specification) => <DateTimeValue value={specification.created_at} />,
                 }}
                 actions={(specification) => (
                     <>

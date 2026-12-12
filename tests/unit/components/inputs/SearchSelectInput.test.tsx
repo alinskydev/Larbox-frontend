@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import FormScope from '@/components/form/FormScope';
 import SearchSelectInput from '@/components/inputs/SearchSelectInput';
 
-const options = { 'tashkent': 'Tashkent', 'samarkand': 'Samarkand', 'bukhara': 'Bukhara' };
+const options = { tashkent: 'Tashkent', samarkand: 'Samarkand', bukhara: 'Bukhara' };
 
 describe('SearchSelectInput', () => {
     it('takes the selected option from the record', () => {

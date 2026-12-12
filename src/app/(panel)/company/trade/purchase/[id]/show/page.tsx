@@ -70,7 +70,7 @@ export default async function PurchaseShowPage({ params }: PageProps): Promise<R
                         value={purchase.status}
                         module="Trade"
                         enumName="PurchaseStatus"
-                        colors={{ 'pending': 'yellow', 'completed': 'green', 'cancelled': 'red' }}
+                        colors={{ pending: 'yellow', completed: 'green', cancelled: 'red' }}
                     />
                 </ResourceField>
                 <ResourceField name="stock_id">
@@ -95,10 +95,10 @@ export default async function PurchaseShowPage({ params }: PageProps): Promise<R
             <ResourceTable
                 records={purchase.products ?? []}
                 columns={{
-                    'product_id': (product) => <TextValue value={product.product?.full_name} />,
-                    'quantity': (product) => <NumberValue value={product.quantity} decimals={2} />,
-                    'purchase_price': (product) => <NumberValue value={product.purchase_price} decimals={2} />,
-                    'sale_price': (product) => <NumberValue value={product.sale_price} decimals={2} />,
+                    product_id: (product) => <TextValue value={product.product?.full_name} />,
+                    quantity: (product) => <NumberValue value={product.quantity} decimals={2} />,
+                    purchase_price: (product) => <NumberValue value={product.purchase_price} decimals={2} />,
+                    sale_price: (product) => <NumberValue value={product.sale_price} decimals={2} />,
                 }}
                 actions={(product) => (
                     <>

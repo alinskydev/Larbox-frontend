@@ -52,9 +52,9 @@ export default async function OptionIndexPage({ searchParams }: PageProps): Prom
             <ResourceTable
                 records={options.data}
                 columns={{
-                    'name': (option) => <LocalizedValue value={option.name} />,
-                    'specification_id': (option) => <LocalizedValue value={option.specification?.name} />,
-                    'created_at': (option) => <DateTimeValue value={option.created_at} />,
+                    name: (option) => <LocalizedValue value={option.name} />,
+                    specification_id: (option) => <LocalizedValue value={option.specification?.name} />,
+                    created_at: (option) => <DateTimeValue value={option.created_at} />,
                 }}
                 actions={(option) => <ResourceShowButton url={url} record={option} />}
             />

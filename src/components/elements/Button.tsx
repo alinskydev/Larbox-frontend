@@ -7,10 +7,10 @@ type ButtonProps = ComponentProps<'button'> & { href?: undefined };
 type Props = (ButtonProps | ComponentProps<typeof Link>) & { color?: ButtonColor };
 
 const colors: Record<ButtonColor, string> = {
-    'primary': 'border-teal-700 bg-teal-700 text-white shadow-xs hover:bg-teal-800',
-    'secondary': 'border-gray-300 bg-white shadow-xs hover:bg-gray-50',
-    'link': 'border-transparent text-teal-700 hover:bg-teal-50',
-    'danger': 'border-transparent text-red-700 hover:bg-red-50',
+    primary: 'border-teal-700 bg-teal-700 text-white shadow-xs hover:bg-teal-800',
+    secondary: 'border-gray-300 bg-white shadow-xs hover:bg-gray-50',
+    link: 'border-transparent text-teal-700 hover:bg-teal-50',
+    danger: 'border-transparent text-red-700 hover:bg-red-50',
 };
 
 export default function Button({ color = 'secondary', className = '', ...attributes }: Props): ReactNode {

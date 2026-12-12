@@ -13,7 +13,7 @@ interface Props {
 }
 
 export default function RowsInput({ name, className = '', children }: Props): ReactNode {
-    const steps: Record<string, number> = { 'ArrowDown': 1, 'ArrowUp': -1 };
+    const steps: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
     const { __ } = useLocale();
     const input = useInput<object[]>(name);
     const [rows, setRows] = useState(toArray(input.value).map((record, key) => ({ key, record })));

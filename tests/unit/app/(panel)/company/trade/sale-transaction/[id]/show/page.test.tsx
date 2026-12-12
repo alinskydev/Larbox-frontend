@@ -6,9 +6,9 @@ import { renderServer } from '@tests/unit/server';
 import { get } from '@/lib/utils/api';
 
 const enums = {
-    'Trade': {
-        'SaleTransactionType': { 'refund': 'Возврат' },
-        'SaleTransactionPaymentType': { 'cash': 'Наличные' },
+    Trade: {
+        SaleTransactionType: { refund: 'Возврат' },
+        SaleTransactionPaymentType: { cash: 'Наличные' },
     },
 };
 

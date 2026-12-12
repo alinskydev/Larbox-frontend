@@ -35,7 +35,7 @@ describe('recordRequest', () => {
         await recordRequest(
             'GET',
             'common/system',
-            { 'Accept-Language': 'en', 'Authorization': 'Bearer 3|token' },
+            { 'Accept-Language': 'en', Authorization: 'Bearer 3|token' },
             Response.json({}),
             10,
         );

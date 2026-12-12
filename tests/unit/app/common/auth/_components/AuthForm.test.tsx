@@ -39,7 +39,7 @@ describe('AuthForm', () => {
         expect(url).toBe(`${apiUrl}/common/auth/login`);
         expect(init).toMatchObject({
             method: 'POST',
-            headers: { 'Accept': 'application/json', 'Accept-Language': 'en' },
+            headers: { Accept: 'application/json', 'Accept-Language': 'en' },
         });
         expect((init?.body as FormData).get('username')).toBe('admin@local.host');
     });

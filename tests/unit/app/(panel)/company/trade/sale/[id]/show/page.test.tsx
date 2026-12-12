@@ -7,7 +7,7 @@ import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
 import { get } from '@/lib/utils/api';
 
-const enums = { 'Trade': { 'SaleStatus': { 'partially_cancelled': 'Частично отменено' } } };
+const enums = { Trade: { SaleStatus: { partially_cancelled: 'Частично отменено' } } };
 
 const sale = {
     id: 1,

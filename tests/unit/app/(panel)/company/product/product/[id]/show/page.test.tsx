@@ -65,9 +65,7 @@ describe('Company product show page', () => {
 
         await userEvent.click(screen.getByRole('button', { name: 'Скачать PDF' }));
 
-        await waitFor(() =>
-            expect(downloadFile).toHaveBeenCalledWith('company/product/product/2', { 'format': 'pdf' }),
-        );
+        await waitFor(() => expect(downloadFile).toHaveBeenCalledWith('company/product/product/2', { format: 'pdf' }));
     });
 
     it('shows the update button by the permission', async () => {

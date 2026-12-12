@@ -6,7 +6,7 @@ import HttpSelectValue from '@/components/values/HttpSelectValue';
 import type { ApiResponse } from '@/lib/types/response';
 import { sendRequest } from '@/lib/utils/actions';
 
-const options = { 'active': 'Активна', 'blocked': 'Заблокирована' };
+const options = { active: 'Активна', blocked: 'Заблокирована' };
 
 describe('HttpSelectValue', () => {
     it('saves the chosen value', async () => {

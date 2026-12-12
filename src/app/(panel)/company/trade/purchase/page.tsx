@@ -59,20 +59,20 @@ export default async function PurchaseIndexPage({ searchParams }: PageProps): Pr
             <ResourceTable
                 records={purchases.data}
                 columns={{
-                    'id': (purchase) => <TextValue value={purchase.id} />,
-                    'status': (purchase) => (
+                    id: (purchase) => <TextValue value={purchase.id} />,
+                    status: (purchase) => (
                         <EnumValue
                             value={purchase.status}
                             module="Trade"
                             enumName="PurchaseStatus"
-                            colors={{ 'pending': 'yellow', 'completed': 'green', 'cancelled': 'red' }}
+                            colors={{ pending: 'yellow', completed: 'green', cancelled: 'red' }}
                         />
                     ),
-                    'stock_id': (purchase) => <TextValue value={purchase.stock?.name} />,
-                    'creator_id': (purchase) => (
+                    stock_id: (purchase) => <TextValue value={purchase.stock?.name} />,
+                    creator_id: (purchase) => (
                         <TextValue value={purchase.creator?.profile?.full_name || purchase.creator?.username} />
                     ),
-                    'created_at': (purchase) => <DateTimeValue value={purchase.created_at} />,
+                    created_at: (purchase) => <DateTimeValue value={purchase.created_at} />,
                 }}
                 actions={(purchase) => (
                     <>

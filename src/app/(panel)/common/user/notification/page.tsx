@@ -47,12 +47,12 @@ export default async function NotificationIndexPage({ searchParams }: PageProps)
             <ResourceTable
                 records={notifications.data}
                 columns={{
-                    'created_at': (notification) => <DateTimeValue value={notification.created_at} />,
-                    'type': (notification) => (
+                    created_at: (notification) => <DateTimeValue value={notification.created_at} />,
+                    type: (notification) => (
                         <EnumValue value={notification.type} module="User" enumName="NotificationType" />
                     ),
-                    'text': (notification) => <LongTextValue value={notification.text} />,
-                    'is_seen': (notification) => <BooleanValue value={notification.is_seen} />,
+                    text: (notification) => <LongTextValue value={notification.text} />,
+                    is_seen: (notification) => <BooleanValue value={notification.is_seen} />,
                 }}
                 actions={(notification) => <ResourceShowButton url={url} record={notification} isPublic />}
             />

@@ -68,7 +68,7 @@ describe('Company product index page', () => {
         await waitFor(() =>
             expect(downloadFile).toHaveBeenCalledWith('company/product/product', {
                 'filter.search': 'Prod',
-                'format': 'excel',
+                format: 'excel',
             }),
         );
     });

@@ -57,9 +57,9 @@ export default async function SubscriptionIndexPage({ searchParams }: PageProps)
             <ResourceTable
                 records={subscriptions.data}
                 columns={{
-                    'name': (subscription) => <TextValue value={subscription.name} />,
-                    'description': (subscription) => <LongTextValue value={subscription.description} />,
-                    'created_at': (subscription) => <DateTimeValue value={subscription.created_at} />,
+                    name: (subscription) => <TextValue value={subscription.name} />,
+                    description: (subscription) => <LongTextValue value={subscription.description} />,
+                    created_at: (subscription) => <DateTimeValue value={subscription.created_at} />,
                 }}
                 actions={(subscription) => (
                     <>

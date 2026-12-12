@@ -34,7 +34,7 @@ export default async function RecordActionIndexPage({ searchParams }: PageProps)
                 <SelectInput
                     name="filter.auditable_type"
                     emptyText="Все"
-                    options={{ 'product': 'Товар', 'product_specification': 'Характеристика', 'user': 'Пользователь' }}
+                    options={{ product: 'Товар', product_specification: 'Характеристика', user: 'Пользователь' }}
                 />
                 <TextInput name="filter.auditable_id" type="number" />
                 <EnumSelectInput name="filter.type" module="Audit" enumName="RecordActionType" emptyText="Все" />
@@ -49,14 +49,14 @@ export default async function RecordActionIndexPage({ searchParams }: PageProps)
             <ResourceTable
                 records={recordActions.data}
                 columns={{
-                    'type': (recordAction) => (
+                    type: (recordAction) => (
                         <EnumValue value={recordAction.type} module="Audit" enumName="RecordActionType" />
                     ),
-                    'auditable_id': (recordAction) => <TextValue value={recordAction.auditable_id} />,
-                    'creator_id': (recordAction) => (
+                    auditable_id: (recordAction) => <TextValue value={recordAction.auditable_id} />,
+                    creator_id: (recordAction) => (
                         <TextValue value={recordAction.creator?.profile?.full_name || recordAction.creator?.username} />
                     ),
-                    'created_at': (recordAction) => <DateTimeValue value={recordAction.created_at} />,
+                    created_at: (recordAction) => <DateTimeValue value={recordAction.created_at} />,
                 }}
                 actions={(recordAction) => <ResourceShowButton url={url} record={recordAction} />}
             />

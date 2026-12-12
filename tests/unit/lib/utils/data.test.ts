@@ -11,7 +11,7 @@ describe('dataGet', () => {
     });
 
     it('prefers a key that contains dots', () => {
-        expect(dataGet({ 'record_limits.user': 5, 'record_limits': { user: 7 } }, 'record_limits.user')).toBe(5);
+        expect(dataGet({ 'record_limits.user': 5, record_limits: { user: 7 } }, 'record_limits.user')).toBe(5);
     });
 
     it('returns undefined when a part of the path is missing', () => {

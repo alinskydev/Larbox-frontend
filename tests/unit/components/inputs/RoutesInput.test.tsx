@@ -11,7 +11,7 @@ const routes = {
         product: {
             product: {
                 'excel-import': { example: 'company.product.product.excel-import.example' },
-                'index': 'company.product.product.index',
+                index: 'company.product.product.index',
             },
         },
     },

@@ -60,9 +60,9 @@ export default async function StockIndexPage({ searchParams }: PageProps): Promi
             <ResourceTable
                 records={stocks.data}
                 columns={{
-                    'name': (stock) => <TextValue value={stock.name} />,
-                    'product_quantity': (stock) => <NumberValue value={stock.product_quantity} decimals={2} />,
-                    'created_at': (stock) => <DateTimeValue value={stock.created_at} />,
+                    name: (stock) => <TextValue value={stock.name} />,
+                    product_quantity: (stock) => <NumberValue value={stock.product_quantity} decimals={2} />,
+                    created_at: (stock) => <DateTimeValue value={stock.created_at} />,
                 }}
                 actions={(stock) => (
                     <>

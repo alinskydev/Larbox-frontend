@@ -22,7 +22,7 @@ export default function AuthForm({ url, redirectUrl, successText = '', children 
         const response = await fetch(`${apiUrl}/${url}`, {
             method: 'POST',
             headers: {
-                'Accept': 'application/json',
+                Accept: 'application/json',
                 'Accept-Language': locale,
             },
             body,

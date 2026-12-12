@@ -9,7 +9,7 @@ export const maxFilesSizeMb: number = 3;
 export const defaultLocale: Locale = 'ru';
 
 export const languages: Record<Locale, string> = {
-    'ru': 'Русский',
-    'en': 'English',
-    'uz': "O'zbek",
+    ru: 'Русский',
+    en: 'English',
+    uz: "O'zbek",
 };

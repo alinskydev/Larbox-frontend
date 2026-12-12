@@ -30,7 +30,7 @@ export default async function ProductShowPage({ params }: PageProps): Promise<Re
     return (
         <>
             <PageHeader title={product.full_name} backUrl={`/${url}`}>
-                <ResourceDownloadButton url={`${url}/${id}`} params={{ 'format': 'pdf' }}>
+                <ResourceDownloadButton url={`${url}/${id}`} params={{ format: 'pdf' }}>
                     {__('Скачать PDF')}
                 </ResourceDownloadButton>
                 <Can permission={`${url}/update`}>

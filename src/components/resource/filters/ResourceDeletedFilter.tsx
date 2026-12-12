@@ -14,7 +14,7 @@ export default function ResourceDeletedFilter({ url, isSuperadminOnly = false }:
             name="show.0"
             label="Удалённые записи"
             emptyText="Без удалённых"
-            options={{ 'with_deleted': 'Вместе с удалёнными', 'only_deleted': 'Только удалённые' }}
+            options={{ with_deleted: 'Вместе с удалёнными', only_deleted: 'Только удалённые' }}
         />
     );
 

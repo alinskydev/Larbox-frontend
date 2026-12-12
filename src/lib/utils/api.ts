@@ -18,9 +18,9 @@ export async function request<T>(
     const locale = await getLocale();
     const cookieStore = await cookies();
     const headers = {
-        'Accept': 'application/json',
+        Accept: 'application/json',
         'Accept-Language': locale,
-        'Authorization': cookieStore.get('token')?.value ?? '',
+        Authorization: cookieStore.get('token')?.value ?? '',
         'Idempotency-Key': idempotencyKey,
     };
 

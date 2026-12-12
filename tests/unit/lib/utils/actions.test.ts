@@ -139,7 +139,7 @@ describe('downloadFile', () => {
         const file = { name: 'products.xlsx', type: 'application/xlsx', content: 'UERG' };
         vi.mocked(request).mockResolvedValue({ ok: true, status: 200, data: file });
 
-        const response = await downloadFile('company/product/product', { 'filter.name': 'Pen', 'format': 'excel' });
+        const response = await downloadFile('company/product/product', { 'filter.name': 'Pen', format: 'excel' });
 
         expect(response.data).toEqual(file);
         expect(request).toHaveBeenCalledWith('GET', 'company/product/product?filter%5Bname%5D=Pen&format=excel');

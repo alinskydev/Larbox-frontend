@@ -33,8 +33,8 @@ describe('Company category move page', () => {
             expect.any(String),
         );
         expect(Object.fromEntries(vi.mocked(sendRequest).mock.calls[0]![2])).toMatchObject({
-            'source_id': '3',
-            'position': 'into',
+            source_id: '3',
+            position: 'into',
         });
     });
 

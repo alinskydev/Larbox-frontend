@@ -31,7 +31,7 @@ export default async function SaleTransactionShowPage({ params }: PageProps): Pr
                         value={transaction.type}
                         module="Trade"
                         enumName="SaleTransactionType"
-                        colors={{ 'payment': 'green', 'refund': 'red' }}
+                        colors={{ payment: 'green', refund: 'red' }}
                     />
                 </ResourceField>
                 <ResourceField name="payment_type">

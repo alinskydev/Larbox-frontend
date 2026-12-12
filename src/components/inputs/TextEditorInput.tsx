@@ -6,10 +6,10 @@ import InputWrapper, { type InputProps } from '@/components/inputs/particles/Inp
 import { useLocale } from '@/components/providers/LocaleProvider';
 
 const blocks: Record<string, string> = {
-    'div': 'Обычный текст',
-    'h2': 'Заголовок',
-    'h3': 'Подзаголовок',
-    'blockquote': 'Цитата',
+    div: 'Обычный текст',
+    h2: 'Заголовок',
+    h3: 'Подзаголовок',
+    blockquote: 'Цитата',
 };
 
 const tools: { command: string; icon: string; title: string; question?: string }[] = [

@@ -9,7 +9,7 @@ describe('EnumValue', () => {
     it('shows the label of the value from the enums in its color', () => {
         render(
             <LocaleProvider locale="ru" translations={{}} enums={enums}>
-                <EnumValue value="pending" module="Trade" enumName="PurchaseStatus" colors={{ 'pending': 'yellow' }} />
+                <EnumValue value="pending" module="Trade" enumName="PurchaseStatus" colors={{ pending: 'yellow' }} />
             </LocaleProvider>,
         );
 

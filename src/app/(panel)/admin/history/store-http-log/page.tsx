@@ -59,14 +59,12 @@ export default async function StoreHttpLogIndexPage({ searchParams }: PageProps)
             <ResourceTable
                 records={logs.data}
                 columns={{
-                    'request_path': (log) => <TextValue value={log.request_path} />,
-                    'response_status': (log) => <TextValue value={log.response_status} />,
-                    'company_id': (log) => <TextValue value={log.company_id} />,
-                    'creator_id': (log) => (
-                        <TextValue value={log.creator?.profile?.full_name || log.creator?.username} />
-                    ),
-                    'ip': (log) => <TextValue value={log.ip} />,
-                    'created_at': (log) => <DateTimeValue value={log.created_at} />,
+                    request_path: (log) => <TextValue value={log.request_path} />,
+                    response_status: (log) => <TextValue value={log.response_status} />,
+                    company_id: (log) => <TextValue value={log.company_id} />,
+                    creator_id: (log) => <TextValue value={log.creator?.profile?.full_name || log.creator?.username} />,
+                    ip: (log) => <TextValue value={log.ip} />,
+                    created_at: (log) => <DateTimeValue value={log.created_at} />,
                 }}
                 actions={(log) => (
                     <ResourceShowButton

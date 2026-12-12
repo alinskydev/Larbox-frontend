@@ -22,7 +22,7 @@ export default function SeoMetaInput(): ReactNode {
     });
 
     return (
-        <FormScope record={{ 'seo_meta': Object.fromEntries(seoMeta) }}>
+        <FormScope record={{ seo_meta: Object.fromEntries(seoMeta) }}>
             <LocalizedInput>
                 <TextareaInput name="seo_meta" rows={3} />
             </LocalizedInput>

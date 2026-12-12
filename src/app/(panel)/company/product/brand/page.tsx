@@ -61,9 +61,9 @@ export default async function BrandIndexPage({ searchParams }: PageProps): Promi
             <ResourceTable
                 records={brands.data}
                 columns={{
-                    'image': (brand) => <ImagesValue value={toArray(brand.image_thumbs)} path="scaleDown_100.raw" />,
-                    'name': (brand) => <TextValue value={brand.name} />,
-                    'created_at': (brand) => <DateTimeValue value={brand.created_at} />,
+                    image: (brand) => <ImagesValue value={toArray(brand.image_thumbs)} path="scaleDown_100.raw" />,
+                    name: (brand) => <TextValue value={brand.name} />,
+                    created_at: (brand) => <DateTimeValue value={brand.created_at} />,
                 }}
                 actions={(brand) => (
                     <>

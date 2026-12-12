@@ -9,7 +9,7 @@ import { createUser } from '@tests/unit/user';
 import { sendRequest } from '@/lib/utils/actions';
 import { get } from '@/lib/utils/api';
 
-const enums = { 'Trade': { 'PurchaseStatus': { 'pending': 'Ожидает' } } };
+const enums = { Trade: { PurchaseStatus: { pending: 'Ожидает' } } };
 
 const purchase = {
     id: 1,

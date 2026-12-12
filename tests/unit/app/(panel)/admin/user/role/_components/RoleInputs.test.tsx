@@ -37,11 +37,11 @@ describe('RoleInputs', () => {
                 locale="ru"
                 translations={{}}
                 enums={{
-                    'User': {
-                        'UserType': {
-                            'admin': 'Администратор',
-                            'company_director': 'Директор компании',
-                            'company_employee': 'Сотрудник компании',
+                    User: {
+                        UserType: {
+                            admin: 'Администратор',
+                            company_director: 'Директор компании',
+                            company_employee: 'Сотрудник компании',
                         },
                     },
                 }}

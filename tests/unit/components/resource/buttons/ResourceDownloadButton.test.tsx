@@ -15,7 +15,7 @@ describe('ResourceDownloadButton', () => {
         });
 
         render(
-            <ResourceDownloadButton url="company/product/product" params={{ 'format': 'excel' }}>
+            <ResourceDownloadButton url="company/product/product" params={{ format: 'excel' }}>
                 Excel
             </ResourceDownloadButton>,
         );
@@ -23,7 +23,7 @@ describe('ResourceDownloadButton', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Excel' }));
 
         await waitFor(() => expect(click).toHaveBeenCalled());
-        expect(downloadFile).toHaveBeenCalledWith('company/product/product', { 'format': 'excel' });
+        expect(downloadFile).toHaveBeenCalledWith('company/product/product', { format: 'excel' });
 
         const link = click.mock.contexts[0] as HTMLAnchorElement;
 

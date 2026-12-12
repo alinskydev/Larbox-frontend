@@ -78,7 +78,7 @@ A page requests its data with `get()` and builds itself from independent parts. 
 | `FormSection` | A card with a title for inputs or for `ResourceField`, `className` adds classes to its grid |
 | `SubmitButton` | Sends the form it is in, blocked while the request is being sent |
 | `ResourceAction` | A button that sends a request without a form, `data` adds fields to it, give `title` if it has only an icon |
-| `ResourceDownloadButton` | A button that downloads a file of the API (`params` such as `'format': 'excel'`), a queued export shows the message of the backend |
+| `ResourceDownloadButton` | A button that downloads a file of the API (`params` such as `format: 'excel'`), a queued export shows the message of the backend |
 | `Can`, `SuperadminOnly` | Show the children only with the permission or only to the superadmin, `Can` with `redirectUrl` opens it instead |
 | `TextLink` | A link in text, such as «Забыли пароль?» |
 
@@ -139,8 +139,8 @@ A table column is a function of the record, an empty result is shown as a dash:
 
 ```tsx
 columns={{
-    'logo': (company) => <ImageValue value={company.logo} />,
-    'parent_id': (company) => <LinkValue value={company.parent?.name} href={`/admin/company/company/${company.parent_id}/show`} />,
+    logo: (company) => <ImageValue value={company.logo} />,
+    parent_id: (company) => <LinkValue value={company.parent?.name} href={`/admin/company/company/${company.parent_id}/show`} />,
 }}
 ```
 

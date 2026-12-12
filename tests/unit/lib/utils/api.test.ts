@@ -28,9 +28,9 @@ describe('request', () => {
             method: 'POST',
             body,
             headers: {
-                'Accept': 'application/json',
+                Accept: 'application/json',
                 'Accept-Language': 'en',
-                'Authorization': '1|token',
+                Authorization: '1|token',
                 'Idempotency-Key': 'key',
             },
         });

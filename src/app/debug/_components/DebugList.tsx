@@ -13,11 +13,11 @@ interface Props {
 }
 
 const methodColors: Record<string, BadgeColor> = {
-    'GET': 'gray',
-    'POST': 'blue',
-    'PUT': 'blue',
-    'PATCH': 'blue',
-    'DELETE': 'red',
+    GET: 'gray',
+    POST: 'blue',
+    PUT: 'blue',
+    PATCH: 'blue',
+    DELETE: 'red',
 };
 
 export default function DebugList({ loadEntries, clearEntries }: Props): ReactNode {
