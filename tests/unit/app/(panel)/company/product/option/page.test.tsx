@@ -37,20 +37,16 @@ describe('Company option index page', () => {
         expect(screen.getAllByRole('row')[1]).toHaveTextContent('SmallSize09.12.2026 10:00:00');
     });
 
-    it('shows the create button and the row actions by the permissions', async () => {
+    it('shows only the show button by the permission', async () => {
         vi.mocked(get).mockResolvedValue(options);
 
         await renderServer(
-            <UserProvider user={createUser(['company.product.option.create', 'company.product.option.update'])}>
+            <UserProvider user={createUser(['company.product.option.show'])}>
                 <OptionIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />
             </UserProvider>,
         );
 
-        expect(screen.getByRole('link', { name: 'Добавить' })).toHaveAttribute(
-            'href',
-            '/company/product/option/create',
-        );
-        expect(screen.getByTitle('Изменить')).toHaveAttribute('href', '/company/product/option/7/update');
-        expect(screen.queryByTitle('Удалить')).not.toBeInTheDocument();
+        expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/company/product/option/7/show');
+        expect(screen.queryByRole('link', { name: 'Добавить' })).not.toBeInTheDocument();
     });
 });
