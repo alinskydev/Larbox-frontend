@@ -52,6 +52,7 @@ export async function searchRecords(
     const query = toApiQuery({ ...params, [`filter.${field}`]: search, page: String(page) });
     const response = await request<Paginated<{ id: number }>>('GET', `${url}?${query}`);
 
+    if (response.status === 401) revalidatePath('/', 'layout');
     if (!response.ok) return response;
 
     const options = response.data.data.map((record) => ({ id: record.id, name: dataGetText(record, field) }));
@@ -60,7 +61,11 @@ export async function searchRecords(
 }
 
 export async function downloadFile(url: string, params: Params = {}): Promise<ApiResponse<ApiFile | ApiError>> {
-    return request<ApiFile | ApiError>('GET', `${url}?${toApiQuery(params)}`);
+    const response = await request<ApiFile | ApiError>('GET', `${url}?${toApiQuery(params)}`);
+
+    if (response.status === 401) revalidatePath('/', 'layout');
+
+    return response;
 }
 
 export async function saveToken(token: string): Promise<void> {

@@ -101,6 +101,15 @@ describe('searchRecords', () => {
         vi.mocked(request).mockResolvedValue(failedResponse);
 
         expect(await searchRecords('admin/company/company', 'name', {})).toEqual(failedResponse);
+        expect(revalidatePath).not.toHaveBeenCalled();
+    });
+
+    it('refreshes the layout when the session has expired', async () => {
+        vi.mocked(request).mockResolvedValue({ ok: false, status: 401, data: { message: 'Unauthenticated' } });
+
+        await searchRecords('admin/company/company', 'name', {});
+
+        expect(revalidatePath).toHaveBeenCalledWith('/', 'layout');
     });
 });
 
@@ -113,6 +122,15 @@ describe('downloadFile', () => {
 
         expect(response.data).toEqual(file);
         expect(request).toHaveBeenCalledWith('GET', 'company/product/product?filter%5Bname%5D=Pen&format=excel');
+        expect(revalidatePath).not.toHaveBeenCalled();
+    });
+
+    it('refreshes the layout when the session has expired', async () => {
+        vi.mocked(request).mockResolvedValue({ ok: false, status: 401, data: { message: 'Unauthenticated' } });
+
+        await downloadFile('company/product/product');
+
+        expect(revalidatePath).toHaveBeenCalledWith('/', 'layout');
     });
 });
 
