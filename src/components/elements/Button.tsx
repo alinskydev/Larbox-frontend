@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
+import LinkStatus from '@/components/elements/LinkStatus';
 
 export type ButtonColor = 'primary' | 'secondary' | 'link' | 'danger';
 
@@ -13,10 +14,20 @@ const colors: Record<ButtonColor, string> = {
     danger: 'border-transparent text-red-700 hover:bg-red-50',
 };
 
-export default function Button({ color = 'secondary', className = '', ...attributes }: Props): ReactNode {
+export default function Button({ color = 'secondary', className = '', children, ...attributes }: Props): ReactNode {
     const buttonClass = `inline-block rounded-lg border align-middle px-3 py-2 font-medium text-nowrap disabled:opacity-60 ${colors[color]} ${className}`;
 
-    if (attributes.href === undefined) return <button className={buttonClass} {...attributes} />;
+    if (attributes.href === undefined) {
+        return (
+            <button className={buttonClass} {...attributes}>
+                {children}
+            </button>
+        );
+    }
 
-    return <Link className={buttonClass} {...attributes} />;
+    return (
+        <Link className={buttonClass} {...attributes}>
+            <LinkStatus>{children}</LinkStatus>
+        </Link>
+    );
 }

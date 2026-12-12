@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import LinkStatus from '@/components/elements/LinkStatus';
 import { useLocale } from '@/components/providers/LocaleProvider';
 import { appName } from '@/lib/config/app';
 
@@ -20,7 +21,7 @@ export default function PageHeader({ title, backUrl, children }: Props): ReactNo
 
             {backUrl && (
                 <Link href={backUrl} className="text-gray-600 hover:text-teal-700">
-                    ← {__('Назад')}
+                    <LinkStatus>← {__('Назад')}</LinkStatus>
                 </Link>
             )}
 

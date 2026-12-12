@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
+import LinkStatus from '@/components/elements/LinkStatus';
 import LocaleSwitcher from '@/components/layout/LocaleSwitcher';
 import Logo from '@/components/layout/Logo';
 import { useLocale } from '@/components/providers/LocaleProvider';
@@ -36,7 +37,7 @@ export default function Sidebar(): ReactNode {
                         aria-current={isActive(url) && 'page'}
                         className="rounded-lg px-3 py-2 -outline-offset-2 hover:bg-teal-900 aria-[current=page]:bg-teal-800"
                     >
-                        {__(label)}
+                        <LinkStatus>{__(label)}</LinkStatus>
                     </Link>
                 ))}
             </nav>
@@ -48,12 +49,20 @@ export default function Sidebar(): ReactNode {
                     title={__('Уведомления')}
                     className="rounded-md px-2 py-1 hover:bg-teal-900"
                 >
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.25" className="size-5">
-                        <path d="M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11zM6.5 14h3" />
-                    </svg>
+                    <LinkStatus>
+                        <svg
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.25"
+                            className="size-5"
+                        >
+                            <path d="M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11zM6.5 14h3" />
+                        </svg>
+                    </LinkStatus>
                 </Link>
                 <Link href="/common/user/profile" className="px-2 wrap-anywhere hover:underline max-md:hidden">
-                    {username}
+                    <LinkStatus>{username}</LinkStatus>
                 </Link>
                 <button className="rounded-md px-2 py-1 font-medium hover:bg-teal-900">{__('Выйти')}</button>
             </form>

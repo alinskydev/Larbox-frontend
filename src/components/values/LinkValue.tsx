@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import LinkStatus from '@/components/elements/LinkStatus';
 import type { ValueProps } from '@/lib/types/props';
 
 interface Props extends ValueProps<string | number> {
@@ -12,7 +13,7 @@ export default function LinkValue({ value, href, target }: Props): ReactNode {
 
     return (
         <Link href={href} target={target} className="text-teal-700 hover:underline">
-            {value}
+            <LinkStatus>{value}</LinkStatus>
         </Link>
     );
 }
