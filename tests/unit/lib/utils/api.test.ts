@@ -3,7 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { apiUrl } from '@/lib/config/app';
 import { get, request } from '@/lib/utils/api';
-import { entries } from '@/lib/utils/debug';
+import { clearEntries, getEntries } from '@/lib/utils/debug';
 
 vi.unmock('@/lib/utils/api');
 
@@ -39,17 +39,17 @@ describe('request', () => {
 
     it('records the request for the debug page only in development', async () => {
         vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ id: 1 }));
-        entries.splice(0);
+        clearEntries();
 
         vi.stubEnv('NODE_ENV', 'production');
         await request('GET', 'common/system');
 
-        expect(entries).toHaveLength(0);
+        expect(getEntries()).toHaveLength(0);
 
         vi.stubEnv('NODE_ENV', 'development');
         await request('GET', 'common/system');
 
-        expect(entries[0]).toMatchObject({ method: 'GET', path: 'common/system', status: 200 });
+        expect(getEntries()[0]).toMatchObject({ method: 'GET', path: 'common/system', status: 200 });
     });
 
     it('returns an attachment as a file in base64', async () => {

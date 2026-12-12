@@ -1,22 +1,22 @@
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import DebugList from '@/app/debug/_components/DebugList';
-import { type DebugEntry, entries } from '@/lib/utils/debug';
+import { clearEntries, type DebugEntry, getEntries } from '@/lib/utils/debug';
 
 export default function DebugPage(): ReactNode {
     if (process.env.NODE_ENV !== 'development') notFound();
 
-    return <DebugList loadEntries={loadEntries} clearEntries={clearEntries} />;
+    return <DebugList loadEntries={loadEntries} clearEntries={removeEntries} />;
 }
 
 async function loadEntries(count: number): Promise<DebugEntry[]> {
     'use server';
 
-    return entries.slice(0, count);
+    return getEntries().slice(0, count);
 }
 
-async function clearEntries(): Promise<void> {
+async function removeEntries(): Promise<void> {
     'use server';
 
-    entries.length = 0;
+    clearEntries();
 }

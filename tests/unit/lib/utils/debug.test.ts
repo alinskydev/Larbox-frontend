@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { entries, recordRequest } from '@/lib/utils/debug';
+import { clearEntries, getEntries, recordRequest } from '@/lib/utils/debug';
 
 beforeEach(() => {
-    entries.splice(0);
+    clearEntries();
 });
 
 describe('recordRequest', () => {
@@ -20,7 +20,7 @@ describe('recordRequest', () => {
             body,
         );
 
-        expect(entries[0]).toMatchObject({
+        expect(getEntries()[0]).toMatchObject({
             method: 'PUT',
             path: 'admin/company/company/1',
             requestHeaders: 'Accept-Language: en',
@@ -40,7 +40,7 @@ describe('recordRequest', () => {
             10,
         );
 
-        expect(entries[0]?.requestHeaders).toBe('Accept-Language: en\nAuthorization: ***');
+        expect(getEntries()[0]?.requestHeaders).toBe('Accept-Language: en\nAuthorization: ***');
     });
 
     it('hides the passwords and the token of the response', async () => {
@@ -50,7 +50,7 @@ describe('recordRequest', () => {
 
         await recordRequest('PUT', 'common/user/profile', {}, Response.json({ token: 'Bearer 3|token' }), 10, body);
 
-        expect(entries[0]).toMatchObject({
+        expect(getEntries()[0]).toMatchObject({
             params: 'password: ***\ncredential.store.new_password: ',
             response: '{\n    "token": "***"\n}',
         });
@@ -62,13 +62,13 @@ describe('recordRequest', () => {
 
         await recordRequest('POST', 'admin/company/company', {}, Response.json({}), 10, body);
 
-        expect(entries[0]?.params).toBe('logo: logo.png');
+        expect(getEntries()[0]?.params).toBe('logo: logo.png');
     });
 
     it('keeps the response that is not JSON as it is', async () => {
         await recordRequest('GET', 'common/system', {}, new Response('<h1>Error</h1>', { status: 500 }), 5);
 
-        expect(entries[0]).toMatchObject({ method: 'GET', status: 500, response: '<h1>Error</h1>' });
+        expect(getEntries()[0]).toMatchObject({ method: 'GET', status: 500, response: '<h1>Error</h1>' });
     });
 
     it('keeps the last 500 requests with the newest first', async () => {
@@ -76,7 +76,27 @@ describe('recordRequest', () => {
             await recordRequest('GET', `common/system/${index}`, {}, new Response(''), 0);
         }
 
-        expect(entries).toHaveLength(500);
-        expect(entries[0]?.path).toBe('common/system/500');
+        expect(getEntries()).toHaveLength(500);
+        expect(getEntries()[0]?.path).toBe('common/system/500');
+    });
+});
+
+describe('getEntries', () => {
+    it('returns a copy that does not change the recorded requests', async () => {
+        await recordRequest('GET', 'common/system', {}, Response.json({}), 10);
+
+        getEntries().splice(0);
+
+        expect(getEntries()).toHaveLength(1);
+    });
+});
+
+describe('clearEntries', () => {
+    it('removes all recorded requests', async () => {
+        await recordRequest('GET', 'common/system', {}, Response.json({}), 10);
+
+        clearEntries();
+
+        expect(getEntries()).toHaveLength(0);
     });
 });

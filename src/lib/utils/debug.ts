@@ -17,7 +17,7 @@ declare global {
     var debugEntries: DebugEntry[] | undefined;
 }
 
-export const entries: DebugEntry[] = (globalThis.debugEntries ??= []);
+const entries: DebugEntry[] = (globalThis.debugEntries ??= []);
 
 export async function recordRequest(
     method: HttpMethod,
@@ -45,6 +45,14 @@ export async function recordRequest(
     });
 
     entries.splice(maxEntries);
+}
+
+export function getEntries(): DebugEntry[] {
+    return [...entries];
+}
+
+export function clearEntries(): void {
+    entries.length = 0;
 }
 
 function formatPairs(pairs: [string, FormDataEntryValue][]): string {

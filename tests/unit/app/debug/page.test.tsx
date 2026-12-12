@@ -3,10 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { notFound } from 'next/navigation';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import DebugPage from '@/app/debug/page';
-import { entries } from '@/lib/utils/debug';
+import { clearEntries, getEntries, recordRequest } from '@/lib/utils/debug';
 
 afterEach(() => {
-    entries.splice(0);
+    clearEntries();
 });
 
 describe('Debug page', () => {
@@ -20,18 +20,7 @@ describe('Debug page', () => {
 
     it('shows and clears the recorded requests in the development', async () => {
         vi.stubEnv('NODE_ENV', 'development');
-        entries.push({
-            id: '1',
-            time: '10:00:00',
-            method: 'GET',
-            path: 'common/system',
-            requestHeaders: '',
-            params: '',
-            status: 200,
-            duration: 50,
-            responseHeaders: '',
-            response: '{}',
-        });
+        await recordRequest('GET', 'common/system', {}, Response.json({}), 50);
 
         render(<DebugPage />);
 
@@ -41,6 +30,6 @@ describe('Debug page', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Очистить' }));
 
         expect(await screen.findByText('Запросов пока нет')).toBeInTheDocument();
-        expect(entries).toHaveLength(0);
+        expect(getEntries()).toHaveLength(0);
     });
 });
