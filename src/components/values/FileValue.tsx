@@ -11,7 +11,7 @@ interface Props extends ValueProps<string> {
 
 export default function FileValue({ value, number }: Props): ReactNode {
     const { __ } = useLocale();
-    const text = number ? `${__('Ссылка')} №${number}` : __('Ссылка');
+    const text = number ? __('Ссылка №:number', { number }) : __('Ссылка');
 
     return value && <LinkValue value={text} href={value} target="_blank" />;
 }

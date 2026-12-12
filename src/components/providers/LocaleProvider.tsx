@@ -18,7 +18,7 @@ interface Props {
     children: ReactNode;
 }
 
-const LocaleContext = createContext<LocaleState>({ locale: defaultLocale, enums: {}, __: (text) => text });
+const LocaleContext = createContext<LocaleState>({ locale: defaultLocale, enums: {}, __: replacePlaceholders });
 
 export function useLocale(): LocaleState {
     return use(LocaleContext);

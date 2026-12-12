@@ -48,7 +48,7 @@ export default function Form({
         const filesSize = files.reduce((size, file) => size + file.size, 0);
 
         if (filesSize > maxFilesSizeMb * 1024 * 1024) {
-            toast(`${__('Максимальный общий размер файлов')}: ${maxFilesSizeMb} ${__('МБ')}`, 'error');
+            toast(__('Максимальный общий размер файлов: :size МБ', { size: maxFilesSizeMb }), 'error');
             return;
         }
 
