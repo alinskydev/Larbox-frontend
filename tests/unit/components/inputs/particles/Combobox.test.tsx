@@ -148,4 +148,12 @@ describe('Combobox', () => {
         expect(onChange).not.toHaveBeenCalled();
         expect(screen.getByRole('listbox')).toBeInTheDocument();
     });
+
+    it('marks the hidden value to be skipped when empty', () => {
+        const { container } = render(
+            <Combobox name="city" selected={[]} load={vi.fn()} onChange={vi.fn()} data-skip-empty />,
+        );
+
+        expect(container.querySelector('input[type="hidden"][name="city"]')).toHaveAttribute('data-skip-empty');
+    });
 });

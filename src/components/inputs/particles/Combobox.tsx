@@ -10,6 +10,7 @@ import type { SelectOption } from '@/lib/types/option';
 export interface ComboboxProps extends InputProps {
     isMultiple?: boolean;
     isDisabled?: boolean;
+    'data-skip-empty'?: boolean;
 }
 
 interface Props extends ComboboxProps {
@@ -30,6 +31,7 @@ export default function Combobox({
     delay = 0,
     load,
     onChange,
+    ...attributes
 }: Props): ReactNode {
     const steps: Record<string, number> = { ArrowDown: 1, ArrowUp: -1 };
     const { __ } = useLocale();
@@ -164,7 +166,13 @@ export default function Combobox({
                 />
 
                 {!isMultiple && (
-                    <input type="hidden" name={input.name} value={selected[0]?.id ?? ''} disabled={isDisabled} />
+                    <input
+                        type="hidden"
+                        name={input.name}
+                        value={selected[0]?.id ?? ''}
+                        disabled={isDisabled}
+                        {...attributes}
+                    />
                 )}
 
                 {selectedText && !isDisabled && (

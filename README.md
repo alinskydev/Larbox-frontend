@@ -102,7 +102,7 @@ A page requests its data with `get()` and builds itself from independent parts. 
 
 Rows of `RowsInput` that are records of the API need `<HiddenInput name="id" />` among the inputs.
 
-`data-skip-empty` on an input: an empty value is not sent at all. `PasswordInput` has it, so an empty password keeps the old one.
+`data-skip-empty` on an input: an empty value is not sent at all. `PasswordInput` has it, so an empty password keeps the old one; `SelectInput` and `RecordInput` take it as a prop (the optional filters of the notification form).
 
 An input of your own is any markup inside `InputWrapper`, its name and value come from `useInput(name)`. `InputWrapper` and other parts that are not inputs themselves are in `src/components/inputs/particles/`.
 

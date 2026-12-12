@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
-import NotificationForm from '@/app/(panel)/admin/user/notification/_components/NotificationForm';
 import PageHeader from '@/components/elements/PageHeader';
+import Form from '@/components/form/Form';
 import FormSection from '@/components/form/FormSection';
 import SubmitButton from '@/components/form/SubmitButton';
 import EnumSelectInput from '@/components/inputs/EnumSelectInput';
 import RecordInput from '@/components/inputs/RecordInput';
 import TextareaInput from '@/components/inputs/TextareaInput';
+import { sendRequest } from '@/lib/utils/actions';
 import { getTranslator } from '@/lib/utils/locale';
 
 export default async function NotificationCreatePage(): Promise<ReactNode> {
@@ -17,7 +18,11 @@ export default async function NotificationCreatePage(): Promise<ReactNode> {
         <>
             <PageHeader title={__('Новое уведомление')} backUrl="/admin/user/user" />
 
-            <NotificationForm url={url} redirectUrl="/admin/user/user">
+            <Form
+                action={sendRequest.bind(null, 'POST', url)}
+                redirectUrl="/admin/user/user"
+                successText="Уведомления отправлены"
+            >
                 <FormSection title="Основное">
                     <EnumSelectInput
                         name="type"
@@ -29,12 +34,23 @@ export default async function NotificationCreatePage(): Promise<ReactNode> {
                 </FormSection>
 
                 <FormSection title="Получатели" hint="Без фильтров уведомление получат все пользователи">
-                    <EnumSelectInput module="User" enumName="UserType" name="filter.type" emptyText="Все" />
-                    <RecordInput name="filter.company_id" url="common/record/company" urlField="value" />
+                    <EnumSelectInput
+                        module="User"
+                        enumName="UserType"
+                        name="filter.type"
+                        emptyText="Все"
+                        data-skip-empty
+                    />
+                    <RecordInput
+                        name="filter.company_id"
+                        url="common/record/company"
+                        urlField="value"
+                        data-skip-empty
+                    />
                 </FormSection>
 
                 <SubmitButton>{__('Отправить')}</SubmitButton>
-            </NotificationForm>
+            </Form>
         </>
     );
 }

@@ -55,6 +55,7 @@ describe('Admin notification create page', () => {
         );
         expect(data?.get('type')).toBe('message');
         expect(data?.get('text')).toBe('Hello');
+        expect(data?.has('filter.type')).toBe(false);
         expect(data?.has('filter.company_id')).toBe(false);
     });
 });
