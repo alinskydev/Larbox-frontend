@@ -9,6 +9,7 @@ const config: ViteUserConfig = defineConfig({
         bail: 1,
         pool: 'threads',
         clearMocks: true,
+        mockReset: true,
         restoreMocks: true,
         unstubEnvs: true,
         environment: 'jsdom',

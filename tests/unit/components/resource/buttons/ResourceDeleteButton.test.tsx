@@ -55,6 +55,7 @@ describe('ResourceDeleteButton', () => {
 
         expect(screen.queryByTitle('Удалить')).not.toBeInTheDocument();
     });
+
     it('is shown only to the superadmin when it is superadmin-only', () => {
         const { unmount } = render(
             <UserProvider user={createUser(['admin.user.user.delete'])}>

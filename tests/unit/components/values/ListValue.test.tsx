@@ -10,7 +10,7 @@ describe('ListValue', () => {
         expect(screen.getByText('new')).toBeInTheDocument();
     });
 
-    it('renders nothing for an empty list', () => {
+    it('renders nothing without a value', () => {
         const { container } = render(<ListValue value={[]} />);
 
         expect(container).toBeEmptyDOMElement();

@@ -5,7 +5,7 @@ description: Mandatory standards for Vitest unit tests in tests/unit of larbox-f
 
 # Unit Tests Rules
 
-Location: `tests/unit/` repeats `src/`: `src/lib/utils/query.ts` → `tests/unit/lib/utils/query.test.ts`, `src/app/(panel)/admin/company/subscription/page.tsx` → `tests/unit/app/(panel)/admin/company/subscription/page.test.tsx`; root files `tests/unit/proxy.test.ts`, `tests/unit/next.config.test.ts`. Helpers `@tests/unit/server` (`renderServer`), `@tests/unit/user` (`createUser`), global setup `tests/unit/setup.ts`, config `vitest.config.mts` (jsdom, `bail: 1`, `clearMocks`, `restoreMocks`, `unstubEnvs`, coverage ≥ 90 %).
+Location: `tests/unit/` repeats `src/`: `src/lib/utils/query.ts` → `tests/unit/lib/utils/query.test.ts`, `src/app/(panel)/admin/company/subscription/page.tsx` → `tests/unit/app/(panel)/admin/company/subscription/page.test.tsx`; root files `tests/unit/proxy.test.ts`, `tests/unit/next.config.test.ts`. Helpers `@tests/unit/server` (`renderServer`), `@tests/unit/user` (`createUser`), global setup `tests/unit/setup.ts`, config `vitest.config.mts` (jsdom, `bail: 1`, `clearMocks`, `mockReset`, `restoreMocks`, `unstubEnvs`, coverage ≥ 90 %).
 Canonical: `tests/unit/app/(panel)/admin/company/subscription/` (all page kinds), `tests/unit/components/inputs/TextInput.test.tsx`, `tests/unit/components/values/NumberValue.test.tsx`, `tests/unit/lib/utils/useHttpValue.test.ts`, `tests/unit/lib/utils/api.test.ts`.
 
 ## What is tested

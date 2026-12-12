@@ -2,15 +2,16 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import UserProvider from '@/components/providers/UserProvider';
 import ResourceShowButton from '@/components/resource/buttons/ResourceShowButton';
+import { renderServer } from '@tests/unit/server';
 import { createUser } from '@tests/unit/user';
 
 const user = createUser(['admin.company.company.show']);
 
 describe('ResourceShowButton', () => {
     it('links to the record page with the permission', async () => {
-        render(
+        await renderServer(
             <UserProvider user={user}>
-                {await ResourceShowButton({ url: 'admin/company/company', record: { id: 1 } })}
+                <ResourceShowButton url="admin/company/company" record={{ id: 1 }} />
             </UserProvider>,
         );
 
@@ -18,9 +19,9 @@ describe('ResourceShowButton', () => {
     });
 
     it('is hidden for the deleted record', async () => {
-        render(
+        await renderServer(
             <UserProvider user={user}>
-                {await ResourceShowButton({ url: 'admin/company/company', record: { id: 1, is_deleted: true } })}
+                <ResourceShowButton url="admin/company/company" record={{ id: 1, is_deleted: true }} />
             </UserProvider>,
         );
 
@@ -40,13 +41,13 @@ describe('ResourceShowButton', () => {
     });
 
     it('adds the params to the link', async () => {
-        render(
+        await renderServer(
             <UserProvider user={user}>
-                {await ResourceShowButton({
-                    url: 'admin/company/company',
-                    record: { id: 1 },
-                    params: { 'filter.created_at.0': '2026-12-09 10:00:00' },
-                })}
+                <ResourceShowButton
+                    url="admin/company/company"
+                    record={{ id: 1 }}
+                    params={{ 'filter.created_at.0': '2026-12-09 10:00:00' }}
+                />
             </UserProvider>,
         );
 
@@ -57,14 +58,20 @@ describe('ResourceShowButton', () => {
     });
 
     it('is shown only to the superadmin when it is superadmin-only', async () => {
-        const button = await ResourceShowButton({ url: 'admin/user/user', record: { id: 1 }, isSuperadminOnly: true });
-
-        const { unmount } = render(<UserProvider user={createUser(['admin.user.user.show'])}>{button}</UserProvider>);
+        const { unmount } = await renderServer(
+            <UserProvider user={createUser(['admin.user.user.show'])}>
+                <ResourceShowButton url="admin/user/user" record={{ id: 1 }} isSuperadminOnly />
+            </UserProvider>,
+        );
 
         expect(screen.queryByTitle('Открыть')).not.toBeInTheDocument();
 
         unmount();
-        render(<UserProvider user={createUser([], 1)}>{button}</UserProvider>);
+        await renderServer(
+            <UserProvider user={createUser([], 1)}>
+                <ResourceShowButton url="admin/user/user" record={{ id: 1 }} isSuperadminOnly />
+            </UserProvider>,
+        );
 
         expect(screen.getByTitle('Открыть')).toHaveAttribute('href', '/admin/user/user/1/show');
     });

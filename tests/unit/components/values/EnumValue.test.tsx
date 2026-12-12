@@ -22,7 +22,7 @@ describe('EnumValue', () => {
         expect(screen.getByText('pending')).toHaveClass('bg-gray-100');
     });
 
-    it('renders nothing for an empty value', () => {
+    it('renders nothing without a value', () => {
         const { container } = render(<EnumValue value={null} module="Trade" enumName="PurchaseStatus" />);
 
         expect(container).toBeEmptyDOMElement();

@@ -16,7 +16,7 @@ describe('RowsValue', () => {
         ]);
     });
 
-    it('renders nothing for an empty list', () => {
+    it('renders nothing without a value', () => {
         const { container } = render(<RowsValue value={[]} columns={{}} />);
 
         expect(container).toBeEmptyDOMElement();

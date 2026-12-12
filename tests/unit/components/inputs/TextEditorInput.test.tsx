@@ -92,7 +92,7 @@ describe('TextEditorInput', () => {
         ]);
     });
 
-    it('asks the address of the link and does nothing when it is cancelled', async () => {
+    it('asks the address of the link and does nothing when it is canceled', async () => {
         const page = renderEditor();
         vi.spyOn(globalThis, 'prompt').mockReturnValueOnce('https://larbox.uz').mockReturnValueOnce(null);
 

@@ -9,7 +9,7 @@ describe('BadgeValue', () => {
         expect(screen.getByText('0')).toBeInTheDocument();
     });
 
-    it('renders nothing for an empty value', () => {
+    it('renders nothing without a value', () => {
         const { container } = render(<BadgeValue value={null} />);
 
         expect(container).toBeEmptyDOMElement();

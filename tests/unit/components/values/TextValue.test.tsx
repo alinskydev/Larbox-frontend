@@ -9,7 +9,7 @@ describe('TextValue', () => {
         expect(screen.getByText('0')).toBeInTheDocument();
     });
 
-    it('renders nothing for an empty text', () => {
+    it('renders nothing without a value', () => {
         const { container } = render(<TextValue value="" />);
 
         expect(container).toBeEmptyDOMElement();

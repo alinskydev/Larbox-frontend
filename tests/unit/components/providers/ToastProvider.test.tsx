@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import LocaleProvider from '@/components/providers/LocaleProvider';
 import ToastProvider, { useToast } from '@/components/providers/ToastProvider';
 
@@ -9,6 +9,10 @@ function ShowButton(): ReactNode {
 
     return <button onClick={() => toast('Изменения сохранены')}>Show</button>;
 }
+
+afterEach(() => {
+    vi.useRealTimers();
+});
 
 describe('ToastProvider', () => {
     it('shows the translated toast and hides it after 6 seconds', () => {
@@ -29,7 +33,5 @@ describe('ToastProvider', () => {
         act(() => vi.advanceTimersByTime(6000));
 
         expect(screen.queryByText('Changes saved')).not.toBeInTheDocument();
-
-        vi.useRealTimers();
     });
 });

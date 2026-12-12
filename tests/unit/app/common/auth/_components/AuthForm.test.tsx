@@ -34,14 +34,14 @@ describe('AuthForm', () => {
         await waitFor(() => expect(useRouter().replace).toHaveBeenCalledWith('/'));
         expect(saveToken).toHaveBeenCalledWith('1|token');
 
-        const [url, init] = fetch.mock.calls[0]!;
-
-        expect(url).toBe(`${apiUrl}/common/auth/login`);
-        expect(init).toMatchObject({
-            method: 'POST',
-            headers: { Accept: 'application/json', 'Accept-Language': 'en' },
-        });
-        expect((init?.body as FormData).get('username')).toBe('admin@local.host');
+        expect(fetch).toHaveBeenCalledWith(
+            `${apiUrl}/common/auth/login`,
+            expect.objectContaining({
+                method: 'POST',
+                headers: expect.objectContaining({ Accept: 'application/json', 'Accept-Language': 'en' }),
+            }),
+        );
+        expect((fetch.mock.calls[0]?.[1]?.body as FormData).get('username')).toBe('admin@local.host');
     });
 
     it('does not save a token when the response has none', async () => {

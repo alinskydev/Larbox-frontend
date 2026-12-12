@@ -15,7 +15,7 @@ describe('ImagesValue', () => {
         expect(sources).toEqual(['https://example.com/a.webp', 'https://example.com/b.webp']);
     });
 
-    it('renders nothing for an empty list', () => {
+    it('renders nothing without a value', () => {
         const { container } = render(<ImagesValue value={[]} />);
 
         expect(container).toBeEmptyDOMElement();
