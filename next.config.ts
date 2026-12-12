@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
             bodySizeLimit: `${maxFilesSizeMb + 1}mb`,
         },
     },
+    headers: () => [
+        {
+            source: '/:path*',
+            headers: [
+                { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+                { key: 'X-Content-Type-Options', value: 'nosniff' },
+            ],
+        },
+    ],
+    poweredByHeader: false,
 };
 
 export default nextConfig;

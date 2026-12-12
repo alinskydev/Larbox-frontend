@@ -13,4 +13,20 @@ describe('next config', () => {
         expect(bodySizeLimit).toMatch(/^\d+mb$/);
         expect(Number.parseInt(bodySizeLimit)).toBeGreaterThan(maxFilesSizeMb);
     });
+
+    it('forbids framing and MIME sniffing on every page', async () => {
+        expect(await nextConfig.headers?.()).toEqual([
+            {
+                source: '/:path*',
+                headers: [
+                    { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+                    { key: 'X-Content-Type-Options', value: 'nosniff' },
+                ],
+            },
+        ]);
+    });
+
+    it('hides the framework from the response headers', () => {
+        expect(nextConfig.poweredByHeader).toBe(false);
+    });
 });
