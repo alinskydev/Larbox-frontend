@@ -32,7 +32,12 @@ export default function ToastProvider({ children }: { children: ReactNode }): Re
         const id = ++lastId.current;
 
         setToasts((toasts) => [...toasts, { id, text: __(text), color }]);
-        setTimeout(() => setToasts((toasts) => toasts.filter((toast) => toast.id !== id)), 6000);
+
+        if (color === 'success') setTimeout(() => close(id), 6000);
+    }
+
+    function close(id: number): void {
+        setToasts((toasts) => toasts.filter((toast) => toast.id !== id));
     }
 
     return (
@@ -41,8 +46,22 @@ export default function ToastProvider({ children }: { children: ReactNode }): Re
 
             <div className="fixed right-4 bottom-4 z-10 ml-4 max-w-md space-y-2" aria-live="polite">
                 {toasts.map(({ id, text, color }) => (
-                    <div key={id} className={`rounded-lg px-4 py-3 text-white shadow-lg ${colors[color]}`}>
-                        {text}
+                    <div
+                        key={id}
+                        role={color === 'error' ? 'alert' : undefined}
+                        className={`flex items-start gap-3 rounded-lg px-4 py-3 text-white shadow-lg ${colors[color]}`}
+                    >
+                        <span className="flex-1">{text}</span>
+                        {color === 'error' && (
+                            <button
+                                type="button"
+                                title={__('Закрыть')}
+                                className="-my-1 -mr-2 rounded-md px-2 py-1 hover:bg-red-800"
+                                onClick={() => close(id)}
+                            >
+                                ×
+                            </button>
+                        )}
                     </div>
                 ))}
             </div>

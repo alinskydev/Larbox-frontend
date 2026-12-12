@@ -4,10 +4,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import LocaleProvider from '@/components/providers/LocaleProvider';
 import ToastProvider, { useToast } from '@/components/providers/ToastProvider';
 
-function ShowButton(): ReactNode {
+function ShowButtons(): ReactNode {
     const toast = useToast();
 
-    return <button onClick={() => toast('Изменения сохранены')}>Show</button>;
+    return (
+        <>
+            <button onClick={() => toast('Изменения сохранены')}>Show</button>
+            <button onClick={() => toast('Нет связи с сервером', 'error')}>Show error</button>
+        </>
+    );
 }
 
 afterEach(() => {
@@ -21,7 +26,7 @@ describe('ToastProvider', () => {
         render(
             <LocaleProvider locale="en" translations={{ 'Изменения сохранены': 'Changes saved' }} enums={{}}>
                 <ToastProvider>
-                    <ShowButton />
+                    <ShowButtons />
                 </ToastProvider>
             </LocaleProvider>,
         );
@@ -29,9 +34,30 @@ describe('ToastProvider', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Show' }));
 
         expect(screen.getByText('Changes saved')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
 
         act(() => vi.advanceTimersByTime(6000));
 
         expect(screen.queryByText('Changes saved')).not.toBeInTheDocument();
+    });
+
+    it('keeps the error as an alert until it is closed', () => {
+        vi.useFakeTimers();
+
+        render(
+            <ToastProvider>
+                <ShowButtons />
+            </ToastProvider>,
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: 'Show error' }));
+
+        act(() => vi.advanceTimersByTime(60000));
+
+        expect(screen.getByRole('alert')).toHaveTextContent('Нет связи с сервером');
+
+        fireEvent.click(screen.getByTitle('Закрыть'));
+
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
 });

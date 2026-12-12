@@ -16,7 +16,7 @@ export default async function ResetPasswordCompletePage(): Promise<ReactNode> {
 
             <AuthForm url="common/auth/reset-password/complete" redirectUrl="/">
                 <TextInput name="username" inputMode="email" autoComplete="username" />
-                <TextInput name="code" />
+                <TextInput name="code" autoComplete="one-time-code" autoCapitalize="off" />
                 <PasswordInput name="password" />
                 <PasswordInput name="password_confirmation" />
                 <SubmitButton>{__('Изменить пароль')}</SubmitButton>

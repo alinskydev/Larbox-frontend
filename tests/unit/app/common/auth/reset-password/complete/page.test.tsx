@@ -23,4 +23,11 @@ describe('Reset password complete page', () => {
         expect(fetch.mock.calls[0]?.[0]).toBe(`${apiUrl}/common/auth/reset-password/complete`);
         expect(saveToken).toHaveBeenCalledWith('1|token');
     });
+
+    it('lets the browser fill in the code and keeps its case on phones', async () => {
+        await renderServer(<ResetPasswordCompletePage />);
+
+        expect(screen.getByLabelText('code')).toHaveAttribute('autocomplete', 'one-time-code');
+        expect(screen.getByLabelText('code')).toHaveAttribute('autocapitalize', 'off');
+    });
 });
