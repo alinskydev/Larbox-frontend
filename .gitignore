@@ -1,4 +1,7 @@
+/.idea
 /.next
+/.osp
+/.vscode
 /node_modules
 .env
 *.tsbuildinfo
