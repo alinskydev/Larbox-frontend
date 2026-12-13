@@ -1,4 +1,4 @@
-# Larbox 2 Frontend
+# Larbox Frontend
 
 **The admin panel for Larbox, already built. A new entity is one folder.**
 
@@ -8,9 +8,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-Larbox 2 Frontend is the admin panel for the [Larbox](https://github.com/alinskydev/Larbox) API on Next.js 16 (App Router, SSR) and React 19. It covers the modules Company, User, System, History, Product, Stock, Trade and Audit in the areas `admin`, `company` and `common`. The pages repeat the API: an entity of the backend becomes one folder of pages here, built from the same blocks as all the others.
+Larbox Frontend is the admin panel for the [Larbox](https://github.com/alinskydev/Larbox) API on Next.js 16 (App Router, SSR) and React 19. It covers the modules Company, User, System, History, Product, Stock, Trade and Audit in the areas `admin`, `company` and `common`. The pages repeat the API: an entity of the backend becomes one folder of pages here, built from the same blocks as all the others.
 
-## Why Larbox 2 Frontend
+## Why Larbox Frontend
 
 - **Built on the API, not next to it.** The page URL is the API URL, the filters are the parameters of `Search`, the inputs are the keys of the `FormRequest` rules, a permission is a route name. A backend developer finds any page without a map.
 - **A new entity is one folder.** Copy `subscription`, change the URL, the columns and the inputs, and you have a list with filters and pagination and the create, show and update pages.
@@ -324,4 +324,4 @@ The tests open `http://localhost:3000`, the running `npm run dev` is used, other
 - [`.claude/skills/<name>/SKILL.md`](.claude/skills) — the standard for each layer: pages, components, lib, translations and tests.
 - [Larbox](https://github.com/alinskydev/Larbox) — the backend and its conventions.
 
-If Larbox 2 Frontend saves you a few weeks, give it a ⭐ — it helps other developers find it.
+If Larbox Frontend saves you a few weeks, give it a ⭐ — it helps other developers find it.
