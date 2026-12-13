@@ -41,7 +41,7 @@ describe('ToastProvider', () => {
         expect(screen.queryByText('Changes saved')).not.toBeInTheDocument();
     });
 
-    it('keeps the error as an alert until it is closed', () => {
+    it('shows the error as an alert and hides it after 5 seconds', () => {
         vi.useFakeTimers();
 
         render(
@@ -52,10 +52,23 @@ describe('ToastProvider', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Show error' }));
 
-        act(() => vi.advanceTimersByTime(60000));
+        act(() => vi.advanceTimersByTime(4999));
 
         expect(screen.getByRole('alert')).toHaveTextContent('Нет связи с сервером');
 
+        act(() => vi.advanceTimersByTime(1));
+
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
+
+    it('closes the error by the close button', () => {
+        render(
+            <ToastProvider>
+                <ShowButtons />
+            </ToastProvider>,
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: 'Show error' }));
         fireEvent.click(screen.getByTitle('Закрыть'));
 
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();

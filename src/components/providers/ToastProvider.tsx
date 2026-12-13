@@ -33,7 +33,7 @@ export default function ToastProvider({ children }: { children: ReactNode }): Re
 
         setToasts((toasts) => [...toasts, { id, text: __(text), color }]);
 
-        if (color === 'success') setTimeout(() => close(id), 6000);
+        setTimeout(() => close(id), color === 'success' ? 6000 : 5000);
     }
 
     function close(id: number): void {
