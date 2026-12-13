@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { redirect, useRouter } from 'next/navigation';
 import { describe, expect, it, vi } from 'vitest';
@@ -50,6 +50,25 @@ describe('Company sale return page', () => {
         expect(data?.get('products.0.id')).toBe('8');
         expect(data?.get('products.0.quantity')).toBe('1');
         expect(data?.has('transactions.0.amount')).toBe(false);
+    });
+
+    it('offers no products of a sale without products', async () => {
+        const user = userEvent.setup();
+        vi.mocked(get).mockResolvedValue({ id: 1 });
+
+        await renderServer(
+            <UserProvider user={createUser(['company.trade.sale.return'])}>
+                <SaleReturnPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />
+            </UserProvider>,
+        );
+
+        await user.click(screen.getAllByRole('button', { name: 'Добавить' })[0]!);
+
+        expect(
+            within(screen.getByLabelText('products.*.id'))
+                .getAllByRole('option')
+                .map(({ textContent }) => textContent),
+        ).toEqual(['Не выбрано']);
     });
 
     it('redirects the user without the permission to the forbidden page', async () => {

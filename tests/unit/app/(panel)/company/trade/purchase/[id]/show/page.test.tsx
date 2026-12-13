@@ -59,6 +59,16 @@ describe('Company purchase show page', () => {
         expect(screen.queryByTitle('Убрать')).not.toBeInTheDocument();
     });
 
+    it('shows an empty table of a purchase without products', async () => {
+        vi.mocked(get).mockResolvedValue({ ...purchase, products: undefined });
+
+        await renderServer(
+            <PurchaseShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />,
+        );
+
+        expect(screen.getByText('Ничего не найдено')).toBeInTheDocument();
+    });
+
     it('shows the actions of a pending purchase by the permissions', async () => {
         vi.mocked(get).mockResolvedValue(purchase);
 

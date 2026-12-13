@@ -55,6 +55,21 @@ describe('Admin store http log index page', () => {
         );
     });
 
+    it('shows the username of the creator without a profile', async () => {
+        vi.mocked(get)
+            .mockResolvedValueOnce({
+                ...logs,
+                data: [{ ...logs.data[0], creator: { username: 'director@local.host' } }],
+            })
+            .mockResolvedValueOnce(dictionary);
+
+        await renderServer(
+            <StoreHttpLogIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />,
+        );
+
+        expect(within(screen.getAllByRole('row')[1]!).getAllByRole('cell')[4]).toHaveTextContent('director@local.host');
+    });
+
     it('shows the link to the log with its date to the superadmin', async () => {
         vi.mocked(get).mockResolvedValueOnce(logs).mockResolvedValueOnce(dictionary);
 

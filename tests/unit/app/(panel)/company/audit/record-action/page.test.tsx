@@ -55,6 +55,19 @@ describe('Company record action index page', () => {
         );
     });
 
+    it('shows the username of the creator without a profile', async () => {
+        vi.mocked(get).mockResolvedValue({
+            ...recordActions,
+            data: [{ ...recordActions.data[0], creator: { username: 'director' } }],
+        });
+
+        await renderServer(
+            <RecordActionIndexPage params={Promise.resolve({ id: '' })} searchParams={Promise.resolve({})} />,
+        );
+
+        expect(within(screen.getAllByRole('row')[1]!).getAllByRole('cell')[3]).toHaveTextContent('director');
+    });
+
     it('shows the row action by the permission', async () => {
         vi.mocked(get).mockResolvedValue(recordActions);
 

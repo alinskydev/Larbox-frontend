@@ -53,6 +53,14 @@ describe('Company sale show page', () => {
         expect(screen.queryByRole('link', { name: 'Возврат' })).not.toBeInTheDocument();
     });
 
+    it('shows an empty table of a sale without products', async () => {
+        vi.mocked(get).mockResolvedValue({ ...sale, products: undefined });
+
+        await renderServer(<SaleShowPage params={Promise.resolve({ id: '1' })} searchParams={Promise.resolve({})} />);
+
+        expect(screen.getByText('Ничего не найдено')).toBeInTheDocument();
+    });
+
     it('shows the buttons by the permissions', async () => {
         vi.mocked(get).mockResolvedValue(sale);
 
