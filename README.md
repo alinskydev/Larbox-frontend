@@ -1,36 +1,145 @@
 # Larbox 2 Frontend
 
-Next.js (App Router, SSR) client for the Larbox 2 API: authentication and the modules Company, User, System, History, Product, Stock, Trade and Audit (`admin`, `company`, `common`).
+**The admin panel for Larbox, already built. A new entity is one folder.**
 
-The code is in `src/`: pages in `app/`, shared components in `components/`, `config`, `models`, `types` and `utils` in `lib/`, translations in `lang/`, styles and the icon in `assets/`. The alias `@/` points to `src/`, `@tests/` to `tests/`.
+[![Checks](https://github.com/alinskydev/Larbox-frontend/actions/workflows/checks.yml/badge.svg)](https://github.com/alinskydev/Larbox-frontend/actions/workflows/checks.yml)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-## Run
+Larbox 2 Frontend is the admin panel for the [Larbox](https://github.com/alinskydev/Larbox) API on Next.js 16 (App Router, SSR) and React 19. It covers the modules Company, User, System, History, Product, Stock, Trade and Audit in the areas `admin`, `company` and `common`. The pages repeat the API: an entity of the backend becomes one folder of pages here, built from the same blocks as all the others.
 
-1. `npm install`
-2. Set `MAIN_API_URL` in `.env` (see `.env.example`).
-3. `npm run dev`, then open the origin listed in `CORS_ALLOWED_ORIGINS` of the backend.
+## Why Larbox 2 Frontend
+
+- **Built on the API, not next to it.** The page URL is the API URL, the filters are the parameters of `Search`, the inputs are the keys of the `FormRequest` rules, a permission is a route name. A backend developer finds any page without a map.
+- **A new entity is one folder.** Copy `subscription`, change the URL, the columns and the inputs, and you have a list with filters and pagination and the create, show and update pages.
+- **Pages from parts, not from configs.** There is no page generator: the header, filters, table, pagination and form are independent components. Any of them can be moved, removed or replaced with your own markup.
+- **Safe by default.** The token lives in an httpOnly cookie, and after sign-in every request is sent by the Next.js server. Writes carry an idempotency key, a stale form gets 409 instead of overwriting newer data, buttons are blocked while their request runs, HTML of the API is shown only in an isolated frame.
+- **Three runtime dependencies.** `next`, `react`, `react-dom`. Comboboxes, date inputs, the HTML editor, toasts and translations are part of the project: there is nothing else to update or audit.
+- **AI-native.** Like the backend: each layer has its rules in [`.claude/skills`](.claude/skills) and the project map in [CLAUDE.md](CLAUDE.md). A coding agent writes a new page the same way as the existing ones.
+- **Tested.** 560+ Vitest tests of pages, components and utils; CI fails below 90 % coverage. Playwright tests run against the real backend.
+
+## What's inside
+
+| Area | What you get |
+|---|---|
+| Access | Sign-in, password reset by code, sign-in as another user and back, permissions by route name, superadmin sections |
+| Admin | Companies with their directors and Telegram chats, subscriptions with record limits, users, roles, languages, settings, notifications, the HTTP log of the Store integration |
+| Catalog | Products with options and specifications, brands, a category tree with moving, Excel import |
+| Warehouse and trade | Stocks and balances, purchases, price recalculation, sales with returns and transactions |
+| Audit | The action log of records |
+| Profile | The own profile, notifications, Excel exports delivered by a notification |
+| Localization | `ru`, `en`, `uz`; field labels and enums come from the backend |
+| Debug | `/debug` in development: the last 500 API requests with headers, parameters and responses |
+
+**In numbers:** 91 pages, 24 inputs, 19 values, 560+ unit tests, 7 layer skills.
+
+## A taste of the code
+
+A list page with filters, a table and pagination is one function of independent parts:
+
+```tsx
+export default async function SubscriptionIndexPage({
+    searchParams,
+}: PageProps<'/admin/company/subscription'>): Promise<ReactNode> {
+    const __ = await getTranslator();
+
+    const url = 'admin/company/subscription';
+    const params = await searchParams;
+    const subscriptions = await get<Paginated<Subscription>>(url, params);
+
+    return (
+        <>
+            <PageHeader title={__('Уровни подписки')} />
+
+            <ResourceFilters params={params}>
+                <TextInput name="filter.name" />
+                <Button type="submit">{__('Найти')}</Button>
+            </ResourceFilters>
+
+            <ResourceTable
+                records={subscriptions.data}
+                columns={{
+                    id: (subscription) => <TextValue value={subscription.id} />,
+                    name: (subscription) => <TextValue value={subscription.name} />,
+                    created_at: (subscription) => <DateTimeValue value={subscription.created_at} />,
+                }}
+                actions={(subscription) => <ResourceUpdateButton url={url} record={subscription} />}
+            />
+
+            <ResourcePagination params={params} meta={subscriptions.meta} />
+        </>
+    );
+}
+```
+
+Inputs are named like the rules of the `FormRequest`, the labels come from the backend by these names:
+
+```tsx
+<FormSection title="Директор">
+    <TextInput name="director.username" inputMode="email" />
+    <PhoneInput name="director.phone" />
+    <PasswordInput name="director.password" />
+</FormSection>
+
+<FormSection title="Чаты Telegram">
+    <RowsInput name="credential.telegram_chats">
+        <TextInput name="name" />
+        <TextInput name="chat_id" type="number" />
+    </RowsInput>
+</FormSection>
+```
+
+## Stack
+
+| | |
+|---|---|
+| Runtime | Node `>=20.12`; `next`, `react`, `react-dom` only |
+| Framework | Next.js 16: App Router, Server Components, Server Actions |
+| Language | TypeScript, `strict`, `noUncheckedIndexedAccess`, `isolatedDeclarations` |
+| Styles | Tailwind CSS 4, the Onest font served by Next.js |
+| Tests | Vitest with Testing Library in jsdom, Playwright |
+| Backend | [Larbox](https://github.com/alinskydev/Larbox) |
+
+## Quick start
+
+1. Start the [Larbox](https://github.com/alinskydev/Larbox) backend and add `http://localhost:3000` to its `CORS_ALLOWED_ORIGINS`: the sign-in pages call the API from the browser.
+2. Clone the repository and run `npm install`.
+3. Create `.env` from [.env.example](.env.example) and set `MAIN_API_URL` to the backend URL.
+4. Run `npm run dev` and open `http://localhost:3000`.
+5. Sign in with a seeded user of the backend, e.g. `admin@local.host` / `User_1234`.
 
 Production: `npm run build`, then `npm run start`.
 
-Formatting: Prettier from `devDependencies` with `.prettierrc`, `npm run format` formats the project, `npm run format:check` only checks it.
+## Commands
 
-CI: `.github/workflows/checks.yml` runs `typecheck` (`next typegen` and `tsc`), `format:check`, `coverage` and `build` on a push to `main` and on pull requests; E2E only locally, they need the backend. Node `>=20.12` (`engines`).
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Dev server on `http://localhost:3000`, listens only on `localhost` |
+| `npm run build`, `npm run start` | Production build and server |
+| `npm run typecheck` | Route types (`next typegen`) and `tsc` |
+| `npm test` | Vitest once, `npx vitest` watches the changes |
+| `npm run coverage` | Vitest with coverage, fails below 90 % |
+| `npm run format`, `npm run format:check` | Prettier over the project, or only a check |
+| `npm run e2e` | Playwright against the real backend |
 
-## Unit tests
+- CI (`.github/workflows/checks.yml`) runs `typecheck`, `format:check`, `coverage` and `build` on a push to `main` and on pull requests. E2E run only locally, they need the backend.
+- Formatting is Prettier from `devDependencies` with `.prettierrc`.
 
-Vitest, tests are in `tests/unit/` and repeat the structure of `src/`: `src/lib/utils/query.ts` → `tests/unit/lib/utils/query.test.ts`, `src/components/inputs/DateInput.tsx` → `tests/unit/components/inputs/DateInput.test.tsx`. `npm test` runs them once, `npx vitest` watches the changes, `npm run coverage` also shows the covered lines and branches in the terminal and in `coverage/index.html` and fails below 90% of lines, functions, branches or statements.
+## Architecture
 
-All tests run in jsdom with Testing Library, so any file of the project can be tested: utils, hooks, components, `_components` of pages. A component is rendered without providers, their default values are enough: `FormScope` gives a record or errors when a test needs them. Server-only modules (`next/headers` with an in-memory cookie store, `next/navigation`, `@/lib/utils/actions`, `@/lib/utils/locale`) are mocked in `tests/unit/setup.ts`, the tests of `actions`, `api` and `locale` themselves call `vi.unmock()`; async Server Components and pages are rendered by `renderServer()` from `@tests/unit/server`: it awaits every async component of the tree before the render, React cannot render them on the client; `@/lib/utils/api` is mocked too, so a page gets its data from `vi.mocked(get)`; a user with permissions is made by `createUser()` from `@tests/unit/user`. A sync component that places async ones inside itself (like `CompanyInputs` with `FormSection`) is not called by `renderServer()`, so its test mocks them with `vi.mock`.
+| Folder | Contents |
+|---|---|
+| `src/app/(panel)/<area>/<module>/<entity>/` | Pages of signed-in users, the URL is the API URL |
+| `src/app/common/auth/` | Guest pages: sign-in and password reset |
+| `src/components/` | Inputs, values, page parts, access, layout, providers |
+| `src/lib/` | `models` (the records of the API), `types`, `config` (app, menu), `utils` (API, server actions, locale, hooks) |
+| `src/lang/` | `en.json`, `uz.json`; Russian is the source language |
+| `src/assets/` | Styles and the icon |
+| `tests/unit/`, `tests/e2e/` | Vitest and Playwright |
 
-## E2E tests
-
-Playwright against the real backend, tests are in `tests/e2e/`.
-
-1. `npx playwright install chromium` once.
-2. Set the `E2E_*` variables in `.env`: the seeded users of the backend (see `.env.example`).
-3. `npm run e2e`. The report is in `playwright-report/`.
-
-The tests open `http://localhost:3000`, the running `npm run dev` is used, otherwise it is started. They need the seeded data of the backend and do not depend on what else is in its database. The sessions are kept in `tests/e2e/.auth/`, a user signs in again only when the session has expired.
+The alias `@/` points to `src/`, `@tests/` to `tests/`.
 
 ## Backend → frontend
 
@@ -192,3 +301,27 @@ Most requests are sent by the Next.js server, so the browser does not show them.
 ## Errors
 
 The backend validates everything. An error is shown under the field with the same name, all others in a toast. `RecordInput` shows an error of the search in its list. If `common/system` is not loaded, there are no field labels and enums, so a red line is shown above the page.
+
+## Unit tests
+
+Vitest, tests are in `tests/unit/` and repeat the structure of `src/`: `src/lib/utils/query.ts` → `tests/unit/lib/utils/query.test.ts`, `src/components/inputs/DateInput.tsx` → `tests/unit/components/inputs/DateInput.test.tsx`. `npm test` runs them once, `npx vitest` watches the changes, `npm run coverage` also shows the covered lines and branches in the terminal and in `coverage/index.html` and fails below 90% of lines, functions, branches or statements.
+
+All tests run in jsdom with Testing Library, so any file of the project can be tested: utils, hooks, components, `_components` of pages. A component is rendered without providers, their default values are enough: `FormScope` gives a record or errors when a test needs them. Server-only modules (`next/headers` with an in-memory cookie store, `next/navigation`, `@/lib/utils/actions`, `@/lib/utils/locale`) are mocked in `tests/unit/setup.ts`, the tests of `actions`, `api` and `locale` themselves call `vi.unmock()`; async Server Components and pages are rendered by `renderServer()` from `@tests/unit/server`: it awaits every async component of the tree before the render, React cannot render them on the client; `@/lib/utils/api` is mocked too, so a page gets its data from `vi.mocked(get)`; a user with permissions is made by `createUser()` from `@tests/unit/user`. A sync component that places async ones inside itself (like `CompanyInputs` with `FormSection`) is not called by `renderServer()`, so its test mocks them with `vi.mock`.
+
+## E2E tests
+
+Playwright against the real backend, tests are in `tests/e2e/`.
+
+1. `npx playwright install chromium` once.
+2. Set the `E2E_*` variables in `.env`: the seeded users of the backend (see `.env.example`).
+3. `npm run e2e`. The report is in `playwright-report/`.
+
+The tests open `http://localhost:3000`, the running `npm run dev` is used, otherwise it is started. They need the seeded data of the backend and do not depend on what else is in its database. The sessions are kept in `tests/e2e/.auth/`, a user signs in again only when the session has expired.
+
+## Learn more
+
+- [CLAUDE.md](CLAUDE.md) — project reference and coding rules.
+- [`.claude/skills/<name>/SKILL.md`](.claude/skills) — the standard for each layer: pages, components, lib, translations and tests.
+- [Larbox](https://github.com/alinskydev/Larbox) — the backend and its conventions.
+
+If Larbox 2 Frontend saves you a few weeks, give it a ⭐ — it helps other developers find it.
