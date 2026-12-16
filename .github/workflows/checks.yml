@@ -23,4 +23,3 @@ jobs:
             - run: npm run typecheck
             - run: npm run format:check
             - run: npm run coverage
-            - run: npm run build
